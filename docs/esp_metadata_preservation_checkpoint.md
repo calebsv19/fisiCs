@@ -144,12 +144,12 @@ fresh ESP exchange.
 
 ## Validation Performed During This Checkpoint
 
-The compiler-owned realization gate was invoked against the exact current ESP
-root:
+The compiler-owned realization gate used the ESP checkout selected for this
+checkpoint. Set `ESP_WORK_ROOT` to its absolute path to replay the command.
 
 ```bash
 make integration-esp-realization-evidence \
-  ESP_WORK_ROOT=/Users/calebsv/Desktop/CodeWork/ESP_Work
+  ESP_WORK_ROOT="${ESP_WORK_ROOT:?set ESP_WORK_ROOT to the ESP_Work checkout}"
 ```
 
 Its five contract suites completed successfully:
