@@ -1,5 +1,2 @@
 Diagnostics:
-axis4_wave3_gnu_layer_a.h:490105:12: error: GNU ', ##__VA_ARGS__' extension is not supported
-Error: preprocessing failed
-axis4_wave3_gnu_layer_a.h:490105:12: error: GNU ', ##__VA_ARGS__' extension is not supported
-axis4_wave3_gnu_layer_a.h:490105:12: error: GNU ', ##__VA_ARGS__' extension is not supported
+Semantic analysis: no issues found.

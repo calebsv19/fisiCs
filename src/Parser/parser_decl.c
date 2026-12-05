@@ -164,10 +164,18 @@ ASTNode* parseVariableDeclaration(Parser* parser, ParsedType declaredType, size_
                 // Treat the whole initializer as a single simple init (no .field or [index])
                 init = createSimpleInit(compound);
             } else {
+                size_t errorsBefore = compiler_diagnostics_parser_error_count(parser->ctx);
                 ASTNode* expr = parseAssignmentExpression(parser);
                 if (!expr) {
-                    printParseError("Invalid initializer in variable declaration", parser);
-                    init = NULL;
+                    if (compiler_diagnostics_parser_error_count(parser->ctx) == errorsBefore) {
+                        printParseError("Invalid initializer in variable declaration", parser);
+                    }
+                    while (parser->currentToken.type != TOKEN_EOF &&
+                           parser->currentToken.type != TOKEN_SEMICOLON &&
+                           parser->currentToken.type != TOKEN_COMMA &&
+                           parser->currentToken.type != TOKEN_RBRACE) {
+                        advance(parser);
+                    }
                 } else {
                     init = createSimpleInit(expr);
                 }
@@ -556,6 +564,11 @@ ASTNode** parseStructOrUnionFields(Parser* parser, size_t* outCount, bool* outHa
         if (type.kind == TYPE_INVALID) {
             printParseError("Invalid type in field declaration", parser);
             break;
+        }
+
+        if (type.isThreadLocal) {
+            printParseError("Thread-local storage is not valid on a record member", parser);
+            markParserFatalError(parser);
         }
 
         if (parser->currentToken.type == TOKEN_SEMICOLON &&

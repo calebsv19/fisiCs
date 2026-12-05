@@ -227,6 +227,6 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--compiler',required=True,type=Path);p.add_argument('--out',type=Path);a=p.parse_args()
     if a.out:a.out.mkdir(parents=True,exist_ok=False);check(a.compiler.resolve(),a.out.resolve())
     else:
-        with tempfile.TemporaryDirectory(prefix='fisics-physical-coverage-') as d:check(a.compiler.resolve(),Path(d))
+        with tempfile.TemporaryDirectory(prefix='fisics-physical-coverage-') as d:check(a.compiler.resolve(),Path(d).resolve())
 
 if __name__=='__main__':main()

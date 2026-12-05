@@ -157,6 +157,58 @@
       ],
       "requires": [],
       "status": "ok"
+    },
+    {
+      "id": "06__runtime_array_arrow_pointer_field",
+      "bucket": "lvalues-rvalues",
+      "input": "cases/06__runtime_array_arrow_pointer_field.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "array-decay",
+        "member-access",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "06__runtime_chained_record_assignment",
+      "bucket": "lvalues-rvalues",
+      "input": "cases/06__runtime_chained_record_assignment.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "aggregate-assignment",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "06__runtime_chained_aggregate_assignment_controls",
+      "bucket": "lvalues-rvalues",
+      "input": "cases/06__runtime_chained_aggregate_assignment_controls.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "aggregate-assignment",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
     }
   ]
 }

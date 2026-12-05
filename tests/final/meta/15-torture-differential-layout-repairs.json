@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "torture-differential",
+  "tests": [
+    {
+      "id": "15__layout_row_measure_unit_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__layout_row_measure.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "layout-repairs",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__layout_row_measure_unit_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__layout_row_measure.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPHYSICAL=0",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__layout_row_measure_unit_bad.diagjson"
+      ],
+      "tags": [
+        "layout-repairs",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__layout_row_measure_kind_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__layout_row_measure.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "layout-repairs",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__layout_row_measure_kind_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__layout_row_measure.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DPHYSICAL=1",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__layout_row_measure_kind_bad.diagjson"
+      ],
+      "tags": [
+        "layout-repairs",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    }
+  ]
+}

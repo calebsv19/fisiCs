@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "initializers-layout",
+  "tests": [
+    {
+      "id": "08__layout_static_string_bytes",
+      "bucket": "initializers-layout",
+      "input": "cases/08__layout_string_rows.c",
+      "standard": "c99",
+      "args": [
+        "-DSTORAGE=static"
+      ],
+      "expects": [],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DSTORAGE=static"
+      ]
+    },
+    {
+      "id": "08__layout_static_reject_overlong",
+      "bucket": "initializers-layout",
+      "input": "cases/08__layout_string_rows.c",
+      "standard": "c99",
+      "args": [
+        "-DSTORAGE=static",
+        "-DOVERLONG=1"
+      ],
+      "expects": [
+        "expect/08__layout_static_reject_overlong.diagjson"
+      ],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "08__layout_auto_string_bytes",
+      "bucket": "initializers-layout",
+      "input": "cases/08__layout_string_rows.c",
+      "standard": "c99",
+      "args": [
+        "-DSTORAGE="
+      ],
+      "expects": [],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DSTORAGE="
+      ]
+    },
+    {
+      "id": "08__layout_auto_reject_overlong",
+      "bucket": "initializers-layout",
+      "input": "cases/08__layout_string_rows.c",
+      "standard": "c99",
+      "args": [
+        "-DSTORAGE=",
+        "-DOVERLONG=1"
+      ],
+      "expects": [
+        "expect/08__layout_auto_reject_overlong.diagjson"
+      ],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "08__layout_direct_row_pointer",
+      "bucket": "initializers-layout",
+      "input": "cases/08__layout_row_pointer.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1"
+      ],
+      "expects": [],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1"
+      ]
+    },
+    {
+      "id": "08__layout_compound_row_pointer",
+      "bucket": "initializers-layout",
+      "input": "cases/08__layout_row_pointer.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2"
+      ],
+      "expects": [],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2"
+      ]
+    },
+    {
+      "id": "08__layout_typedef_row_pointer",
+      "bucket": "initializers-layout",
+      "input": "cases/08__layout_row_pointer.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3"
+      ],
+      "expects": [],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3"
+      ]
+    },
+    {
+      "id": "08__layout_reject_row_width",
+      "bucket": "initializers-layout",
+      "input": "cases/08__layout_row_pointer.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4"
+      ],
+      "expects": [
+        "expect/08__layout_reject_row_width.diagjson"
+      ],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    }
+  ]
+}

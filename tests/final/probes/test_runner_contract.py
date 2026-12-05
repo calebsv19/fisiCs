@@ -32,6 +32,20 @@ from lib.taxonomy import classify_blocked_probe
 
 
 class ProbeRunnerContractTests(unittest.TestCase):
+    def test_single_source_diagnostic_probe_compiles_without_linking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "no_main.c"
+            source.write_text("int value;\n", encoding="utf-8")
+            probe = DiagnosticProbe(probe_id="contract__object_only", source=source,
+                                    note="no main required", expect_any_diagnostic=False)
+            with patch("lib.runner.run_cmd", return_value=(0, "", False)) as run:
+                status, _, _ = run_diag_probe(probe, Path("/unused/fisics"))
+                command = run.call_args.args[0]
+                self.assertIn("-c", command)
+                self.assertIn("-o", command)
+                self.assertTrue(command[-1].endswith("diag.o"))
+            self.assertEqual(status, "RESOLVED")
+
     def test_differential_executable_name_uses_compiler_basename(self):
         self.assertEqual(
             differential_executable_name("/opt/homebrew/opt/gcc/bin/gcc-16"),

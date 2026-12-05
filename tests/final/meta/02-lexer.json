@@ -266,7 +266,8 @@
         "unsupported"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "02__comments_and_splice",

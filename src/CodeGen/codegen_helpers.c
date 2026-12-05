@@ -149,6 +149,20 @@ static bool cg_parsed_type_is_pointer(const ParsedType* type) {
     if (type->isFunctionPointer) return true;
     return type->pointerDepth > 0;
 }
+/* Preserve array decay in the result of pointer arithmetic, including a
+ * second offset applied after the original array operand is no longer visible. */
+static const ParsedType* cg_pointer_arithmetic_result_type(const ParsedType* type) {
+    if (!parsedTypeIsDirectArray(type)) return type;
+    static ParsedType slots[4];
+    static unsigned index;
+    ParsedType decayed = parsedTypeClone(type);
+    parsedTypeAdjustArrayParameter(&decayed);
+    ParsedType* slot = &slots[index++ % 4];
+    parsedTypeFree(slot);
+    *slot = decayed;
+    return slot;
+}
+
 static bool cg_named_type_has_surface_derivations(const ParsedType* type);
 static const ParsedType* cg_resolve_typedef_parsed(CodegenContext* ctx, const ParsedType* type) {
     if (!ctx || !type || type->kind != TYPE_NAMED || !type->userTypeName) {
@@ -343,7 +357,9 @@ static CGValueCategory cg_classify_parsed_type(const ParsedType* type) {
         case TYPE_UNION:
             return CG_VALUE_AGGREGATE;
         case TYPE_ENUM:
-            return CG_VALUE_SIGNED_INT;
+            return (type->isUnsigned || (type->inlineEnumDef &&
+                type->inlineEnumDef->enumDef.unsignedIntRepresentation))
+                ? CG_VALUE_UNSIGNED_INT : CG_VALUE_SIGNED_INT;
         case TYPE_PRIMITIVE:
             switch (type->primitiveType) {
                 case TOKEN_BOOL:
@@ -408,7 +424,8 @@ static bool cg_parsed_type_is_float_like(const ParsedType* type) {
     return type->primitiveType == TOKEN_FLOAT || type->primitiveType == TOKEN_DOUBLE;
 }
 
-static const ParsedType* cg_resolve_arithmetic_binary_type(const ParsedType* left,
+static const ParsedType* cg_resolve_arithmetic_binary_type(CodegenContext* ctx,
+                                                           const ParsedType* left,
                                                            const ParsedType* right) {
     static ParsedType mergedTypes[4];
     static int mergedIndex = 0;
@@ -416,6 +433,25 @@ static const ParsedType* cg_resolve_arithmetic_binary_type(const ParsedType* lef
 
     if (!left) return right;
     if (!right) return left;
+
+    /* Preserve the usual integer conversion in the type of a nested result.
+     * An unsigned narrow operand does not make a wider signed result unsigned. */
+    const ParsedType* lresolved = cg_resolve_typedef_chain(ctx, left);
+    const ParsedType* rresolved = cg_resolve_typedef_chain(ctx, right);
+    LLVMTypeRef ltype = cg_type_from_parsed(ctx, lresolved);
+    LLVMTypeRef rtype = cg_type_from_parsed(ctx, rresolved);
+    if (ltype && rtype && LLVMGetTypeKind(ltype) == LLVMIntegerTypeKind &&
+        LLVMGetTypeKind(rtype) == LLVMIntegerTypeKind) {
+        unsigned intBits = LLVMGetIntTypeWidth(
+            cg_type_from_parsed(ctx, cg_builtin_signed_int_type()));
+        unsigned lbits = LLVMGetIntTypeWidth(ltype), rbits = LLVMGetIntTypeWidth(rtype);
+        const ParsedType* lp = lbits < intBits ? cg_builtin_signed_int_type() : lresolved;
+        const ParsedType* rp = rbits < intBits ? cg_builtin_signed_int_type() : rresolved;
+        if (lbits < intBits) lbits = intBits;
+        if (rbits < intBits) rbits = intBits;
+        if (lbits != rbits) return lbits > rbits ? lp : rp;
+        return cg_is_unsigned_category(cg_classify_parsed_type(lp)) ? lp : rp;
+    }
 
     if (!cg_parsed_type_is_float_like(left) || !cg_parsed_type_is_float_like(right)) {
         CGValueCategory lcat = cg_classify_parsed_type(left);
@@ -558,6 +594,40 @@ static LLVMIntPredicate cg_select_unsigned_pred(const char* op) {
     return LLVMIntEQ;
 }
 
+/* va_arg is a type-directed builtin, not an ordinary declared function. */
+static const ParsedType* cg_va_arg_result_type(ASTNode* node) {
+    if (!node || node->type != AST_FUNCTION_CALL) return NULL;
+    ASTNode* callee = node->functionCall.callee;
+    if (callee && callee->type == AST_IDENTIFIER && callee->valueNode.value &&
+        (strcmp(callee->valueNode.value, "__builtin_va_arg") == 0 ||
+         strcmp(callee->valueNode.value, "va_arg") == 0) &&
+        node->functionCall.argumentCount == 2 && node->functionCall.arguments[1] &&
+        node->functionCall.arguments[1]->type == AST_PARSED_TYPE) {
+        return &node->functionCall.arguments[1]->parsedTypeNode.parsed;
+    }
+    return NULL;
+}
+
+static const ParsedType* cg_gnu_atomic_result_type(CodegenContext* ctx, ASTNode* node) {
+    if (!node || node->type != AST_FUNCTION_CALL ||
+        !node->functionCall.callee || node->functionCall.callee->type != AST_IDENTIFIER ||
+        node->functionCall.argumentCount == 0) return NULL;
+    const char* name = node->functionCall.callee->valueNode.value;
+    if (!name || (strcmp(name, "__atomic_load_n") != 0 &&
+                  strcmp(name, "__atomic_fetch_add") != 0)) return NULL;
+    const ParsedType* pointer = cg_resolve_expression_type(ctx, node->functionCall.arguments[0]);
+    pointer = cg_resolve_typedef_chain(ctx, pointer);
+    ParsedType target = parsedTypePointerTargetType(pointer);
+    const ParsedType* resolved = cg_resolve_typedef_chain(ctx, &target);
+    ParsedType next = parsedTypeClone(resolved);
+    parsedTypeFree(&target);
+    next.isConst = next.isVolatile = next.isRestrict = false;
+    static ParsedType result;
+    parsedTypeFree(&result);
+    result = next;
+    return result.kind == TYPE_INVALID ? NULL : &result;
+}
+
 const ParsedType* cg_resolve_expression_type(CodegenContext* ctx, ASTNode* node) {
     if (!ctx || !node) return NULL;
     switch (node->type) {
@@ -635,13 +705,15 @@ const ParsedType* cg_resolve_expression_type(CodegenContext* ctx, ASTNode* node)
             }
             const ParsedType* left = cg_resolve_expression_type(ctx, node->expr.left);
             const ParsedType* right = cg_resolve_expression_type(ctx, node->expr.right);
-            if ((strcmp(op, "+") == 0 || strcmp(op, "-") == 0) && left && cg_parsed_type_is_pointer(left)) {
-                return left;
+            if ((strcmp(op, "+") == 0 || strcmp(op, "-") == 0) && left &&
+                (cg_parsed_type_is_pointer(left) || parsedTypeIsDirectArray(left))) {
+                return cg_pointer_arithmetic_result_type(left);
             }
-            if (strcmp(op, "+") == 0 && right && cg_parsed_type_is_pointer(right)) {
-                return right;
+            if (strcmp(op, "+") == 0 && right &&
+                (cg_parsed_type_is_pointer(right) || parsedTypeIsDirectArray(right))) {
+                return cg_pointer_arithmetic_result_type(right);
             }
-            return cg_resolve_arithmetic_binary_type(left, right);
+            return cg_resolve_arithmetic_binary_type(ctx, left, right);
         }
         case AST_COMPOUND_LITERAL:
             return &node->compoundLiteral.literalType;
@@ -724,7 +796,11 @@ const ParsedType* cg_resolve_expression_type(CodegenContext* ctx, ASTNode* node)
             if (!base) return NULL;
             ParsedType baseCopy = parsedTypeClone(base);
             if (node->type == AST_POINTER_ACCESS) {
-                ParsedType target = parsedTypePointerTargetType(&baseCopy);
+                /* The left operand of -> undergoes array-to-pointer conversion.
+                 * Keep its element type here, as the address emitter already does. */
+                ParsedType target = parsedTypeIsDirectArray(&baseCopy)
+                    ? parsedTypeArrayElementType(&baseCopy)
+                    : parsedTypePointerTargetType(&baseCopy);
                 parsedTypeFree(&baseCopy);
                 baseCopy = target;
             }
@@ -833,6 +909,9 @@ const ParsedType* cg_resolve_expression_type(CodegenContext* ctx, ASTNode* node)
         }
         case AST_FUNCTION_CALL: {
             ASTNode* callee = node->functionCall.callee;
+            const ParsedType* builtinResult = cg_gnu_atomic_result_type(ctx, node);
+            if (!builtinResult) builtinResult = cg_va_arg_result_type(node);
+            if (builtinResult) return builtinResult;
             const ParsedType* symbolReturn = cg_lookup_function_symbol_return_type(ctx, callee);
             if (symbolReturn) {
                 return symbolReturn;
@@ -923,6 +1002,9 @@ const ParsedType* cg_refine_function_call_result_type(CodegenContext* ctx, ASTNo
     if (!ctx || !callNode || callNode->type != AST_FUNCTION_CALL) {
         return NULL;
     }
+    const ParsedType* builtinResult = cg_gnu_atomic_result_type(ctx, callNode);
+    if (!builtinResult) builtinResult = cg_va_arg_result_type(callNode);
+    if (builtinResult) return builtinResult;
     const ParsedType* symbolReturn =
         cg_lookup_function_symbol_return_type(ctx, callNode->functionCall.callee);
     if (symbolReturn) {

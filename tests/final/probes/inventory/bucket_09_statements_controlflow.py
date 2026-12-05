@@ -1204,7 +1204,7 @@ DIAG_PROBES = [
         note='strict frontier: #line switch case-range parser-adjacent text diagnostics should preserve remapped parser lines',
         required_substrings=[
             "Error: ':' after case value at virtual_stmt_switch_case_range_probe.c:5914 (got '...')",
-            "Error at (5911:5): Control reaches end of non-void function 'main'",
+            "Error at (5911:5): Control reaches end of non-void function 'probe_case_range'",
         ],
     ),
     DiagnosticProbe(
@@ -1213,7 +1213,7 @@ DIAG_PROBES = [
         note='reduced threshold: #line switch case-range parser-adjacent text diagnostics should emit parser and semantic messages',
         required_substrings=[
             "':' after case value",
-            "Control reaches end of non-void function 'main'",
+            "Control reaches end of non-void function 'probe_case_range'",
         ],
     ),
     DiagnosticProbe(

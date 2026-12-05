@@ -277,15 +277,17 @@ Token pp_token_clone_remap(Preprocessor* pp, const Token* tok) {
     if (!pp) return clone;
     if (pp->lineRemapActive) {
         const char* logicalFile = pp->logicalFile ? pp->logicalFile : clone.location.start.file;
-        if (logicalFile) {
-            clone.location.start.file = logicalFile;
-            clone.location.end.file = logicalFile;
-        }
-        if (pp->lineOffset != 0) {
-            clone.location.start.line += pp->lineOffset;
-            clone.location.end.line += pp->lineOffset;
-            if (clone.location.start.line < 1) clone.location.start.line = 1;
-            if (clone.location.end.line < 1) clone.location.end.line = 1;
+        if (!clone.spellingIsLogical) {
+            if (logicalFile) {
+                clone.location.start.file = logicalFile;
+                clone.location.end.file = logicalFile;
+            }
+            if (pp->lineOffset != 0) {
+                clone.location.start.line += pp->lineOffset;
+                clone.location.end.line += pp->lineOffset;
+                if (clone.location.start.line < 1) clone.location.start.line = 1;
+                if (clone.location.end.line < 1) clone.location.end.line = 1;
+            }
         }
         if (clone.macroCallSite.start.file || clone.macroCallSite.start.line > 0) {
             if (logicalFile) {

@@ -375,12 +375,19 @@ bool cg_try_codegen_builtin_call(CodegenContext* ctx,
             LLVMTypeRef retTy = isFisicsTgSqrtBuiltin
                 ? valueType
                 : LLVMDoubleTypeInContext(ctx->llvmContext);
-            LLVMTypeRef paramTy = valueType;
+            /* Match ordinary declarations at the ABI boundary, while the
+             * builtin's argument and result remain semantic complex values. */
+            LLVMTypeRef paramTy = cg_coerce_function_return_type(ctx, valueType);
+            LLVMTypeRef abiRetTy = cg_coerce_function_return_type(ctx, retTy);
+            if (paramTy != valueType) {
+                args[0] = cg_pack_aggregate_for_external_abi(ctx, value, paramTy,
+                                                            "tgmath.arg.pack");
+            }
             bool promoteFlags[1] = {false};
             *resultOut = cg_emit_rewritten_builtin_call(ctx,
                                                         node,
                                                         isFisicsTgSqrtBuiltin ? "csqrt" : "cabs",
-                                                        retTy,
+                                                        abiRetTy,
                                                         args,
                                                         node->functionCall.argumentCount,
                                                         keepIndices,
@@ -392,6 +399,11 @@ bool cg_try_codegen_builtin_call(CodegenContext* ctx,
                                                         isFisicsTgSqrtBuiltin
                                                             ? "tgmath.csqrt.lowered"
                                                             : "tgmath.cabs.lowered");
+            if (*resultOut && abiRetTy != retTy) {
+                *resultOut = cg_unpack_aggregate_from_abi_return(ctx, *resultOut,
+                                                                 retTy,
+                                                                 "tgmath.ret.unpack");
+            }
             free(args);
             return true;
         }

@@ -303,7 +303,9 @@ LLVMValueRef codegenFunctionCall(CodegenContext* ctx, ASTNode* node) {
         args = (LLVMValueRef*)malloc(sizeof(LLVMValueRef) * node->functionCall.argumentCount);
         if (!args) CG_CALL_RETURN(NULL);
         for (size_t i = 0; i < node->functionCall.argumentCount; i++) {
-            if ((isVaStartBuiltin || isVaArgBuiltin || isVaEndBuiltin) && i == 0) {
+            /* Object-size inspection must not evaluate its pointer operand. */
+            if (((isVaStartBuiltin || isVaArgBuiltin || isVaEndBuiltin) ||
+                 (calleeName && strcmp(calleeName, "__builtin_object_size") == 0)) && i == 0) {
                 args[i] = NULL;
                 continue;
             }

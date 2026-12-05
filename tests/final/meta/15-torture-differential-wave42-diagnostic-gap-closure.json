@@ -12,7 +12,13 @@
       ],
       "capture_frontend_diag": true,
       "allow_nonzero_exit": true,
-      "tags": ["torture", "negative", "malformed", "lexer", "diag"],
+      "tags": [
+        "torture",
+        "negative",
+        "malformed",
+        "lexer",
+        "diag"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -24,10 +30,16 @@
         "expect/15__diag__malformed_pp_directive_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
-      "tags": ["torture", "negative", "malformed", "preprocessor", "diag"],
+      "tags": [
+        "torture",
+        "negative",
+        "malformed",
+        "preprocessor",
+        "diag"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diag__malformed_unterminated_string_no_crash",
@@ -38,7 +50,13 @@
       ],
       "capture_frontend_diag": true,
       "allow_nonzero_exit": true,
-      "tags": ["torture", "negative", "malformed", "lexer", "diag"],
+      "tags": [
+        "torture",
+        "negative",
+        "malformed",
+        "lexer",
+        "diag"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -51,7 +69,13 @@
       ],
       "capture_frontend_diag": true,
       "allow_nonzero_exit": true,
-      "tags": ["torture", "negative", "external-corpus", "parser", "diag"],
+      "tags": [
+        "torture",
+        "negative",
+        "external-corpus",
+        "parser",
+        "diag"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -63,10 +87,16 @@
         "expect/15__diag__corpus_external_macro_chain_reject.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
-      "tags": ["torture", "negative", "external-corpus", "preprocessor", "diag"],
+      "tags": [
+        "torture",
+        "negative",
+        "external-corpus",
+        "preprocessor",
+        "diag"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

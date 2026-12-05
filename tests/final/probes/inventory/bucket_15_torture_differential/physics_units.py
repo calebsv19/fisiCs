@@ -1,9 +1,9 @@
-from lib.models import DiagnosticJsonProbe, DiagnosticProbe
+from lib.models import DiagnosticExpectation, DiagnosticJsonProbe, DiagnosticProbe, RuntimeProbe
 
 try:
-    from .physics_units_runtime import PROBE_DIR, REPO_ROOT, RUNTIME_PROBES
+    from .physics_units_runtime import PROBE_DIR, REPO_ROOT, RUNTIME_PROBES as BASE_RUNTIME_PROBES
 except ImportError:
-    from physics_units_runtime import PROBE_DIR, REPO_ROOT, RUNTIME_PROBES
+    from physics_units_runtime import PROBE_DIR, REPO_ROOT, RUNTIME_PROBES as BASE_RUNTIME_PROBES
 
 DIAG_PROBES = [
     DiagnosticProbe(
@@ -946,3 +946,49 @@ DIAG_JSON_PROBES = [
         fisics_args=['--overlay=physics-units'],
     ),
 ]
+
+# Concrete-unit regressions promoted into the normal suite.
+RUNTIME_PROBES = list(BASE_RUNTIME_PROBES)
+_STORAGE_CASES = PROBE_DIR / 'diagnostics'
+
+for name, source, flags, output in [
+    ('shadow_valid', 'alias_binding', ['-DFORM=1', '-DRHS_FOOT=0'], '11 17\n'),
+    ('rebind_valid', 'alias_binding', ['-DFORM=2', '-DRHS_FOOT=1'], '2 17\n'),
+    ('function_scope', 'scope_leak', ['-DRENAMED=0'], ''),
+]:
+    RUNTIME_PROBES.append(RuntimeProbe(
+        probe_id='15__probe_storage_wave_' + name,
+        promoted_test_id='15__storage_alias_' + name,
+        source=_STORAGE_CASES / ('15__storage_' + source + '.c'),
+        note='A valid write must use the concrete unit of its current C object.',
+        fisics_args=['--overlay=physics-units', *flags],
+        clang_args=flags, expected_exit_code=0, expected_stdout=output,
+    ))
+
+for name, source, flags, line in [
+    ('shadow_wrong', 'alias_binding', ['-DFORM=1', '-DRHS_FOOT=1'], 24),
+    ('rebind_wrong', 'alias_binding', ['-DFORM=2', '-DRHS_FOOT=0'], 26),
+    ('indexed_wrong', 'subscript_unit', ['-DINDEX=1'], 8),
+]:
+    DIAG_JSON_PROBES.append(DiagnosticJsonProbe(
+        probe_id='15__probe_storage_wave_' + name,
+        promoted_test_id='15__storage_alias_' + name,
+        source=_STORAGE_CASES / ('15__storage_' + source + '.c'),
+        note='The implicit metre/foot conversion must be rejected at the write.',
+        fisics_args=['--overlay=physics-units', *flags],
+        allowed_exit_codes=(1,),
+        expected_diagnostics=[DiagnosticExpectation(code=4107, line=line,
+                                                   stage='extension', severity='error')],
+    ))
+
+# The address stored on the first iteration is still live on the second.
+for spelling, indexed in [('deref', 0), ('index', 1)]:
+    flags = [f'-DINDEXED={indexed}', '-DEARLY=0', '-DDIRECT=0']
+    RUNTIME_PROBES.append(RuntimeProbe(
+        probe_id='15__probe_pointer_backedge_escape_' + spelling,
+        promoted_test_id='15__units_flow_repair_escape_' + spelling,
+        source=PROBE_DIR / 'diagnostics/15__pointer_backedge_escape.c',
+        note='A valid foot store through a pointer retargeted via a loop-carried alias must execute.',
+        fisics_args=['--overlay=physics-units', *flags],
+        clang_args=flags, expected_exit_code=0, expected_stdout='2 17\n',
+    ))

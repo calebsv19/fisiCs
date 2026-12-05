@@ -3,6 +3,7 @@
 #ifndef TOKENS_H
 #define TOKENS_H
 
+#include <stdbool.h>
 #include "Lexer/source_range.h"
 #include "Lexer/token_type.h"
 
@@ -15,6 +16,8 @@ typedef struct Token {
     SourceRange location;
     SourceRange macroCallSite;
     SourceRange macroDefinition;
+    bool hasLeadingSpace; /* Whitespace or a comment before this preprocessing token. */
+    bool spellingIsLogical; /* Replacement-list spelling was mapped at definition. */
 } Token;
 
 #endif

@@ -14,13 +14,10 @@ PROGRAM
           = NUMBER_LITERAL 0
       SWITCH
         IDENTIFIER x
-        CASE
-          BINARY EXPRESSION '+'
-            NUMBER_LITERAL 1
-          ASSIGNMENT (=)
-            IDENTIFIER x
-            NUMBER_LITERAL 1
-          BREAK
+        ASSIGNMENT (=)
+          IDENTIFIER x
+          NUMBER_LITERAL 1
+        BREAK
         CASE
           DEFAULT
           ASSIGNMENT (=)

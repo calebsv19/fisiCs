@@ -1,0 +1,917 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "torture-differential",
+  "tests": [
+    {
+      "id": "15__pointer_investigation_typed_initializer_0_match",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=1",
+        "-DINDEXED=0",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DTYPED=1",
+        "-DUSE=1",
+        "-DINDEXED=0",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_m.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_typed_initializer_0_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=1",
+        "-DINDEXED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_typed_1_0.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_typed_initializer_1_match",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=1",
+        "-DINDEXED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DTYPED=1",
+        "-DUSE=1",
+        "-DINDEXED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_m.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_typed_initializer_1_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=1",
+        "-DINDEXED=1",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_typed_1_1.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_raw_initializer_rebound",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DUSE=1",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DUSE=1",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_f.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_raw_initializer_saved",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DUSE=1",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DUSE=1",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_m.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_typed_argument_0_match",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=2",
+        "-DINDEXED=0",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DTYPED=1",
+        "-DUSE=2",
+        "-DINDEXED=0",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_m.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_typed_argument_0_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=2",
+        "-DINDEXED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_typed_2_0.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_typed_argument_1_match",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=2",
+        "-DINDEXED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DTYPED=1",
+        "-DUSE=2",
+        "-DINDEXED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_m.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_typed_argument_1_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=2",
+        "-DINDEXED=1",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_typed_2_1.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_raw_argument_rebound",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DUSE=2",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DUSE=2",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_f.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_raw_argument_saved",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DUSE=2",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DUSE=2",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_m.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_typed_return_0_match",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=3",
+        "-DINDEXED=0",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DTYPED=1",
+        "-DUSE=3",
+        "-DINDEXED=0",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_m.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_typed_return_0_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=3",
+        "-DINDEXED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_typed_3_0.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_typed_return_1_match",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=3",
+        "-DINDEXED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DTYPED=1",
+        "-DUSE=3",
+        "-DINDEXED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_m.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_typed_return_1_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DTYPED=1",
+        "-DUSE=3",
+        "-DINDEXED=1",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_typed_3_1.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_raw_return_rebound",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DUSE=3",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DUSE=3",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_f.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_raw_return_saved",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_read_contracts.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DUSE=3",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DUSE=3",
+        "-DINDEXED=1",
+        "-DREBIND=1",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_read_m.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_return_current",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=1",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPATH=1",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_once.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_return_copy",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=1",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPATH=1",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_metre_once.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_return_copy_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=1",
+        "-DSAVED=1",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_saved_write.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_zero_trip_current",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=2",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPATH=2",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_mixed.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_zero_trip_copy",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=2",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPATH=2",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_metre_twice.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_zero_trip_copy_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=2",
+        "-DSAVED=1",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_saved_write.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_continue_break_current",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=3",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPATH=3",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_twice.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_continue_break_copy",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=3",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPATH=3",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_metre_twice.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_continue_break_copy_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=3",
+        "-DSAVED=1",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_saved_write.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_fallthrough_current",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=4",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPATH=4",
+        "-DSAVED=0",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_twice.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_fallthrough_copy",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=4",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPATH=4",
+        "-DSAVED=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_metre_twice.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_fallthrough_copy_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__pointer_exit_paths.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPATH=4",
+        "-DSAVED=1",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__pointer_investigation_fallthrough_saved_write.diagjson"
+      ],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__pointer_investigation_backedge_0_direct",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__pointer_backedge_escape.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DINDEXED=0",
+        "-DEARLY=0",
+        "-DDIRECT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DINDEXED=0",
+        "-DEARLY=0",
+        "-DDIRECT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_once.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_backedge_0_early_escape",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__pointer_backedge_escape.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DINDEXED=0",
+        "-DEARLY=1",
+        "-DDIRECT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DINDEXED=0",
+        "-DEARLY=1",
+        "-DDIRECT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_once.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_backedge_1_direct",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__pointer_backedge_escape.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DINDEXED=1",
+        "-DEARLY=0",
+        "-DDIRECT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DINDEXED=1",
+        "-DEARLY=0",
+        "-DDIRECT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_once.stdout"
+    },
+    {
+      "id": "15__pointer_investigation_backedge_1_early_escape",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__pointer_backedge_escape.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DINDEXED=1",
+        "-DEARLY=1",
+        "-DDIRECT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "pointer-read-flow"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DINDEXED=1",
+        "-DEARLY=1",
+        "-DDIRECT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_once.stdout"
+    }
+  ]
+}

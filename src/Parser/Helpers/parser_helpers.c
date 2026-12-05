@@ -152,7 +152,7 @@ static bool isSystemHeaderPath(const char* file) {
 
 static void printParseErrorImpl(const char* expected,
                                 Parser* parser,
-                                bool preferTokenSpelling) {
+                                bool preferTokenSpelling, const SourceRange* anchor) {
     if (!parser) return;
     if (parser->suppressErrors) return;
     const Token* tok = &parser->currentToken;
@@ -160,6 +160,7 @@ static void printParseErrorImpl(const char* expected,
     if (!preferTokenSpelling && tok && tok->macroCallSite.start.file) {
         loc = &tok->macroCallSite;
     }
+    if (anchor) loc = anchor;
     const char* got = tok && tok->value ? tok->value : "<eof>";
     const char* file = (loc && loc->start.file) ? loc->start.file : "<unknown>";
     int line = (loc ? loc->start.line : -1);
@@ -188,11 +189,15 @@ static void printParseErrorImpl(const char* expected,
 }
 
 void printParseError(const char* expected, Parser* parser) {
-    printParseErrorImpl(expected, parser, false);
+    printParseErrorImpl(expected, parser, false, NULL);
+}
+
+void printParseErrorAtRange(const char* expected, Parser* parser, SourceRange range) {
+    printParseErrorImpl(expected, parser, false, &range);
 }
 
 void printParseErrorAtTokenSpelling(const char* expected, Parser* parser) {
-    printParseErrorImpl(expected, parser, true);
+    printParseErrorImpl(expected, parser, true, NULL);
 }
 
 void markParserFatalError(Parser* parser) {

@@ -1,3 +1,4 @@
 Diagnostics:
+Error: Expected ':' in ternary expression at tests/final/cases/13__ir_reject_parser_recovery_ternary_missing_colon_then_call_too_few_args.c:7 (got '3')
 Error at (8:12): Too few arguments in call to 'add2' (expected 2, got 1)
    Spelling: tests/final/cases/13__ir_reject_parser_recovery_ternary_missing_colon_then_call_too_few_args.c:8:12

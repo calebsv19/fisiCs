@@ -1,0 +1,739 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "torture-differential",
+  "tests": [
+    {
+      "id": "15__storage_wave_array_units_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DVARIANT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DVARIANT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_row.stdout"
+    },
+    {
+      "id": "15__storage_wave_array_units_write",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DVARIANT=1"
+      ],
+      "expects": [
+        "expect/15__storage_wave_array_units_write.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_array_units_use",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DVARIANT=2"
+      ],
+      "expects": [
+        "expect/15__storage_wave_array_units_use.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_array_kind_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DVARIANT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DVARIANT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_row.stdout"
+    },
+    {
+      "id": "15__storage_wave_array_kind_write",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DVARIANT=1"
+      ],
+      "expects": [
+        "expect/15__storage_wave_array_kind_write.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_array_kind_use",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DVARIANT=2"
+      ],
+      "expects": [
+        "expect/15__storage_wave_array_kind_use.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_row_alias_units_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DVARIANT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DVARIANT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_row.stdout"
+    },
+    {
+      "id": "15__storage_wave_row_alias_kind_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DVARIANT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DVARIANT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_row.stdout"
+    },
+    {
+      "id": "15__storage_wave_field_alias_units_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DVARIANT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DVARIANT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_row.stdout"
+    },
+    {
+      "id": "15__storage_wave_field_alias_units_write",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DVARIANT=1"
+      ],
+      "expects": [
+        "expect/15__storage_wave_field_alias_units_write.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_field_alias_units_use",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DVARIANT=2"
+      ],
+      "expects": [
+        "expect/15__storage_wave_field_alias_units_use.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_field_alias_kind_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DVARIANT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DVARIANT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_row.stdout"
+    },
+    {
+      "id": "15__storage_wave_field_alias_kind_write",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DVARIANT=1"
+      ],
+      "expects": [
+        "expect/15__storage_wave_field_alias_kind_write.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_field_alias_kind_use",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DVARIANT=2"
+      ],
+      "expects": [
+        "expect/15__storage_wave_field_alias_kind_use.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_branch_units_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DVARIANT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DVARIANT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_branch.stdout"
+    },
+    {
+      "id": "15__storage_wave_branch_units_write",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DVARIANT=1"
+      ],
+      "expects": [
+        "expect/15__storage_wave_branch_units_write.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_branch_units_use",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DVARIANT=2"
+      ],
+      "expects": [
+        "expect/15__storage_wave_branch_units_use.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_branch_kind_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DVARIANT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DVARIANT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_branch.stdout"
+    },
+    {
+      "id": "15__storage_wave_branch_kind_write",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DVARIANT=1"
+      ],
+      "expects": [
+        "expect/15__storage_wave_branch_kind_write.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_branch_kind_use",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_access_wave.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DVARIANT=2"
+      ],
+      "expects": [
+        "expect/15__storage_wave_branch_kind_use.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_base_valid",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=0",
+        "-DRHS_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=0",
+        "-DRHS_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_metres.stdout"
+    },
+    {
+      "id": "15__storage_wave_base_wrong",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=0",
+        "-DRHS_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__storage_wave_base_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_renamed_valid",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=3",
+        "-DRHS_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3",
+        "-DRHS_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_two_cells.stdout"
+    },
+    {
+      "id": "15__storage_wave_renamed_wrong",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=3",
+        "-DRHS_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__storage_wave_renamed_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_roundtrip_valid",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=4",
+        "-DRHS_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4",
+        "-DRHS_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_wave_metres.stdout"
+    },
+    {
+      "id": "15__storage_wave_roundtrip_wrong",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=4",
+        "-DRHS_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__storage_wave_roundtrip_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_wave_scope_renamed",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_scope_leak.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DRENAMED=1"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DRENAMED=1"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__storage_wave_multitu_match_ab",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_units_provider.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "probes/diagnostics/15__storage_units_provider.c",
+        "probes/diagnostics/15__storage_units_caller.c"
+      ],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__storage_wave_multitu_match_ba",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_units_caller.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "probes/diagnostics/15__storage_units_caller.c",
+        "probes/diagnostics/15__storage_units_provider.c"
+      ],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__storage_wave_dereference_unit_conflict",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_subscript_unit.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DINDEX=0"
+      ],
+      "expects": [
+        "expect/15__storage_wave_dereference_unit_conflict.diagjson"
+      ],
+      "tags": [
+        "storage-access-wave"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    }
+  ]
+}

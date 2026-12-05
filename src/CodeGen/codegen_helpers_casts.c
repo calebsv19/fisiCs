@@ -58,7 +58,9 @@ static CGValueCategory cg_classify_parsed_type(const ParsedType* type) {
         case TYPE_UNION:
             return CG_VALUE_AGGREGATE;
         case TYPE_ENUM:
-            return CG_VALUE_SIGNED_INT;
+            return (type->isUnsigned || (type->inlineEnumDef &&
+                type->inlineEnumDef->enumDef.unsignedIntRepresentation))
+                ? CG_VALUE_UNSIGNED_INT : CG_VALUE_SIGNED_INT;
         case TYPE_PRIMITIVE:
             switch (type->primitiveType) {
                 case TOKEN_BOOL:
@@ -108,12 +110,12 @@ static bool cg_should_treat_as_unsigned(CodegenContext* ctx,
                                         LLVMTypeRef llvmType) {
     if (parsedType) {
         const ParsedType* resolved = parsedType;
-        const SemanticModel* model = cg_context_get_semantic_model(ctx);
-        if (model && parsedType->kind == TYPE_NAMED && parsedType->userTypeName) {
-            const Symbol* sym = semanticModelLookupGlobal(model, parsedType->userTypeName);
-            if (sym && sym->kind == SYMBOL_TYPEDEF) {
-                resolved = &sym->type;
-            }
+        /* Preserve signedness through typedef chains, including local aliases.
+           The resolver stops at pointer/array derivations and non-alias tags. */
+        for (unsigned depth = 0; depth < 64u; ++depth) {
+            const ParsedType* next = cg_resolve_typedef_parsed_type(ctx, resolved);
+            if (!next || next == resolved) break;
+            resolved = next;
         }
         CGValueCategory category = cg_classify_parsed_type(resolved);
         return cg_is_unsigned_category(category);
@@ -329,6 +331,16 @@ LLVMValueRef cg_cast_value(CodegenContext* ctx,
     }
 
     if (srcKind == LLVMIntegerTypeKind && dstKind == LLVMPointerTypeKind) {
+        /* LLVM inttoptr zero-extends narrow integers. Preserve the C source
+         * signedness before converting to the target pointer representation. */
+        LLVMTargetDataRef layout = LLVMGetModuleDataLayout(ctx->module);
+        LLVMTypeRef pointerInt = LLVMIntPtrTypeForASInContext(
+            ctx->llvmContext, layout, LLVMGetPointerAddressSpace(targetType));
+        if (LLVMGetIntTypeWidth(sourceType) < LLVMGetIntTypeWidth(pointerInt)) {
+            value = srcUnsigned
+                ? LLVMBuildZExt(ctx->builder, value, pointerInt, "ptr.zext")
+                : LLVMBuildSExt(ctx->builder, value, pointerInt, "ptr.sext");
+        }
         return LLVMBuildIntToPtr(ctx->builder, value, targetType, tag);
     }
 

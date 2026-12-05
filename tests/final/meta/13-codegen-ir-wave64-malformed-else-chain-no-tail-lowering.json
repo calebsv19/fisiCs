@@ -17,9 +17,20 @@
         "define i32 @wave64_else_if_tail_function"
       ],
       "standard": "c99",
-      "tags": ["codegen-ir", "negative", "parser-recovery", "else-if", "incomplete-binary", "semantic-hard-error", "no-tail-lowering", "compile-only", "wave64"],
+      "tags": [
+        "codegen-ir",
+        "negative",
+        "parser-recovery",
+        "else-if",
+        "incomplete-binary",
+        "semantic-hard-error",
+        "no-tail-lowering",
+        "compile-only",
+        "wave64"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "13__probe_wave64_double_else_no_tail_lowering",
@@ -34,7 +45,17 @@
         "define i32 @wave64_double_else_tail_function"
       ],
       "standard": "c99",
-      "tags": ["codegen-ir", "negative", "parser-recovery", "else", "duplicate-else", "hard-error", "no-tail-lowering", "compile-only", "wave64"],
+      "tags": [
+        "codegen-ir",
+        "negative",
+        "parser-recovery",
+        "else",
+        "duplicate-else",
+        "hard-error",
+        "no-tail-lowering",
+        "compile-only",
+        "wave64"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -49,7 +70,14 @@
         "define i32 @wave64_clean_tail_function"
       ],
       "standard": "c99",
-      "tags": ["codegen-ir", "else-if", "no-tail-lowering", "non-vacuous-control", "compile-only", "wave64"],
+      "tags": [
+        "codegen-ir",
+        "else-if",
+        "no-tail-lowering",
+        "non-vacuous-control",
+        "compile-only",
+        "wave64"
+      ],
       "requires": [],
       "status": "ok"
     }

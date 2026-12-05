@@ -31,9 +31,9 @@
         "mixed",
         "ordering"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__parserdiag__mixed__switch_case_missing_colon_then_undeclared",
@@ -63,9 +63,9 @@
         "mixed",
         "cascade"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

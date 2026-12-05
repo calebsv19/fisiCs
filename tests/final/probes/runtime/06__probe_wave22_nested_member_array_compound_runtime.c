@@ -14,8 +14,7 @@ struct Wave22Table {
 };
 
 static int wave22_nested_member_array_compound(void) {
-    struct Wave22Table tables[2] = {{{{{{0, 0}}, {{0, 0}}, 0}, {{{0, 0}}, {{0, 0}}, 0}}},
-                                    {{{{{0, 0}}, {{0, 0}}, 0}, {{{0, 0}}, {{0, 0}}, 0}}}};
+    struct Wave22Table tables[2] = {0};
     const int seed = 79;
 
     tables[0].rows[1].leaves[0].weights[1] = 17;

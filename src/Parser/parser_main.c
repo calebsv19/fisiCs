@@ -333,6 +333,8 @@ ASTNode* parseBlock(Parser* parser) {
         printf("Error: invalid block at line %d\n", parser->currentToken.line);
         return NULL;
     }
+    SourceRange opening = parser->currentToken.macroCallSite.start.file
+        ? parser->currentToken.macroCallSite : parser->currentToken.location;
     parserPushOrdinaryScope(parser);
     advance(parser);  // consume '{'
     size_t capacity = 4, count = 0; 
@@ -359,7 +361,7 @@ ASTNode* parseBlock(Parser* parser) {
         statements[count++] = stmt;
     }
     if (parser->currentToken.type != TOKEN_RBRACE) {
-        printf("Error: expected '}' at line %d\n", parser->currentToken.line);
+        printParseErrorAtRange("unclosed block starting here", parser, opening);
     } else {
         advance(parser);  // consume '}'
     }

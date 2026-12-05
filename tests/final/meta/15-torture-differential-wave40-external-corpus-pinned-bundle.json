@@ -74,7 +74,6 @@
         "expect/15__torture__corpus_pinned_macro_include_chain_reject.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -84,7 +83,8 @@
         "macro-chain"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__torture__corpus_pinned_typedef_decl_cycle_reject",
@@ -112,7 +112,6 @@
       "expects": [
         "expect/15__diagjson__corpus_pinned_macro_include_chain_reject.diagjson"
       ],
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -123,7 +122,8 @@
         "diagjson"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diagjson__corpus_pinned_typedef_decl_cycle_reject",

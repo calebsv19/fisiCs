@@ -10,7 +10,12 @@
       "expects": [
         "expect/14__diag__continue_outside_loop_reject.diag"
       ],
-      "tags": ["runtime", "diagnostic", "negative", "control"],
+      "tags": [
+        "runtime",
+        "diagnostic",
+        "negative",
+        "control"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -21,7 +26,12 @@
       "expects": [
         "expect/14__diag__break_outside_loop_reject.diag"
       ],
-      "tags": ["runtime", "diagnostic", "negative", "control"],
+      "tags": [
+        "runtime",
+        "diagnostic",
+        "negative",
+        "control"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -32,9 +42,16 @@
       "expects": [
         "expect/14__diag__case_outside_switch_reject.diag"
       ],
-      "tags": ["runtime", "diagnostic", "negative", "switch"],
+      "tags": [
+        "runtime",
+        "diagnostic",
+        "negative",
+        "switch"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "14__diag__default_outside_switch_reject",
@@ -43,9 +60,16 @@
       "expects": [
         "expect/14__diag__default_outside_switch_reject.diag"
       ],
-      "tags": ["runtime", "diagnostic", "negative", "switch"],
+      "tags": [
+        "runtime",
+        "diagnostic",
+        "negative",
+        "switch"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     }
   ]
 }

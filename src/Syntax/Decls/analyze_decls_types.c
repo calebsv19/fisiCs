@@ -272,6 +272,18 @@ static void canonicalizeParsedTypeAliases(Scope* scope, ParsedType* type, int de
         }
     }
 
+    if (type->kind == TYPE_ENUM) {
+        if (!type->inlineEnumDef && type->userTypeName) {
+            Symbol* tag = resolveTagInScopeChain(scope, type->userTypeName);
+            if (tag && tag->definition && tag->definition->type == AST_ENUM_DEFINITION)
+                type->inlineEnumDef = tag->definition;
+        }
+        if (type->inlineEnumDef) {
+            type->isUnsigned = type->inlineEnumDef->enumDef.unsignedIntRepresentation;
+            type->isLong = type->inlineEnumDef->enumDef.representationBits > 32;
+        }
+    }
+
     if ((type->kind == TYPE_STRUCT || type->kind == TYPE_UNION) &&
         type->userTypeName &&
         !type->inlineStructOrUnionDef) {
@@ -329,6 +341,18 @@ void freezeAggregateAliasesAtDeclaration(ParsedType* type, Scope* scope, int dep
             }
             type->inlineStructOrUnionDef = alias->type.inlineStructOrUnionDef;
             type->inlineEnumDef = alias->type.inlineEnumDef;
+        }
+    }
+
+    if (type->kind == TYPE_ENUM) {
+        if (!type->inlineEnumDef && type->userTypeName) {
+            Symbol* tag = resolveTagInScopeChain(scope, type->userTypeName);
+            if (tag && tag->definition && tag->definition->type == AST_ENUM_DEFINITION)
+                type->inlineEnumDef = tag->definition;
+        }
+        if (type->inlineEnumDef) {
+            type->isUnsigned = type->inlineEnumDef->enumDef.unsignedIntRepresentation;
+            type->isLong = type->inlineEnumDef->enumDef.representationBits > 32;
         }
     }
 
@@ -790,8 +814,13 @@ void evaluateArrayDerivations(ParsedType* type, Scope* scope) {
             continue;
         }
         if (deriv->as.array.sizeExpr) {
-            size_t len = 0;
-            if (tryEvaluateArrayLength(deriv->as.array.sizeExpr, scope, &len)) {
+            long long len = 0;
+            ASTNode* bound = deriv->as.array.sizeExpr;
+            if (constEvalInteger(bound, scope, &len, true)) {
+                if (len < 0) {
+                    reportErrorAtAstNode(bound, bound->line, "Array bound is negative", NULL);
+                    continue;
+                }
                 deriv->as.array.hasConstantSize = true;
                 deriv->as.array.constantSize = (long long)len;
                 deriv->as.array.isVLA = false;

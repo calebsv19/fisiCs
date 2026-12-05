@@ -1,4 +1,4 @@
 Diagnostics:
 Error: preprocessing failed
-tests/final/cases/03__issue_define_param_unclosed_reject.c:1:9: error: invalid parameter list in #define BAD
-tests/final/cases/03__issue_define_param_unclosed_reject.c:1:9: error: invalid parameter list in #define BAD
+tests/final/cases/03__issue_define_param_unclosed_reject.c:1:12: error: invalid parameter list in #define BAD
+tests/final/cases/03__issue_define_param_unclosed_reject.c:1:12: error: invalid parameter list in #define BAD

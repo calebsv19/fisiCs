@@ -1,4 +1,4 @@
 Diagnostics:
 Error: Unexpected token at start of expression at tests/final/cases/15__torture__malformed_token_stream_seeded_a_no_crash.c:3 (got '^')
-Error at (3:10): Operator '^' requires integer operands
-   Spelling: tests/final/cases/15__torture__malformed_token_stream_seeded_a_no_crash.c:3:10
+Error: Failed to parse expression at line 3
+Error: invalid statement inside block at line 3

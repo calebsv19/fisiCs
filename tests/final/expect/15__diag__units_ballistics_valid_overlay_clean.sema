@@ -26,6 +26,7 @@ Scope depth 0
   - typedef: __darwin_sigset_t
   - function: __builtin_object_size
   - function: sprintf
+  - function: __atomic_load_n
   - typedef: int64_t
   - function: fgetc
   - typedef: __darwin_pthread_rwlockattr_t
@@ -109,6 +110,7 @@ Scope depth 0
   - function: rewind
   - typedef: __darwin_nl_item
   - function: getdelim
+  - function: __atomic_fetch_add
   - function: ftrylockfile
   - function: fseek
   - typedef: __darwin_pthread_rwlock_t
@@ -182,6 +184,7 @@ Scope depth 0
   - function: freopen
   - function: clearerr
   - function: __c11_atomic_fetch_add
+  - function: __atomic_compare_exchange_n
   - function: strcat
   - function: getchar_unlocked
   - typedef: __darwin_pid_t

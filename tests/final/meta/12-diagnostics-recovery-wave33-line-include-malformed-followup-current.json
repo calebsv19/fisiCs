@@ -12,9 +12,18 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "diag", "parser-recovery", "expression", "semantic-followup", "wave33", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "parser-recovery",
+        "expression",
+        "semantic-followup",
+        "wave33",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__diagjson__wave33_line_expr_hole_then_undeclared_followup_current",
@@ -24,9 +33,18 @@
         "expect/12__diagjson__wave33_line_expr_hole_then_undeclared_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "diagjson", "parser-recovery", "expression", "semantic-followup", "wave33", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "expression",
+        "semantic-followup",
+        "wave33",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__diag__wave33_line_if_expr_hole_then_undeclared_followup_current",
@@ -37,9 +55,18 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "diag", "parser-recovery", "control-flow", "semantic-followup", "wave33", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "parser-recovery",
+        "control-flow",
+        "semantic-followup",
+        "wave33",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__diagjson__wave33_line_if_expr_hole_then_undeclared_followup_current",
@@ -49,9 +76,18 @@
         "expect/12__diagjson__wave33_line_if_expr_hole_then_undeclared_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "diagjson", "parser-recovery", "control-flow", "semantic-followup", "wave33", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "control-flow",
+        "semantic-followup",
+        "wave33",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__diag__wave33_include_bad_declarator_then_undeclared_followup_current",
@@ -62,7 +98,16 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "include", "diag", "parser-recovery", "declarator", "semantic-followup", "wave33", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "include",
+        "diag",
+        "parser-recovery",
+        "declarator",
+        "semantic-followup",
+        "wave33",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -74,7 +119,16 @@
         "expect/12__diagjson__wave33_include_bad_declarator_then_undeclared_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "include", "diagjson", "parser-recovery", "declarator", "semantic-followup", "wave33", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "include",
+        "diagjson",
+        "parser-recovery",
+        "declarator",
+        "semantic-followup",
+        "wave33",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -87,9 +141,19 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "include", "diag", "parser-recovery", "initializer", "semantic-followup", "wave33", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "include",
+        "diag",
+        "parser-recovery",
+        "initializer",
+        "semantic-followup",
+        "wave33",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__diagjson__wave33_include_initializer_expr_hole_then_type_followup_current",
@@ -99,9 +163,19 @@
         "expect/12__diagjson__wave33_include_initializer_expr_hole_then_type_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "include", "diagjson", "parser-recovery", "initializer", "semantic-followup", "wave33", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "include",
+        "diagjson",
+        "parser-recovery",
+        "initializer",
+        "semantic-followup",
+        "wave33",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

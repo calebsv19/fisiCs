@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "preprocessor",
+  "tests": [
+    {
+      "id": "03__runtime_valid_stringize",
+      "bucket": "preprocessor",
+      "input": "probes/diagnostics/12__paired_frontier_invalid_stringize.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "03__reject_invalid_stringize",
+      "bucket": "preprocessor",
+      "input": "probes/diagnostics/12__paired_frontier_invalid_stringize.c",
+      "expects": [
+        "expect/03__reject_invalid_stringize.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "03__runtime_valid_paste",
+      "bucket": "preprocessor",
+      "input": "probes/diagnostics/12__paired_frontier_invalid_paste.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "03__reject_invalid_paste",
+      "bucket": "preprocessor",
+      "input": "probes/diagnostics/12__paired_frontier_invalid_paste.c",
+      "expects": [
+        "expect/03__reject_invalid_paste.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "03__reject_duplicate_macro_formal",
+      "bucket": "preprocessor",
+      "input": "probes/diagnostics/12__paired_frontier_duplicate_macro_parameter.c",
+      "expects": [
+        "expect/03__reject_duplicate_macro_formal.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "03__runtime_distinct_macro_formals",
+      "bucket": "preprocessor",
+      "input": "probes/diagnostics/12__paired_frontier_duplicate_macro_parameter.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "03__reject_unused_stringize",
+      "bucket": "preprocessor",
+      "input": "cases/03__unused_macro_constraint.c",
+      "expects": [
+        "expect/03__reject_unused_stringize.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=1"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "03__reject_unused_paste",
+      "bucket": "preprocessor",
+      "input": "cases/03__unused_macro_constraint.c",
+      "expects": [
+        "expect/03__reject_unused_paste.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=2"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "03__reject_unused_duplicate_formal",
+      "bucket": "preprocessor",
+      "input": "cases/03__unused_macro_constraint.c",
+      "expects": [
+        "expect/03__reject_unused_duplicate_formal.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=3"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "03__macro_replacement_spelling",
+      "bucket": "preprocessor",
+      "input": "cases/03__macro_replacement_spelling.c",
+      "expects": [
+        "expect/03__macro_replacement_spelling.tokens"
+      ],
+      "expect_compile_exit": 0,
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [
+        "token-dump"
+      ],
+      "status": "ok"
+    }
+  ]
+}

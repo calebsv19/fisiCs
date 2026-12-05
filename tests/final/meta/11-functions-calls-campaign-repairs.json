@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "functions-calls",
+  "tests": [
+    {
+      "id": "11__runtime_callback_designator",
+      "bucket": "functions-calls",
+      "input": "cases/11__callback_designator.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": []
+    },
+    {
+      "id": "11__reject_callback_designator_arity",
+      "bucket": "functions-calls",
+      "input": "cases/11__callback_designator.c",
+      "expects": [
+        "expect/11__reject_callback_designator_arity.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DWRONG_ARITY"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "11__reject_callback_row_decay",
+      "bucket": "functions-calls",
+      "input": "cases/12__paired_callback_declarator.c",
+      "expects": [
+        "expect/11__reject_callback_row_decay.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=5"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "11__reject_trailing_call_comma",
+      "bucket": "functions-calls",
+      "input": "probes/diagnostics/12__paired_frontier_trailing_call_comma.c",
+      "expects": [
+        "expect/11__reject_trailing_call_comma.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "11__runtime_initializer_trailing_comma",
+      "bucket": "functions-calls",
+      "input": "probes/diagnostics/12__paired_frontier_trailing_call_comma.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "11__reject_callback_subscript",
+      "bucket": "functions-calls",
+      "input": "cases/12__paired_callback_declarator.c",
+      "expects": [
+        "expect/11__reject_callback_subscript.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=3"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "11__reject_function_pointer_index",
+      "bucket": "functions-calls",
+      "input": "cases/11__callback_designator.c",
+      "expects": [
+        "expect/11__reject_function_pointer_index.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFUNCTION_INDEX"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    }
+  ]
+}

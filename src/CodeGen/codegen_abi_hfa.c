@@ -54,3 +54,13 @@ bool cg_aarch64_hfa(CodegenContext *ctx, LLVMTypeRef t) {
   unsigned count = 0;
   return members(t, &scalar, &count, 0) && count > 0;
 }
+
+LLVMTypeRef cg_aarch64_hfa_abi_type(CodegenContext *ctx, LLVMTypeRef t) {
+  if (!cg_aarch64_hfa(ctx, t)) return NULL;
+  LLVMTypeRef scalar = NULL;
+  unsigned count = 0;
+  if (!members(t, &scalar, &count, 0)) return NULL;
+  /* LLVM arrays preserve the homogeneous group when FP registers exhaust;
+   * a literal record parameter can otherwise be split across registers/stack. */
+  return LLVMArrayType(scalar, count);
+}

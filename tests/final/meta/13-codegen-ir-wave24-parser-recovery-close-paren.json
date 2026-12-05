@@ -19,7 +19,9 @@
         "control"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_while_missing_rparen",
@@ -37,7 +39,9 @@
         "control"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_do_while_missing_rparen",
@@ -73,7 +77,9 @@
         "control"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_switch_missing_rparen",

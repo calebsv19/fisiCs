@@ -19,6 +19,8 @@ const CCTagFieldLayout* analyzeExprLookupFieldLayout(const TypeInfo* base,
                                                      const char* fieldName,
                                                      Scope* scope);
 
+bool analyzeGnuAtomicCall(ASTNode* node, Scope* scope, const char* name,
+                          const TypeInfo* args, TypeInfo* result);
 TypeInfo analyzeFunctionCallExpression(ASTNode* node, Scope* scope);
 TypeInfo analyzePointerDereferenceExpression(ASTNode* node, Scope* scope);
 TypeInfo analyzeMemberAccessExpression(ASTNode* node, Scope* scope);

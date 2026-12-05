@@ -19,7 +19,9 @@
         "control"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_while_missing_lparen",
@@ -37,7 +39,9 @@
         "control"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_do_while_missing_lparen",
@@ -55,7 +59,9 @@
         "control"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_for_missing_lparen",
@@ -73,7 +79,9 @@
         "control"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     }
   ]
 }

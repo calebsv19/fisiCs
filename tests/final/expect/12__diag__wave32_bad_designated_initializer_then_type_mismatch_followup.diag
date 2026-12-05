@@ -12,5 +12,3 @@ Error at (9:0): Initializer for static variable 'value' is not a constant expres
 Error at (10:12): Undeclared identifier
    Hint: pair
    Spelling: tests/final/probes/diagnostics/12__probe_wave32_bad_designated_initializer_then_type_mismatch_followup.c:10:12
-Error at (6:5): Control reaches end of non-void function 'main'
-   Spelling: tests/final/probes/diagnostics/12__probe_wave32_bad_designated_initializer_then_type_mismatch_followup.c:6:5

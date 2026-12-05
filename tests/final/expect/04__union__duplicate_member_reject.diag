@@ -1,3 +1,4 @@
 Diagnostics:
-Error at (0:0): Duplicate field name in aggregate type
+Error at (3:11): Duplicate field name in aggregate type
    Hint: value
+   Spelling: tests/final/cases/04__union__duplicate_member_reject.c:3:11

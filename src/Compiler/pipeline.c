@@ -208,6 +208,7 @@ static const char* token_type_name(TokenType type) {
         case TOKEN_BLOCK_COMMENT: return "TOKEN_BLOCK_COMMENT";
         case TOKEN_ASM: return "TOKEN_ASM";
         case TOKEN_EOF: return "TOKEN_EOF";
+        case TOKEN_PP_NUMBER: return "TOKEN_PP_NUMBER";
         case TOKEN_UNKNOWN: return "TOKEN_UNKNOWN";
         default: return "TOKEN_UNKNOWN";
     }
@@ -433,6 +434,7 @@ static bool compiler_run_frontend_internal(CompilerContext* ctx,
 
     Lexer lexer;
     initLexer(&lexer, rootFile->contents, rootFile->path, preprocessor.enableTrigraphs);
+    lexer.preprocessingNumbers = true;
 
     scope = profiler_begin("lex");
     if (!token_buffer_fill_from_lexer(&tokenBuffer, &lexer)) {
@@ -984,7 +986,11 @@ int compile_translation_unit(const CompileOptions* options, CompileResult* outRe
                     LLVMSetLinkage(falseGlobal, LLVMInternalLinkage);
                 }
                 result.codegenCtx = codegenCtx;
-                result.module = codegen_get_module(codegenCtx);
+                if (!codegen_had_error(codegenCtx)) {
+                    result.module = codegen_get_module(codegenCtx);
+                } else {
+                    fprintf(stderr, "Error: LLVM code generation failed; output withheld\n");
+                }
             }
             profiler_end(codegenScope);
         } else {
@@ -1002,7 +1008,7 @@ int compile_translation_unit(const CompileOptions* options, CompileResult* outRe
         }
     }
 
-    status = 0;
+    status = (options->enableCodegen && semaErrors == 0 && !result.module) ? 1 : 0;
 
 cleanup:
     if (outResult) {

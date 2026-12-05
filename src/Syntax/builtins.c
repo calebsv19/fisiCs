@@ -433,6 +433,11 @@ void seedBuiltins(Scope* globalScope) {
     addVariadicBuiltin(scope, "atomic_thread_fence", voidType());
     addVariadicBuiltin(scope, "atomic_signal_fence", voidType());
     addVariadicBuiltin(scope, "atomic_init", voidType());
+    addVariadicBuiltin(scope, "__atomic_load_n", longType(true));
+    addVariadicBuiltin(scope, "__atomic_fetch_add", longType(true));
+    ParsedType atomicBool = intType();
+    atomicBool.primitiveType = TOKEN_BOOL;
+    addVariadicBuiltin(scope, "__atomic_compare_exchange_n", atomicBool);
     addVariadicBuiltin(scope, "__c11_atomic_load", longType(true));
     addVariadicBuiltin(scope, "__c11_atomic_store", voidType());
     addVariadicBuiltin(scope, "__c11_atomic_exchange", longType(true));

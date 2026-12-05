@@ -182,6 +182,14 @@ bool preprocess_tokens(Preprocessor* pp,
             }
         }
         const Token* tok = &input->tokens[i];
+        // A line containing only # (possibly followed by a comment) is a null
+        // directive. Do not confuse a stray mid-line # with this valid form.
+        if (tok->type == TOKEN_HASH &&
+            (i == 0 || input->tokens[i - 1].line < tok->line) &&
+            (i + 1 == input->count || input->tokens[i + 1].type == TOKEN_EOF ||
+             input->tokens[i + 1].line > tok->line)) {
+            continue;
+        }
         bool active = conditional_stack_is_active(condStack, condDepth);
         if (counterEnabled && tok->type != TOKEN_EOF) {
             size_t tokenCost = 1;
@@ -907,6 +915,19 @@ bool preprocessor_run(Preprocessor* pp,
         pushed = pp_include_stack_push(pp, rootPath, origin, originIndex);
     }
     bool ok = preprocess_tokens(pp, input, output, true);
+    // SDK version spellings may be discarded, stringified or pasted into an
+    // identifier. Any preprocessing number left in the C token stream is invalid.
+    if (ok) {
+        for (size_t i = 0; i < output->count; ++i) {
+            const Token* tok = &output->tokens[i];
+            if (tok->type == TOKEN_PP_NUMBER) {
+                pp_report_diag(pp, tok, DIAG_ERROR, CDIAG_PREPROCESSOR_GENERIC,
+                               "Invalid numeric literal suffix after macro expansion: %s",
+                               tok->value ? tok->value : "");
+                ok = false;
+            }
+        }
+    }
     if (!ok && output && output->count > 0) {
         Token eof = {0};
         eof.type = TOKEN_EOF;

@@ -27,7 +27,8 @@
         "wave62"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "13__probe_wave62_clean_tail_lowering_companion",

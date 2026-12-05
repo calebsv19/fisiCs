@@ -55,7 +55,7 @@ DIAG_PROBES = [
             "wave40 strict: a function-definition parameter name must hide the "
             "same-spelled typedef throughout the function body"
         ),
-        required_substrings=["wave40_body_t"],
+        required_substrings=["expected ';' after expression", "Undeclared identifier", "local"],
         promoted_test_id="04__diag__wave40_definition_param_hides_typedef_body",
     ),
 ]

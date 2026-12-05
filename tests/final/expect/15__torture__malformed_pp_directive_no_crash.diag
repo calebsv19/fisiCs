@@ -1,4 +1,4 @@
 Diagnostics:
 Error: preprocessing failed
-tests/final/cases/15__torture__malformed_pp_directive_no_crash.c:1:9: error: invalid parameter list in #define BROKEN
-tests/final/cases/15__torture__malformed_pp_directive_no_crash.c:1:9: error: invalid parameter list in #define BROKEN
+tests/final/cases/15__torture__malformed_pp_directive_no_crash.c:1:15: error: invalid parameter list in #define BROKEN
+tests/final/cases/15__torture__malformed_pp_directive_no_crash.c:1:15: error: invalid parameter list in #define BROKEN

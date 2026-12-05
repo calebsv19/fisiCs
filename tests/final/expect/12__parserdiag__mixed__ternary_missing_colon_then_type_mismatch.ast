@@ -8,7 +8,9 @@ PROGRAM
         TYPE: void
         IDENTIFIER __unnamed_param0
     BLOCK
-      NUMBER_LITERAL 3
+      VAR_DECL
+        TYPE: int
+        IDENTIFIER x
       VAR_DECL
         TYPE: int*
         IDENTIFIER p

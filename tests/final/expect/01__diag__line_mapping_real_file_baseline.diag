@@ -1,3 +1,2 @@
 Diagnostics:
-Error at (5:13): Operator '+' requires arithmetic operands
-   Spelling: tests/final/probes/diagnostics/01__probe_line_mapping_real_file_baseline.c:5:13
+Error: Unexpected token at start of expression at tests/final/probes/diagnostics/01__probe_line_mapping_real_file_baseline.c:5 (got ')')

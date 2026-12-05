@@ -10,6 +10,10 @@
 #include "Lexer/lexer.h"
 #include "Lexer/token_buffer.h"
 
+#ifndef FISICS_VERSION
+#define FISICS_VERSION "unknown"
+#endif
+
 static bool tokenize_macro_replacement(const char* value, PPTokenBuffer* out) {
     if (!out) return false;
     pp_token_buffer_init_local(out);
@@ -19,6 +23,7 @@ static bool tokenize_macro_replacement(const char* value, PPTokenBuffer* out) {
 
     Lexer lexer;
     initLexer(&lexer, value, "<command-line-macro>", false);
+    lexer.preprocessingNumbers = true;
 
     TokenBuffer raw = {0};
     token_buffer_init(&raw);
@@ -189,6 +194,10 @@ static void define_default_builtins(Preprocessor* pp) {
     define_builtin_object(pp, "__arm64__", "1");
     define_builtin_object(pp, "__LP64__", "1");
     define_builtin_object(pp, "__clang__", "1");
+    /* Keep the advertised compatibility identity, but report our own producer.
+     * CLI definitions are applied afterward and retain their override policy. */
+    define_builtin_object(pp, "__clang_version__",
+                          "\"fisiCs " FISICS_VERSION " (Clang compatibility)\"");
     define_builtin_object(pp, "__GNUC__", "4");
     define_builtin_object(pp, "__GNUC_MINOR__", "2");
     define_builtin_object(pp, "__GNUC_PATCHLEVEL__", "1");

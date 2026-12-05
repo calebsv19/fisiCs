@@ -29,7 +29,6 @@
         "expect/15__torture__malformed_pp_macro_paste_fragments_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -38,7 +37,8 @@
         "macro-paste"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 0
     },
     {
       "id": "15__diagjson__malformed_pp_unterminated_if_chain_no_crash",
@@ -65,7 +65,6 @@
       "expects": [
         "expect/15__diagjson__malformed_pp_macro_paste_fragments_no_crash.diagjson"
       ],
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -75,7 +74,14 @@
         "macro-paste"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "run": true,
+      "expect_exit": 1,
+      "differential": true,
+      "clang_args": [
+        "-std=gnu99"
+      ],
+      "allow_empty_diag_json": true
     }
   ]
 }

@@ -527,7 +527,7 @@ DIAG_PROBES = [
         probe_id='07__probe_constexpr_array_size_reject',
         source=PROBE_DIR / 'diagnostics/07__probe_constexpr_array_size_reject.c',
         note='file-scope array size must be an integer constant expression',
-        required_substrings=['constant'],
+        required_substrings=["Variable-length array 'values'", 'not allowed at static storage duration'],
     ),
     DiagnosticProbe(
         probe_id='07__probe_constexpr_case_label_reject',

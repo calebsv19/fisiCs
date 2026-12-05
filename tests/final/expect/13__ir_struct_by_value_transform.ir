@@ -1,7 +1,7 @@
 IR:
 ; ModuleID = 'compiler_module'
 source_filename = "compiler_module"
-target datalayout = "e-p:64:64:64-i8:8-i16:16-i32:32-i64:64-f32:32-f64:64-f64:64-a:0:128-n8:16:32:64"
+target datalayout = "e-p:64:64:64-i8:8-i16:16-i32:32-i64:64-i128:128-f32:32-f64:64-f64:64-a:0:128-n8:16:32:64"
 
 %Pair = type { i32, i64 }
 
@@ -12,6 +12,7 @@ target datalayout = "e-p:64:64:64-i8:8-i16:16-i32:32-i64:64-f32:32-f64:64-f64:64
 
 define internal [2 x i64] @tweak([2 x i64] %0, i32 %1) {
 entry:
+  %ret.abi.pack.slot = alloca [2 x i64], align 8
   %d = alloca i32, align 4
   %ret.abi.unpack.slot = alloca %Pair, align 16
   %p = alloca %Pair, align 16
@@ -32,8 +33,11 @@ entry:
   %compound.load4 = load i64, ptr %fieldPtr2, align 8
   %compound.add5 = add i64 %compound.load4, %multmp
   store i64 %compound.add5, ptr %fieldPtr2, align 8
-  %p6 = load [2 x i64], ptr %p, align 8
-  ret [2 x i64] %p6
+  %p6 = load %Pair, ptr %p, align 8
+  store [2 x i64] zeroinitializer, ptr %ret.abi.pack.slot, align 8
+  store %Pair %p6, ptr %ret.abi.pack.slot, align 8
+  %return.abi.pack = load [2 x i64], ptr %ret.abi.pack.slot, align 8
+  ret [2 x i64] %return.abi.pack
 }
 
 define i32 @main() {

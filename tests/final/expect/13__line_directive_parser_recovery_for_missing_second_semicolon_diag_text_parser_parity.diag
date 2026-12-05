@@ -1,2 +1,3 @@
 Diagnostics:
-Semantic analysis: no issues found.
+Error: expected ';' after for-loop condition at line 132004
+Warning at (132007:0): Unreachable statement

@@ -31,7 +31,6 @@
         "expect/15__diag__malformed_macro_call_trailing_comma_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -41,7 +40,8 @@
         "macro-call"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diag__malformed_pp_if_chain_no_crash",

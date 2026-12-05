@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "initializers-layout",
+  "tests": [
+    {
+      "id": "08__followup_row_auto_clean",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_designated_row.c",
+      "standard": "c99",
+      "args": [
+        "-DSTORAGE=",
+        "-DBAD=0"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DSTORAGE=",
+        "-DBAD=0"
+      ]
+    },
+    {
+      "id": "08__followup_row_auto_bad",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_designated_row.c",
+      "standard": "c99",
+      "args": [
+        "-DSTORAGE=",
+        "-DBAD=1"
+      ],
+      "expects": [
+        "expect/08__followup_row_auto_bad.diagjson"
+      ],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "08__followup_row_static_clean",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_designated_row.c",
+      "standard": "c99",
+      "args": [
+        "-DSTORAGE=static",
+        "-DBAD=0"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DSTORAGE=static",
+        "-DBAD=0"
+      ]
+    },
+    {
+      "id": "08__followup_row_static_bad",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_designated_row.c",
+      "standard": "c99",
+      "args": [
+        "-DSTORAGE=static",
+        "-DBAD=1"
+      ],
+      "expects": [
+        "expect/08__followup_row_static_bad.diagjson"
+      ],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "08__followup_compound_explicit_clean",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_compound_row.c",
+      "standard": "c99",
+      "args": [
+        "-DALIAS=0",
+        "-DBAD=0"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DALIAS=0",
+        "-DBAD=0"
+      ]
+    },
+    {
+      "id": "08__followup_compound_explicit_bad",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_compound_row.c",
+      "standard": "c99",
+      "args": [
+        "-DALIAS=0",
+        "-DBAD=1"
+      ],
+      "expects": [
+        "expect/08__followup_compound_explicit_bad.diagjson"
+      ],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "08__followup_compound_typedef_clean",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_compound_row.c",
+      "standard": "c99",
+      "args": [
+        "-DALIAS=1",
+        "-DBAD=0"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DALIAS=1",
+        "-DBAD=0"
+      ]
+    },
+    {
+      "id": "08__followup_compound_typedef_bad",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_compound_row.c",
+      "standard": "c99",
+      "args": [
+        "-DALIAS=1",
+        "-DBAD=1"
+      ],
+      "expects": [
+        "expect/08__followup_compound_typedef_bad.diagjson"
+      ],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "08__followup_compound_pointer_alias_clean",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_compound_row.c",
+      "standard": "c99",
+      "args": [
+        "-DALIAS=2",
+        "-DBAD=0"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DALIAS=2",
+        "-DBAD=0"
+      ]
+    },
+    {
+      "id": "08__followup_compound_pointer_alias_bad",
+      "bucket": "initializers-layout",
+      "input": "cases/08__followup_compound_row.c",
+      "standard": "c99",
+      "args": [
+        "-DALIAS=2",
+        "-DBAD=1"
+      ],
+      "expects": [
+        "expect/08__followup_compound_pointer_alias_bad.diagjson"
+      ],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    }
+  ]
+}

@@ -100,7 +100,8 @@ typedef enum {
     // ==============================
     TOKEN_ASM,
     TOKEN_EOF,
-    TOKEN_UNKNOWN
+    TOKEN_UNKNOWN,
+    TOKEN_PP_NUMBER // Underscored SDK preprocessing number; validate after expansion.
 
 } TokenType;
 

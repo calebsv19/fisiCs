@@ -80,7 +80,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diag__corpus_pinned_nested_decl_tail_replay_reject",
@@ -130,7 +131,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diagjson__corpus_pinned_nested_decl_tail_replay_reject",

@@ -20,7 +20,17 @@
       "link": true,
       "expect_compile_exit": 1,
       "standard": "c99",
-      "tags": ["diagnostics-recovery", "multitu", "parser-recovery", "semantic-hard-error", "line-directive", "provenance", "fail-closed", "clean-then-bad", "wave41"],
+      "tags": [
+        "diagnostics-recovery",
+        "multitu",
+        "parser-recovery",
+        "semantic-hard-error",
+        "line-directive",
+        "provenance",
+        "fail-closed",
+        "clean-then-bad",
+        "wave41"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -41,7 +51,17 @@
       "link": true,
       "expect_compile_exit": 1,
       "standard": "c99",
-      "tags": ["diagnostics-recovery", "multitu", "parser-recovery", "semantic-hard-error", "line-directive", "provenance", "fail-closed", "bad-then-clean", "wave41"],
+      "tags": [
+        "diagnostics-recovery",
+        "multitu",
+        "parser-recovery",
+        "semantic-hard-error",
+        "line-directive",
+        "provenance",
+        "fail-closed",
+        "bad-then-clean",
+        "wave41"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -60,7 +80,15 @@
       "differential": true,
       "differential_compiler": "clang",
       "standard": "c99",
-      "tags": ["diagnostics-recovery", "multitu", "repaired", "non-vacuous-control", "runtime", "differential", "wave41"],
+      "tags": [
+        "diagnostics-recovery",
+        "multitu",
+        "repaired",
+        "non-vacuous-control",
+        "runtime",
+        "differential",
+        "wave41"
+      ],
       "requires": [],
       "status": "ok"
     }

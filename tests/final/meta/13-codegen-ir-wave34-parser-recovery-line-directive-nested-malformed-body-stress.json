@@ -22,7 +22,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "13__line_directive_include_nested_if_while_missing_body_diag_text_parity",
@@ -44,7 +45,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "13__line_directive_nested_switch_for_missing_body_diag_text_parity",
@@ -65,7 +67,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "13__line_directive_include_nested_switch_for_missing_body_diag_text_parity",
@@ -87,7 +90,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "13__line_directive_nested_if_while_missing_body_diagjson_strict",
@@ -109,7 +113,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "13__line_directive_include_nested_if_while_missing_body_diagjson_strict",
@@ -132,7 +137,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "13__line_directive_nested_switch_for_missing_body_diagjson_strict",
@@ -154,7 +160,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "13__line_directive_include_nested_switch_for_missing_body_diagjson_strict",
@@ -177,7 +184,8 @@
         "probe-promotion"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

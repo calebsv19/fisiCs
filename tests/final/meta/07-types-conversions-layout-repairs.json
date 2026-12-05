@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "types-conversions",
+  "tests": [
+    {
+      "id": "07__layout_callback_slot_identity",
+      "bucket": "types-conversions",
+      "input": "cases/07__layout_callback_storage.c",
+      "standard": "c99",
+      "args": [
+        "-DBAD=0"
+      ],
+      "expects": [],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DBAD=0"
+      ]
+    },
+    {
+      "id": "07__layout_reject_unrelated_slot",
+      "bucket": "types-conversions",
+      "input": "cases/07__layout_callback_storage.c",
+      "standard": "c99",
+      "args": [
+        "-DBAD=1"
+      ],
+      "expects": [
+        "expect/07__layout_reject_unrelated_slot.diagjson"
+      ],
+      "tags": [
+        "layout-repairs"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    }
+  ]
+}

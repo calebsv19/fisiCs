@@ -233,7 +233,9 @@ LLVMValueRef codegenUnaryExpression(CodegenContext* ctx, ASTNode* node) {
                 const ParsedType* resolvedChain = cg_resolve_typedef_parsed_type(ctx, &chain);
                 if (resolvedChain &&
                     resolvedChain->kind != TYPE_INVALID &&
-                    parsedTypeIsDirectArray(resolvedChain)) {
+                    (parsedTypeIsDirectArray(resolvedChain) ||
+                     (resolvedChain->derivationCount > 0 &&
+                      resolvedChain->derivations[0].kind == TYPE_DERIVATION_FUNCTION))) {
                     parsedTypeFree(&chain);
                     parsedTypeFree(&operandParsedCopy);
                     if (hasDerivedPointerParsed) parsedTypeFree(&derivedPointerParsed);
@@ -390,9 +392,16 @@ LLVMValueRef codegenAssignment(CodegenContext* ctx, ASTNode* node) {
                     return NULL;
                 }
             }
-            LLVMValueRef tmp = cg_build_entry_alloca(ctx, targetType, "agg.tmp");
-            LLVMBuildStore(ctx->builder, value, tmp);
-            srcPtr = tmp;
+            if (callReturnType == targetType &&
+                LLVMGetTypeKind(LLVMTypeOf(value)) == LLVMPointerTypeKind) {
+                /* Aggregate expressions such as chained assignments can return
+                 * their storage address, not an SSA record value. */
+                srcPtr = value;
+            } else {
+                LLVMValueRef tmp = cg_build_entry_alloca(ctx, targetType, "agg.tmp");
+                LLVMBuildStore(ctx->builder, value, tmp);
+                srcPtr = tmp;
+            }
             srcType = targetType;
             srcParsed = targetParsed;
         }
@@ -569,7 +578,7 @@ LLVMValueRef codegenAssignment(CodegenContext* ctx, ASTNode* node) {
     storedValue = cg_cast_value(ctx,
                                 storedValue,
                                 storeType,
-                                NULL,
+                                strcmp(op, "=") == 0 ? valueParsed : NULL,
                                 targetParsed,
                                 "assign.cast");
     if (lvalInfo.isBitfield) {

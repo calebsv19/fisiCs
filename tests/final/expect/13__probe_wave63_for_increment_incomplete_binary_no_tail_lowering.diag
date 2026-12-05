@@ -1,3 +1,3 @@
 Diagnostics:
-Error at (6301:15): Operator '+' requires arithmetic operands
-   Spelling: virtual_wave63_for_increment_incomplete_binary.c:6301:15
+Error: Unexpected token at start of expression at virtual_wave63_for_increment_incomplete_binary.c:6301 (got ')')
+Error: Invalid increment in for-loop at line 6301

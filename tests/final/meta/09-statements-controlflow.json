@@ -195,6 +195,281 @@
       ],
       "requires": [],
       "status": "ok"
+    },
+    {
+      "id": "09__runtime_sdk_memory_barrier",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__runtime_sdk_memory_barrier.c",
+      "expects": [],
+      "standard": "gnu11",
+      "tags": [
+        "sdk-barrier"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "09__sdk_asm_operands_reject",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__sdk_asm_operands_reject.c",
+      "expects": [],
+      "standard": "gnu11",
+      "tags": [
+        "sdk-barrier"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "09__sdk_asm_text_reject",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__sdk_asm_text_reject.c",
+      "expects": [],
+      "standard": "gnu11",
+      "tags": [
+        "sdk-barrier"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "09__sdk_asm_other_clobber_reject",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__sdk_asm_other_clobber_reject.c",
+      "expects": [],
+      "standard": "gnu11",
+      "tags": [
+        "sdk-barrier"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "09__runtime_omitted_for_increment",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__runtime_omitted_for_increment.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "consumer-regression",
+        "for",
+        "return-analysis"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "09__omitted_for_break_reject",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__omitted_for_break_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "consumer-regression",
+        "for",
+        "return-analysis"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "09__omitted_for_goto_reject",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__omitted_for_goto_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "consumer-regression",
+        "for",
+        "return-analysis"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "09__conditioned_for_fallthrough_reject",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__conditioned_for_fallthrough_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "consumer-regression",
+        "for",
+        "return-analysis"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "09__runtime_main_implicit_empty_c99",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__runtime_main_implicit_empty.c",
+      "expects": [],
+      "standard": "c99",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "tags": [
+        "main",
+        "return"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "09__runtime_main_implicit_empty_c11",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__runtime_main_implicit_empty.c",
+      "expects": [],
+      "standard": "c11",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "tags": [
+        "main",
+        "return"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "09__runtime_main_implicit_empty_c17",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__runtime_main_implicit_empty.c",
+      "expects": [],
+      "standard": "c17",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "tags": [
+        "main",
+        "return"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "09__runtime_main_implicit_returning_call_c11",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__runtime_main_implicit_returning_call.c",
+      "expects": [],
+      "standard": "c11",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "tags": [
+        "main",
+        "return"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "09__runtime_main_implicit_typedef_c11",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__runtime_main_implicit_typedef.c",
+      "expects": [],
+      "standard": "c11",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "tags": [
+        "main",
+        "return"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "09__runtime_main_implicit_exit_zero_c11",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__runtime_main_implicit_exit_zero.c",
+      "expects": [],
+      "standard": "c11",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "tags": [
+        "main",
+        "return"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "09__runtime_main_implicit_exit_nonzero_c11",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__runtime_main_implicit_exit_nonzero.c",
+      "expects": [],
+      "standard": "c11",
+      "run": true,
+      "expect_exit": 7,
+      "differential": true,
+      "tags": [
+        "main",
+        "return"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "09__main_implicit_ordinary_reject",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__main_implicit_ordinary_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "expect_compile_exit": 1,
+      "tags": [
+        "main",
+        "return",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "09__main_implicit_partial_reject",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__main_implicit_partial_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "expect_compile_exit": 1,
+      "tags": [
+        "main",
+        "return",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "09__main_implicit_nonint_reject",
+      "bucket": "statements-controlflow",
+      "input": "cases/09__main_implicit_nonint_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "expect_compile_exit": 1,
+      "tags": [
+        "main",
+        "return",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
     }
   ]
 }

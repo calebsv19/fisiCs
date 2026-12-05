@@ -136,6 +136,91 @@
       ],
       "requires": [],
       "status": "ok"
+    },
+    {
+      "id": "07__runtime_sdk_function_pointer_storage",
+      "bucket": "types-conversions",
+      "input": "cases/07__runtime_sdk_function_pointer_storage.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-fortify"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "07__sdk_direct_function_void_reject",
+      "bucket": "types-conversions",
+      "input": "cases/07__sdk_direct_function_void_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-fortify"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "07__sdk_void_direct_function_reject",
+      "bucket": "types-conversions",
+      "input": "cases/07__sdk_void_direct_function_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-fortify"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "07__sdk_const_callback_storage_reject",
+      "bucket": "types-conversions",
+      "input": "cases/07__sdk_const_callback_storage_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-fortify"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "07__sdk_incompatible_callback_storage_reject",
+      "bucket": "types-conversions",
+      "input": "cases/07__sdk_incompatible_callback_storage_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-fortify"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "07__runtime_signed_integer_pointer_cast",
+      "bucket": "types-conversions",
+      "input": "cases/07__runtime_signed_integer_pointer_cast.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "integer-pointer-cast",
+        "target-compatibility"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
     }
   ]
 }

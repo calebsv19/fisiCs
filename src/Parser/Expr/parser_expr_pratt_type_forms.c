@@ -129,7 +129,7 @@ ASTNode* parseCastExpressionPratt(Parser* parser,
         advance(parser);
     }
 
-    ParsedType castType = parseTypeCtx(parser, TYPECTX_Strict);
+    ParsedType castType = parseTypeCtx(parser, TYPECTX_TypeNameSpecifiers);
     if (castType.kind == TYPE_INVALID) {
         printParseError("Invalid type in cast expression", parser);
         return NULL;
@@ -171,7 +171,7 @@ ASTNode* parseCompoundLiteralPratt(Parser* parser, bool alreadyConsumedLParen) {
         advance(parser);
     }
 
-    ParsedType literalType = parseTypeCtx(parser, TYPECTX_Strict);
+    ParsedType literalType = parseTypeCtx(parser, TYPECTX_TypeNameSpecifiers);
     if (literalType.kind == TYPE_INVALID) {
         printParseError("Invalid type in compound literal", parser);
         return NULL;

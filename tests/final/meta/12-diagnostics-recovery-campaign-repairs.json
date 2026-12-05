@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "diagnostics-recovery",
+  "tests": [
+    {
+      "id": "12__reject_do_while_delimiter",
+      "bucket": "diagnostics-recovery",
+      "input": "probes/diagnostics/12__paired_frontier_do_while.c",
+      "expects": [
+        "expect/12__reject_do_while_delimiter.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "12__runtime_do_while_delimiter",
+      "bucket": "diagnostics-recovery",
+      "input": "probes/diagnostics/12__paired_frontier_do_while.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "12__runtime_return_sum",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__return_adjacent_operands.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=0"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFAULT=0"
+      ]
+    },
+    {
+      "id": "12__reject_adjacent_integer",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__return_adjacent_operands.c",
+      "expects": [
+        "expect/12__reject_adjacent_integer.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=1"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "12__reject_adjacent_fraction",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__return_adjacent_operands.c",
+      "expects": [
+        "expect/12__reject_adjacent_fraction.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=2"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "12__reject_numeric_member",
+      "bucket": "diagnostics-recovery",
+      "input": "probes/diagnostics/12__paired_frontier_member_selector.c",
+      "expects": [
+        "expect/12__reject_numeric_member.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "12__runtime_named_member",
+      "bucket": "diagnostics-recovery",
+      "input": "probes/diagnostics/12__paired_frontier_member_selector.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "12__reject_sizeof_bitfield_location",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__sizeof_bitfield_location.c",
+      "expects": [
+        "expect/12__reject_sizeof_bitfield_location.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "12__reject_while_preserves_followup",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__unclosed_while_condition_recovery.c",
+      "expects": [
+        "expect/12__reject_while_preserves_followup.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    }
+  ]
+}

@@ -16,7 +16,8 @@
         "diagjson"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "01__line_directive_nonvoid_return_diagjson_current_zerozero",

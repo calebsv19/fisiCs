@@ -60,6 +60,8 @@ typedef struct FisicsUnitsExprBinding {
     const FisicsUnitsAnnotation* annotation;
     ParsedType symbolType;
     bool hasSymbolType;
+    bool takesPointerAddress;
+    bool mayModifyPointer; /* This identifier use writes or takes the address of pointer storage. */
     struct ASTNode* originNode; /* Actual resolved declaration, including raw storage. */
     struct ASTNode* functionDefinition;
     struct DesignatedInit* initializer;

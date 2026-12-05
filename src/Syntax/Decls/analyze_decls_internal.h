@@ -39,6 +39,7 @@ bool parsedTypeIsFlexibleArray(const ParsedType* type);
 uint64_t fingerprintStructLike(const ASTNode* node);
 uint64_t fingerprintEnumDefinition(const ASTNode* node);
 ParsedType makeEnumValueParsedType(void);
+void analyzeEnumMembers(ASTNode* node, Scope* scope);
 bool tryEvaluateArrayLength(ASTNode* sizeExpr, Scope* scope, size_t* outLen);
 const ParsedType* resolveTypedefInScope(const ParsedType* type, Scope* scope);
 void evaluateArrayDerivations(ParsedType* type, Scope* scope);

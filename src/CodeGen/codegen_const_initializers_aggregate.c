@@ -3,10 +3,17 @@
 #include "codegen_const_initializers_internal.h"
 
 #include "codegen_types.h"
+#include "codegen_initializers_aggregate.h"
 
 #include <stdlib.h>
 #include <string.h>
 
+static LLVMValueRef cg_build_const_array_flat(CodegenContext* ctx,
+                                              LLVMTypeRef arrayType,
+                                              const ParsedType* parsedType,
+                                              DesignatedInit** entries,
+                                              size_t entryCount,
+                                              size_t* cursor);
 static LLVMValueRef cg_merge_const_initializer(CodegenContext* ctx,
                                                LLVMValueRef baseConst,
                                                ASTNode* expr,
@@ -121,33 +128,6 @@ static const StructInfo* cg_find_runtime_struct_info(CodegenContext* ctx,
         }
     }
     return NULL;
-}
-
-static bool cg_entries_flat_scalars(DesignatedInit** entries, size_t entryCount) {
-    if (!entries || entryCount == 0) return false;
-    for (size_t i = 0; i < entryCount; ++i) {
-        DesignatedInit* entry = entries[i];
-        if (!entry || !entry->expression) continue;
-        if (entry->indexExpr || entry->fieldName) {
-            return false;
-        }
-        if (entry->expression->type == AST_COMPOUND_LITERAL) {
-            return false;
-        }
-    }
-    return true;
-}
-
-static bool cg_entries_have_designators(DesignatedInit** entries, size_t entryCount) {
-    if (!entries || entryCount == 0) return false;
-    for (size_t i = 0; i < entryCount; ++i) {
-        DesignatedInit* entry = entries[i];
-        if (!entry) continue;
-        if (entry->fieldName || entry->indexExpr) {
-            return true;
-        }
-    }
-    return false;
 }
 
 static LLVMValueRef cg_const_extract_aggregate_value(LLVMValueRef aggregateConst,
@@ -886,6 +866,9 @@ static LLVMValueRef cg_merge_const_struct(CodegenContext* ctx,
         }
         if (info && targetLogicalIndex < info->fieldCount) {
             targetLLVMIndex = info->fields[targetLogicalIndex].llvmIndex;
+            if (!fieldParsed) {
+                fieldParsed = &info->fields[targetLogicalIndex].parsedType;
+            }
         } else if (runtimeInfo && targetLogicalIndex < runtimeInfo->fieldCount) {
             targetLLVMIndex = runtimeInfo->fields[targetLogicalIndex].llvmIndex;
             if (!fieldParsed) {
@@ -904,6 +887,21 @@ static LLVMValueRef cg_merge_const_struct(CodegenContext* ctx,
         }
 
         LLVMTypeRef fieldType = LLVMStructGetTypeAtIndex(structType, targetLLVMIndex);
+        if (!entry->fieldName && !entry->indexExpr &&
+            LLVMGetTypeKind(fieldType) == LLVMArrayTypeKind &&
+            !cg_expr_initializes_whole_aggregate(ctx, entry->expression, fieldType)) {
+            size_t cursor = i;
+            LLVMValueRef fieldConst = cg_build_const_array_flat(ctx, fieldType,
+                                                                fieldParsed, entries,
+                                                                entryCount, &cursor);
+            if (!fieldConst || cursor == i) {
+                free(fields);
+                return NULL;
+            }
+            fields[targetLLVMIndex] = fieldConst;
+            i = cursor - 1;
+            continue;
+        }
         LLVMValueRef fieldConst = NULL;
         size_t mergedLast = i;
         DesignatedInit** mergedEntries = NULL;
@@ -1055,9 +1053,15 @@ static LLVMValueRef cg_build_const_array_flat(CodegenContext* ctx,
         LLVMValueRef elemConst = cg_zero_const(elemType);
         if (*cursor < entryCount) {
             DesignatedInit* entry = entries[*cursor];
+            /* A designator belongs to the enclosing braced list. Stop
+             * elision here so its owner can select the next subobject. */
+            if (entry && (entry->fieldName || entry->indexExpr)) {
+                values[i] = elemConst;
+                continue;
+            }
             if (entry && entry->expression) {
                 if (LLVMGetTypeKind(elemType) == LLVMArrayTypeKind) {
-                    if (entry->expression->type == AST_COMPOUND_LITERAL) {
+                    if (cg_expr_initializes_whole_aggregate(ctx, entry->expression, elemType)) {
                         elemConst = cg_build_const_initializer(ctx,
                                                                entry->expression,
                                                                elemType,
@@ -1403,6 +1407,9 @@ LLVMValueRef cg_build_const_struct(CodegenContext* ctx,
         }
         if (info && targetLogicalIndex < info->fieldCount) {
             targetLLVMIndex = info->fields[targetLogicalIndex].llvmIndex;
+            if (!fieldParsed) {
+                fieldParsed = &info->fields[targetLogicalIndex].parsedType;
+            }
         } else if (runtimeInfo && targetLogicalIndex < runtimeInfo->fieldCount) {
             targetLLVMIndex = runtimeInfo->fields[targetLogicalIndex].llvmIndex;
             if (!fieldParsed) {
@@ -1445,6 +1452,24 @@ LLVMValueRef cg_build_const_struct(CodegenContext* ctx,
         if (entry->resetSubobjectBeforeStore &&
             entry->expression->type == AST_COMPOUND_LITERAL) {
             baseFieldConst = cg_zero_const(fieldType);
+        }
+        /* An unbraced scalar initializes successive elements of an array
+         * member, not the whole array. Consume only that member's entries;
+         * explicit braces and strings continue through the normal path. */
+        if (!entry->fieldName && !entry->indexExpr &&
+            LLVMGetTypeKind(fieldType) == LLVMArrayTypeKind &&
+            !cg_expr_initializes_whole_aggregate(ctx, entry->expression, fieldType)) {
+            size_t cursor = i;
+            LLVMValueRef fieldConst = cg_build_const_array_flat(ctx, fieldType,
+                                                                fieldParsed, entries,
+                                                                entryCount, &cursor);
+            if (!fieldConst || cursor == i) {
+                free(fields);
+                return NULL;
+            }
+            fields[targetLLVMIndex] = fieldConst;
+            i = cursor - 1;
+            continue;
         }
         LLVMValueRef fieldConst = cg_merge_const_initializer(ctx,
                                                              baseFieldConst,

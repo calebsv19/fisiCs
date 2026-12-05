@@ -11,7 +11,6 @@
         "expect/15__torture__malformed_token_stream_seeded_a_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -19,7 +18,8 @@
         "seeded-fuzz"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__torture__malformed_token_stream_seeded_b_no_crash",
@@ -29,7 +29,6 @@
         "expect/15__torture__malformed_token_stream_seeded_b_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -37,7 +36,8 @@
         "seeded-fuzz"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diagjson__malformed_token_stream_seeded_a_no_crash",
@@ -46,7 +46,6 @@
       "expects": [
         "expect/15__diagjson__malformed_token_stream_seeded_a_no_crash.diagjson"
       ],
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -55,7 +54,8 @@
         "diagjson"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

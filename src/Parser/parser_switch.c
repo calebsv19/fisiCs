@@ -22,12 +22,18 @@ ASTNode* parseSwitchStatement(Parser* parser) {
     advance(parser); // Consume '('
              
     // Parse switch condition (expression inside parentheses)
+    size_t errorsBeforeCondition = compiler_diagnostics_parser_error_count(parser->ctx);
     ASTNode* condition = parseExpression(parser);
     if (!condition) {
-        printParseError("valid expression", parser);
-        return NULL;
-    }   
-            
+        if (compiler_diagnostics_parser_error_count(parser->ctx) == errorsBeforeCondition) {
+            printParseError("valid expression", parser);
+        }
+        if (parser->currentToken.type != TOKEN_RPAREN) return NULL;
+        /* Keep the switch body and its labels together during recovery. */
+        condition = createNumberLiteralNode("0");
+        if (!condition) return NULL;
+    }
+
     if (parser->currentToken.type != TOKEN_RPAREN) {
         printParseError("expected ')' after switch condition", parser);
         if (parser->currentToken.type == TOKEN_LBRACE) {
@@ -83,11 +89,22 @@ ASTNode* parseSwitchStatement(Parser* parser) {
             ASTNode* caseValue = NULL;
             if (parser->currentToken.type == TOKEN_CASE) {
                 advance(parser);
+                size_t errorsBefore = compiler_diagnostics_parser_error_count(parser->ctx);
                 caseValue = parseExpression(parser);
                 if (!caseValue) {
-                    printf("Error: Invalid case value at line %d\n", parser->currentToken.line);
-                    parser->switchDepth--;
-                    return NULL;
+                    if (compiler_diagnostics_parser_error_count(parser->ctx) == errorsBefore) {
+                        printParseError("invalid case value", parser);
+                    }
+                    /* Recover inside the switch so subsequent labels keep their owner. */
+                    while (parser->currentToken.type != TOKEN_COLON &&
+                           parser->currentToken.type != TOKEN_CASE &&
+                           parser->currentToken.type != TOKEN_DEFAULT &&
+                           parser->currentToken.type != TOKEN_RBRACE &&
+                           parser->currentToken.type != TOKEN_EOF) {
+                        advance(parser);
+                    }
+                    if (parser->currentToken.type == TOKEN_COLON) advance(parser);
+                    continue;
                 }
             } else { // Default case
                 advance(parser);

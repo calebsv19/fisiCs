@@ -691,7 +691,10 @@ static void analyzeStatementInternal(ASTNode* node,
             break;
 
         case AST_ASM:
-            // Parsed/accepted; no semantic validation yet.
+            if (!node->asmStmt.supportedEmptyAsm) {
+                addErrorWithRanges(node->location, node->macroCallSite, node->macroDefinition,
+                    "Unsupported inline assembly: only empty asm with optional memory clobber is lowered", NULL);
+            }
             break;
 
         case AST_BLOCK:

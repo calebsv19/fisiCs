@@ -10,6 +10,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Bind enum representation without materializing recursive record fields. */
+static void freezeEnumRepresentation(ParsedType* type, Scope* scope) {
+    const ParsedType* base = resolveTypedefBase(scope, type, 0);
+    if (base && base->kind == TYPE_ENUM)
+        freezeAggregateAliasesAtDeclaration(type, scope, 0);
+}
+
 static bool parsedTypeHasGnuWeakAttribute(const ParsedType* type) {
     if (!type || !type->attributes) return false;
     for (size_t i = 0; i < type->attributeCount; ++i) {
@@ -351,6 +358,14 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                     varType->derivationCount == 0 &&
                     !varType->isFunctionPointer &&
                     parsedTypeIsDirectFunction(&effectiveDeclaratorType);
+                if (effectiveDeclaratorType.kind == TYPE_PRIMITIVE &&
+                    effectiveDeclaratorType.primitiveType == TOKEN_VOID &&
+                    effectiveDeclaratorType.pointerDepth == 0 &&
+                    effectiveDeclaratorType.derivationCount == 0 && !varType->isExtern) {
+                    reportErrorAtAstNode(ident, declLine, "Object cannot have type void", nameHint);
+                    parsedTypeFree(&effectiveDeclaratorType);
+                    continue;
+                }
                 parsedTypeFree(&effectiveDeclaratorType);
 
                 if (!validateStorageUsage(varType,
@@ -422,7 +437,7 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                 }
 
                 if ((varInfo.category == TYPEINFO_STRUCT || varInfo.category == TYPEINFO_UNION) &&
-                    !varInfo.isComplete) {
+                    !varInfo.isComplete && !(storage == STORAGE_EXTERN && !hasInitializer)) {
                     addErrorWithRanges(ident ? ident->location : node->location,
                                        ident ? ident->macroCallSite : node->macroCallSite,
                                        ident ? ident->macroDefinition : node->macroDefinition,
@@ -476,6 +491,13 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                         if (existing->linkage == LINKAGE_NONE) {
                             existing->linkage = linkage;
                         }
+                    }
+                    if (existing->type.isThreadLocal != varType->isThreadLocal) {
+                        addErrorWithRanges(ident->location, ident->macroCallSite,
+                                           ident->macroDefinition,
+                                           "Conflicting thread-local storage for variable",
+                                           ident->valueNode.value);
+                        continue;
                     }
                     if (!parsedTypesStructurallyCompatibleInScope(&existing->type, varType, scope)) {
                         addVariableTypeConflictError(ident,
@@ -531,6 +553,13 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                                 continue;
                             }
                             fisics_physical_redeclare_variable(scope->ctx,ident,linked,varType);
+                            if (linked->type.isThreadLocal != varType->isThreadLocal) {
+                                addErrorWithRanges(ident->location, ident->macroCallSite,
+                                                   ident->macroDefinition,
+                                                   "Conflicting thread-local storage for variable",
+                                                   ident->valueNode.value);
+                                continue;
+                            }
                             if (!parsedTypesStructurallyCompatibleInScope(&linked->type, varType, scope)) {
                                 addVariableTypeConflictError(ident,
                                                              node,
@@ -610,6 +639,12 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                     maybeRecordConstIntegerValue(boundSym, varType, init, scope);
                     if (isArrayVar) {
                         validateVariableArrayInitializer((ParsedType*)arrayType, init, ident, scope);
+                        /* An initializer may supply the bound only now. Publish
+                         * that completed type to the earlier extern symbol. */
+                        if (shouldAdoptCompletedArrayDefinition(boundSym, arrayType, newDefinition)) {
+                            boundSym->type = *arrayType;
+                            primeSymbolTypeInfoCache(boundSym, scope);
+                        }
                     } else {
                         validateVariableInitializer(varType, init, ident, scope, staticStorage);
                     }
@@ -661,6 +696,7 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                 if (!param || param->type != AST_VARIABLE_DECLARATION) {
                     continue;
                 }
+                freezeEnumRepresentation(&param->varDecl.declaredType, scope);
                 ParsedType* paramTypes = param->varDecl.declaredTypes;
                 for (size_t v = 0; v < param->varDecl.varCount; ++v) {
                     ParsedType* paramType = paramTypes
@@ -1206,83 +1242,7 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
             }
 
             if (node->type == AST_ENUM_DEFINITION) {
-                ParsedType enumValueType = makeEnumValueParsedType();
-                long long currentValue = 0;
-                bool haveCurrent = false;
-                for (size_t i = 0; i < node->enumDef.memberCount; ++i) {
-                    ASTNode* member = node->enumDef.members ? node->enumDef.members[i] : NULL;
-                    if (!member || member->type != AST_IDENTIFIER) {
-                        continue;
-                    }
-                    long long enumVal = 0;
-                    bool hasValue = false;
-                    if (node->enumDef.values && node->enumDef.values[i]) {
-                        ASTNode* valueExpr = node->enumDef.values[i];
-                        if (enumExprHasOverflowingIntegerLiteral(valueExpr, scope)) {
-                            addErrorWithRanges(member ? member->location : node->location,
-                                               member ? member->macroCallSite : node->macroCallSite,
-                                               member ? member->macroDefinition : node->macroDefinition,
-                                               "Enumerator value contains an out-of-range integer literal",
-                                               member ? member->valueNode.value : NULL);
-                        }
-                        ConstEvalResult val = constEvalIntegerResult(valueExpr, scope, true);
-                        if (!val.isConst) {
-                            addErrorWithRanges(member ? member->location : node->location,
-                                               member ? member->macroCallSite : node->macroCallSite,
-                                               member ? member->macroDefinition : node->macroDefinition,
-                                               "Enumerator value is not a constant expression",
-                                               member ? member->valueNode.value : NULL);
-                        } else {
-                            enumVal = val.value;
-                            hasValue = true;
-                            if (!enumValueFitsIntRange(enumVal, scope)) {
-                                addErrorWithRanges(member ? member->location : node->location,
-                                                   member ? member->macroCallSite : node->macroCallSite,
-                                                   member ? member->macroDefinition : node->macroDefinition,
-                                                   "Enumerator value is out of range for type 'int'",
-                                                   member ? member->valueNode.value : NULL);
-                            }
-                        }
-                    } else if (haveCurrent) {
-                        enumVal = currentValue + 1;
-                        hasValue = true;
-                        if (!enumValueFitsIntRange(enumVal, scope)) {
-                            addErrorWithRanges(member ? member->location : node->location,
-                                               member ? member->macroCallSite : node->macroCallSite,
-                                               member ? member->macroDefinition : node->macroDefinition,
-                                               "Enumerator value is out of range for type 'int'",
-                                               member ? member->valueNode.value : NULL);
-                        }
-                    } else {
-                        enumVal = 0;
-                        hasValue = true;
-                    }
-                    if (hasValue) {
-                        currentValue = enumVal;
-                        haveCurrent = true;
-                    }
-                    Symbol* enumSym = calloc(1, sizeof(Symbol));
-                    if (!enumSym) {
-                        continue;
-                    }
-                    resetFunctionSignature(enumSym);
-                    enumSym->name = strdup(member->valueNode.value);
-                    enumSym->kind = SYMBOL_ENUM;
-                    enumSym->type = enumValueType;
-                    enumSym->definition = node;
-                    enumSym->hasConstValue = hasValue;
-                    enumSym->constValue = enumVal;
-                    enumSym->storage = STORAGE_NONE;
-                    enumSym->linkage = LINKAGE_NONE;
-                    enumSym->next = NULL;
-                    if (!addToScope(scope, enumSym)) {
-                        addErrorWithRanges(member ? member->location : node->location,
-                                           member ? member->macroCallSite : node->macroCallSite,
-                                           member ? member->macroDefinition : node->macroDefinition,
-                                           "Redefinition of enum constant",
-                                           member ? member->valueNode.value : NULL);
-                    }
-                }
+                analyzeEnumMembers(node, scope);
             }
 
             if (node->type == AST_STRUCT_DEFINITION || node->type == AST_UNION_DEFINITION) {
@@ -1295,6 +1255,11 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                     ParsedType* fType = field->varDecl.declaredTypes
                                             ? &field->varDecl.declaredTypes[0]
                                             : &field->varDecl.declaredType;
+                    /* Member declarations do not introduce a C tag scope.
+                     * Publish nested definitions in the enclosing scope too. */
+                    analyzeInlineAggregateDefinition(fType, scope);
+                    freezeEnumRepresentation(fType, scope);
+                    freezeEnumRepresentation(&field->varDecl.declaredType, scope);
                     bool isFlexible = parsedTypeIsFlexibleArray(fType);
                     const char* fieldName =
                         (field->varDecl.varNames && field->varDecl.varNames[0] &&
@@ -1310,9 +1275,9 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                             }
                         }
                         if (isDuplicate) {
-                            addErrorWithRanges(field->location,
-                                               field->macroCallSite,
-                                               field->macroDefinition,
+                            addErrorWithRanges(varDeclBestSpellingRange(field),
+                                               varDeclBestMacroCallSite(field),
+                                               varDeclBestMacroDefinition(field),
                                                "Duplicate field name in aggregate type",
                                                fieldName);
                         } else {

@@ -13,8 +13,12 @@ DIAG_JSON_PROBES = [
     DiagnosticJsonProbe(
         probe_id='15__probe_diagjson_malformed_unbalanced_block_no_crash',
         source=PROBE_DIR / 'diagnostics/15__probe_diagjson_malformed_unbalanced_block_no_crash.c',
-        note='diagnostics JSON should be emitted for malformed unbalanced-block torture lane',
-        expected_codes=[2000],
+        note='Locate the unmatched opening brace and reject the incomplete block.',
+        allowed_exit_codes=(1,),
+        expected_codes=[1000],
+        expected_line=1,
+        expected_column=16,
+        expected_has_file=True,
     ),
     DiagnosticJsonProbe(
         probe_id='15__probe_diagjson_malformed_unclosed_comment_no_crash',
@@ -198,8 +202,9 @@ DIAG_JSON_PROBES = [
     DiagnosticJsonProbe(
         probe_id='15__probe_diagjson_axis4_wave3_malformed_include_gnu_comma_vaargs_reentry_no_crash',
         source=PROBE_DIR / 'diagnostics/15__probe_diag_axis4_wave3_malformed_include_gnu_comma_vaargs_reentry_no_crash.c',
-        note='axis4 wave3: diagnostics JSON should preserve file-presence fields for include-graph GNU comma-paste rejection',
-        expected_has_file=True,
+        note='Omitting the variadic argument elides the GNU comma and compiles cleanly.',
+        allowed_exit_codes=(0,),
+        require_any_diagnostic=False,
     ),
     DiagnosticJsonProbe(
         probe_id='15__probe_diagjson_axis4_wave4_line_map_deep_missing_symbol_reentry_no_crash',
@@ -350,13 +355,16 @@ DIAG_JSON_PROBES = [
     DiagnosticJsonProbe(
         probe_id='15__probe_diagjson_malformed_pp_macro_paste_fragments_no_crash',
         source=PROBE_DIR / 'diagnostics/15__probe_diag_malformed_pp_macro_paste_fragments_no_crash.c',
-        note='diagnostics JSON should be exported for malformed macro-paste fragment lane',
+        note='Omitting the variadic argument elides the GNU comma and compiles cleanly.',
+        allowed_exit_codes=(0,),
+        require_any_diagnostic=False,
     ),
     DiagnosticJsonProbe(
         probe_id='15__probe_diagjson_pp_macro_paste_variadic_comma_extension_no_diag',
         source=PROBE_DIR / 'diagnostics/15__probe_diag_malformed_pp_macro_paste_fragments_no_crash.c',
-        note="GNU-style ', ##__VA_ARGS__' extension lane should export preprocessing diagnostics JSON",
-        expected_codes=[3000],
+        note='Omitting the variadic argument elides the GNU comma and compiles cleanly.',
+        allowed_exit_codes=(0,),
+        require_any_diagnostic=False,
     ),
     DiagnosticJsonProbe(
         probe_id='15__probe_diagjson_malformed_pp_macro_paste_operator_tail_no_crash',
@@ -367,8 +375,9 @@ DIAG_JSON_PROBES = [
     DiagnosticJsonProbe(
         probe_id='15__probe_diagjson_malformed_pp_gnu_comma_vaargs_chain_no_crash',
         source=PROBE_DIR / 'diagnostics/15__probe_diag_malformed_pp_gnu_comma_vaargs_chain_no_crash.c',
-        note='GNU comma-vaargs nested chain should export preprocessing diagnostics JSON',
-        expected_codes=[3000],
+        note='Omitting the variadic argument elides the GNU comma and compiles cleanly.',
+        allowed_exit_codes=(0,),
+        require_any_diagnostic=False,
     ),
     DiagnosticJsonProbe(
         probe_id='15__probe_diagjson_malformed_pp_token_paste_variadic_tail_no_crash',

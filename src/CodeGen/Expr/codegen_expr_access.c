@@ -466,6 +466,7 @@ static LLVMValueRef cg_materialize_compound_literal(CodegenContext* ctx,
                                                     ASTNode* node,
                                                     LLVMTypeRef* outLiteralType) {
     if (!ctx || !node || node->type != AST_COMPOUND_LITERAL) {
+        if (ctx) ctx->hadError = true;
         return NULL;
     }
     LLVMTypeRef literalType = cg_type_from_parsed(ctx, &node->compoundLiteral.literalType);
@@ -496,6 +497,7 @@ static LLVMValueRef cg_materialize_compound_literal(CodegenContext* ctx,
             return global;
         }
         if (!hasInsertBlock) {
+            ctx->hadError = true;
             return NULL;
         }
     }
@@ -506,6 +508,7 @@ static LLVMValueRef cg_materialize_compound_literal(CodegenContext* ctx,
                                             literalType,
                                             &node->compoundLiteral.literalType,
                                             node)) {
+        if (ctx) ctx->hadError = true;
         return NULL;
     }
     return tmp;
@@ -534,6 +537,13 @@ LLVMValueRef codegenCompoundLiteral(CodegenContext* ctx, ASTNode* node) {
         return NULL;
     }
 
+    if (LLVMGetTypeKind(literalType) == LLVMArrayTypeKind) {
+        /* Array expressions decay from their materialized storage, not from
+         * an aggregate load. Address-of uses the separate pointer emitter. */
+        LLVMValueRef zero = LLVMConstInt(LLVMInt32TypeInContext(ctx->llvmContext), 0, 0);
+        LLVMValueRef indices[2] = { zero, zero };
+        return LLVMBuildGEP2(ctx->builder, literalType, ptr, indices, 2, "compound.decay");
+    }
     return LLVMBuildLoad2(ctx->builder, literalType, ptr, "compound.value");
 }
 

@@ -1,4 +1,4 @@
 Diagnostics:
+Error: expected ';' after expression at tests/final/cases/12__recovery__while_missing_lparen_then_followup_stmt.c:3 (got ')')
 Error: expected '(' after 'while' at line 3
-Error: expected ';' after expression at line 3
 Error: invalid statement inside block at line 3

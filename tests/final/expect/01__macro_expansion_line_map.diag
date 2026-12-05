@@ -1,3 +1,2 @@
 Diagnostics:
-Error at (5:13): Operator '+' requires arithmetic operands
-   Spelling: tests/final/cases/01__macro_expansion_line_map.c:5:13
+Error: Unexpected token at start of expression at tests/final/cases/01__macro_expansion_line_map.c:5 (got ')')

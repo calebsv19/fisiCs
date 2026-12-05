@@ -8,6 +8,7 @@ Scope depth 0
   - function: __c11_atomic_exchange
   - typedef: ptrdiff_t
   - function: __builtin_object_size
+  - function: __atomic_load_n
   - function: normalize_leg
   - function: vsnprintf
   - function: normalize_stage_energy
@@ -37,6 +38,7 @@ Scope depth 0
   - function: atomic_fetch_or_explicit
   - typedef: wchar_t
   - function: __c11_atomic_fetch_or
+  - function: __atomic_fetch_add
   - function: __builtin_fabs
   - function: atomic_init
   - function: __builtin___memcpy_chk
@@ -63,6 +65,7 @@ Scope depth 0
   - function: atomic_compare_exchange_weak_explicit
   - function: __c11_atomic_compare_exchange_weak
   - function: __c11_atomic_fetch_add
+  - function: __atomic_compare_exchange_n
   - function: strcat
   - function: __builtin___memset_chk
   - function: __builtin_fisics_convert_unit

@@ -142,6 +142,7 @@ static void sizeAlignFromBits(const TargetLayout* tl,
         else if (bits <= tl->shortBits) align = tl->shortAlign;
         else if (bits <= tl->intBits) align = tl->intAlign;
         else if (bits <= tl->longBits) align = tl->longAlign;
+        else if (bits == 128) align = 16; /* GNU int128 on supported 64-bit targets. */
         else align = tl->longLongAlign;
     }
     if (outSize) *outSize = bytes;

@@ -124,7 +124,7 @@ static ssize_t macro_param_index(const MacroDefinition* def, const char* name) {
 }
 
 static Token make_simple_token(TokenType type, const char* text, SourceRange origin) {
-    Token tok;
+    Token tok = {0};
     tok.type = type;
     tok.value = text ? pp_strdup(text) : NULL;
     tok.line = origin.start.line;
@@ -160,8 +160,8 @@ static bool append_variadic_tokens(PPTokenBuffer* dest,
             : &pack->variadics[i].expanded;
         if (!first) {
             Token comma = make_simple_token(TOKEN_COMMA, ",", origin);
+            comma.hasLeadingSpace = pack->variadics[i - 1].spaceBeforeComma;
             if (!pp_token_buffer_append(dest, comma)) {
-                token_free(&comma);
                 return false;
             }
         }
@@ -192,7 +192,7 @@ static bool append_stringified_argument(PPTokenBuffer* dest,
                 }
             }
             totalLen += len + extraEscapes;
-            if (i + 1 < arg->raw.count) {
+            if (i && arg->raw.tokens[i].hasLeadingSpace) {
                 totalLen += 1; // space
             }
         }
@@ -204,7 +204,7 @@ static bool append_stringified_argument(PPTokenBuffer* dest,
     char* ptr = buffer;
     if (arg) {
         for (size_t i = 0; i < arg->raw.count; ++i) {
-            if (i > 0) {
+            if (i && arg->raw.tokens[i].hasLeadingSpace) {
                 *ptr++ = ' ';
             }
             const char* text = token_text(&arg->raw.tokens[i]);
@@ -229,21 +229,9 @@ static bool stringify_variadic_arguments(PPTokenBuffer* dest,
     MacroArg temp;
     macro_arg_init(&temp);
 
-    if (pack && pack->variadicCount > 0) {
-        for (size_t i = 0; i < pack->variadicCount; ++i) {
-            if (temp.raw.count > 0) {
-                Token comma = make_simple_token(TOKEN_COMMA, ",", origin);
-                if (!pp_token_buffer_append(&temp.raw, comma)) {
-                    token_free(&comma);
-                    macro_arg_destroy(&temp);
-                    return false;
-                }
-            }
-            if (!append_argument_tokens(&temp.raw, &pack->variadics[i].raw)) {
-                macro_arg_destroy(&temp);
-                return false;
-            }
-        }
+    if (!append_variadic_tokens(&temp.raw, pack, true, origin)) {
+        macro_arg_destroy(&temp);
+        return false;
     }
 
     bool ok = append_stringified_argument(dest, &temp, origin);
@@ -255,6 +243,7 @@ static bool relex_single_token(const char* text, SourceRange origin, Token* out)
     if (!text || !out) return false;
     Lexer lexer;
     initLexer(&lexer, text, "<macro paste>", false);
+    lexer.preprocessingNumbers = true;
     Token first = getNextToken(&lexer);
     if (first.type == TOKEN_EOF) {
         destroyLexer(&lexer);
@@ -328,6 +317,7 @@ static bool apply_token_paste(PPTokenBuffer* buffer, SourceRange origin) {
                 return false;
             }
             free(combined);
+            relexed.hasLeadingSpace = pending.hasLeadingSpace;
             relexed.macroCallSite = pasteOrigin;
             token_free(&pending);
             pending = relexed;
@@ -365,6 +355,7 @@ static bool substitute_macro(MacroExpander* expander,
                              const MacroDefinition* def,
                              const MacroArgPack* args,
                              SourceRange callSite,
+                             bool hasLeadingSpace,
                              PPTokenBuffer* out) {
     PPTokenBuffer working = {0};
     (void)expander;
@@ -425,7 +416,7 @@ static bool substitute_macro(MacroExpander* expander,
                             inner.body.tokens = def->body.tokens + start;
                             inner.body.count = j - start;
                             PPTokenBuffer optOut = {0};
-                            bool ok = substitute_macro(expander, &inner, args, callSite, &optOut);
+                            bool ok = substitute_macro(expander, &inner, args, callSite, tok->hasLeadingSpace, &optOut);
                             if (!ok) {
                                 pp_token_buffer_release(&working);
                                 return false;
@@ -467,10 +458,12 @@ static bool substitute_macro(MacroExpander* expander,
                 const PPTokenBuffer* buffer = (adjacentPaste || definedOperandContext)
                     ? &args->positionals[index].raw
                     : &args->positionals[index].expanded;
+                size_t first = working.count;
                 if (!append_argument_tokens(&working, buffer)) {
                     pp_token_buffer_release(&working);
                     return false;
                 }
+                if (first < working.count) working.tokens[first].hasLeadingSpace = tok->hasLeadingSpace;
                 continue;
             }
             if (def->params.variadic && strcmp(tok->value, "__VA_ARGS__") == 0) {
@@ -485,16 +478,26 @@ static bool substitute_macro(MacroExpander* expander,
                 adjacentPaste = leftPaste || rightPaste;
 
                 if (gnuCommaVariadic) {
-                    // We intentionally reject GNU ", ##__VA_ARGS__" extension syntax.
-                    macro_expander_set_unsupported_gnu_comma_va_args_error(expander, def, callSite);
-                    pp_token_buffer_release(&working);
-                    return false;
+                    // GNU comma elision depends on absence, not token emptiness:
+                    // an explicitly empty (or expands-to-empty) argument is retained
+                    // in the pack, whereas an omitted tail has no variadic slots.
+                    pp_token_buffer_pop_if_type(&working, TOKEN_DOUBLE_HASH);
+                    if (args->variadicCount == 0) {
+                        pp_token_buffer_pop_if_type(&working, TOKEN_COMMA);
+                    }
+                    if (!append_variadic_tokens(&working, args, rightPaste, callSite)) {
+                        pp_token_buffer_release(&working);
+                        return false;
+                    }
+                    continue;
                 }
 
+                size_t first = working.count;
                 if (!append_variadic_tokens(&working, args, adjacentPaste, callSite)) {
                     pp_token_buffer_release(&working);
                     return false;
                 }
+                if (first < working.count) working.tokens[first].hasLeadingSpace = tok->hasLeadingSpace;
                 continue;
             }
         }
@@ -519,6 +522,7 @@ static bool substitute_macro(MacroExpander* expander,
         }
     }
 
+    if (working.count) working.tokens[0].hasLeadingSpace = hasLeadingSpace;
     *out = working;
     return true;
 }
@@ -577,7 +581,7 @@ static bool try_expand_function_like_alias_boundary(MacroExpander* expander,
     if (expand_macro_arguments(expander, &pack) &&
         macro_table_push_expansion(expander->table, def, callRange, def->definitionRange)) {
         PPTokenBuffer replaced = {0};
-        ok = substitute_macro(expander, def, &pack, callRange, &replaced);
+        ok = substitute_macro(expander, def, &pack, callRange, callee->hasLeadingSpace, &replaced);
         if (ok) {
             PPTokenBuffer nested = {0};
             ok = macro_expander_expand(expander, replaced.tokens, replaced.count, &nested);
@@ -737,7 +741,7 @@ bool macro_expander_expand(MacroExpander* expander,
                     pp_token_buffer_release(&replaced);
                     return false;
                 }
-                bool ok = substitute_macro(expander, def, NULL, callRange, &replaced);
+                bool ok = substitute_macro(expander, def, NULL, callRange, tok->hasLeadingSpace, &replaced);
                 PPTokenBuffer nested = {0};
                 if (ok) {
                     ok = macro_expander_expand(expander, replaced.tokens, replaced.count, &nested);
@@ -785,7 +789,7 @@ bool macro_expander_expand(MacroExpander* expander,
                                 macro_table_push_expansion(expander->table, def, callRange, def->definitionRange)) {
                                 PPTokenBuffer replaced = {0};
                                 bool crossedExternalBoundary = false;
-                                bool ok = substitute_macro(expander, def, &pack, callRange, &replaced);
+                                bool ok = substitute_macro(expander, def, &pack, callRange, tok->hasLeadingSpace, &replaced);
                                 if (ok) {
                                     PPTokenBuffer nested = {0};
                                     ok = macro_expander_expand(expander, replaced.tokens, replaced.count, &nested);

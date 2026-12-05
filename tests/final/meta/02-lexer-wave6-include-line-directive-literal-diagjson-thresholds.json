@@ -19,7 +19,8 @@
         "current-threshold"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "02__line_directive_include_char_invalid_hex_escape_diagjson_current_physical_line",
@@ -37,7 +38,8 @@
         "current-threshold"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "02__line_directive_include_string_invalid_escape_diagjson_current_physical_line",
@@ -55,7 +57,8 @@
         "current-threshold"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "02__line_directive_include_unterminated_char_diagjson_current_physical_line",
@@ -73,7 +76,8 @@
         "current-threshold"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

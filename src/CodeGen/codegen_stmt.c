@@ -158,20 +158,6 @@ static void cg_seed_eval_scope_from_codegen_scope(CodegenContext* ctx, Scope* ev
     }
 }
 
-static bool cg_eval_enum_explicit_value(CodegenContext* ctx,
-                                        Scope* evalScope,
-                                        ASTNode* valueExpr,
-                                        long long* outValue) {
-    if (!ctx || !valueExpr || !outValue) return false;
-
-    if (evalScope && constEvalInteger(valueExpr, evalScope, outValue, true)) {
-        return true;
-    }
-
-    LLVMValueRef value = codegenNode(ctx, valueExpr);
-    return cg_extract_constant_int(value, outValue);
-}
-
 static bool cg_node_is_expression_type(ASTNodeType type) {
     switch (type) {
         case AST_ASSIGNMENT:
@@ -644,9 +630,9 @@ LLVMValueRef codegenFunctionDefinition(CodegenContext* ctx, ASTNode* node) {
             cg_scope_insert(ctx->currentScope,
                             label,
                             allocaInst,
-                            (paramValueTypes && paramValueTypes[i] &&
-                             ((paramPassIndirect && paramPassIndirect[i]) ||
-                              !node->functionDef.hasPrototype))
+                            /* The local slot holds the unpacked C value, not
+                             * the coerced ABI parameter (including HFA arrays). */
+                            (paramValueTypes && paramValueTypes[i])
                                 ? paramValueTypes[i]
                                 : paramType,
                             false,
@@ -758,74 +744,16 @@ LLVMValueRef codegenTypedef(CodegenContext* ctx, ASTNode* node) {
 
 
 LLVMValueRef codegenEnumDefinition(CodegenContext* ctx, ASTNode* node) {
-    if (!ctx || !node || node->type != AST_ENUM_DEFINITION) {
-        fprintf(stderr, "Error: Invalid node type for codegenEnumDefinition\n");
-        return NULL;
-    }
-    if (!ctx->currentScope || !node->enumDef.members || node->enumDef.memberCount == 0) {
-        return NULL;
-    }
-
-    const SemanticModel* model = cg_context_get_semantic_model(ctx);
-    Scope* globalScope = model ? semanticModelGetGlobalScope(model) : NULL;
-    Scope* evalScope = createScope(globalScope);
-    if (evalScope) {
-        cg_seed_eval_scope_from_codegen_scope(ctx, evalScope);
-    }
-
-    long long currentValue = 0;
-    bool haveCurrentValue = false;
-    LLVMTypeRef enumValueType = LLVMInt32TypeInContext(ctx->llvmContext);
-
+    if (!ctx || !node || node->type != AST_ENUM_DEFINITION || !ctx->currentScope) return NULL;
     for (size_t i = 0; i < node->enumDef.memberCount; ++i) {
         ASTNode* member = node->enumDef.members[i];
-        if (!member || member->type != AST_IDENTIFIER || !member->valueNode.value) {
-            continue;
-        }
-
-        ASTNode* explicitExpr = (node->enumDef.values && i < node->enumDef.memberCount)
-            ? node->enumDef.values[i]
-            : NULL;
-        if (explicitExpr) {
-            long long explicitValue = 0;
-            if (!cg_eval_enum_explicit_value(ctx, evalScope, explicitExpr, &explicitValue)) {
-                fprintf(stderr,
-                        "Error: Failed to evaluate enum constant %s\n",
-                        member->valueNode.value);
-                if (!haveCurrentValue) {
-                    currentValue = 0;
-                } else {
-                    currentValue += 1;
-                }
-            } else {
-                currentValue = explicitValue;
-            }
-            haveCurrentValue = true;
-        } else if (!haveCurrentValue) {
-            currentValue = 0;
-            haveCurrentValue = true;
-        } else {
-            currentValue += 1;
-        }
-
-        LLVMValueRef constValue = LLVMConstInt(enumValueType, (unsigned long long)currentValue, 1);
-        cg_scope_insert(ctx->currentScope,
-                        member->valueNode.value,
-                        constValue,
-                        enumValueType,
-                        false,
-                        true,
-                        NULL,
-                        NULL);
-        if (evalScope) {
-            (void)cg_add_eval_const_symbol(evalScope, member->valueNode.value, currentValue);
-        }
+        if (!member || !member->valueNode.hasEnumValue) { ctx->hadError = true; continue; }
+        const ParsedType* parsed = &member->valueNode.enumType;
+        LLVMTypeRef type = cg_type_from_parsed(ctx, parsed);
+        LLVMValueRef value = LLVMConstInt(type, (unsigned long long)member->valueNode.enumValue, !parsed->isUnsigned);
+        cg_scope_insert(ctx->currentScope, member->valueNode.value, value, type,
+                        false, true, NULL, parsed);
     }
-
-    if (evalScope) {
-        destroyScope(evalScope);
-    }
-
     return NULL;
 }
 
@@ -997,7 +925,7 @@ LLVMValueRef codegenReturn(CodegenContext* ctx, ASTNode* node) {
                     value = cg_cast_value(ctx,
                                           value,
                                           declaredReturnLLVM,
-                                          NULL,
+                                          cg_resolve_expression_type(ctx, node->returnStmt.returnValue),
                                           ctx->currentFunctionReturnType,
                                           "return.cast");
                 }

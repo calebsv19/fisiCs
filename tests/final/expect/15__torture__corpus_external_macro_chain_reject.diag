@@ -1,4 +1,4 @@
 Diagnostics:
 Error: preprocessing failed
-tests/final/cases/15__torture__corpus_external_macro_chain_reject.c:3:9: error: invalid parameter list in #define CHAIN_CALL
-tests/final/cases/15__torture__corpus_external_macro_chain_reject.c:3:9: error: invalid parameter list in #define CHAIN_CALL
+tests/final/cases/15__torture__corpus_external_macro_chain_reject.c:3:19: error: invalid parameter list in #define CHAIN_CALL
+tests/final/cases/15__torture__corpus_external_macro_chain_reject.c:3:19: error: invalid parameter list in #define CHAIN_CALL

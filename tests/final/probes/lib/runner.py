@@ -853,6 +853,8 @@ def run_diag_probe(probe, fisics_bin):
             # Keep single-source objects out of the source tree as well as
             # containing the full multi-input link path. Diagnostics and
             # code generation stay enabled under their existing contracts.
+            if len(sources) == 1:
+                cmd.append("-c")
             cmd += ["-o", str(Path(tmp) / ("diag.out" if len(sources)>1 else "diag.o"))]
         exit_code, out, timed_out = run_cmd(cmd, COMPILE_TIMEOUT_SEC, env=env)
     if timed_out:
@@ -987,7 +989,7 @@ def run_diag_json_probe(probe, fisics_bin):
 
 def main():
     try:
-        staged_bin = stage_bin_copy("./fisics", REPO_ROOT, prefix="probe-fisics-")
+        staged_bin = stage_bin_copy(os.environ.get("FISICS_BIN", "./fisics"), REPO_ROOT, prefix="probe-fisics-")
     except FileNotFoundError as exc:
         print(str(exc))
         return 1

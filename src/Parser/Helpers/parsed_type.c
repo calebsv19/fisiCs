@@ -339,6 +339,35 @@ static void parsedTypeAdoptBase(ParsedType* dst, ParsedType* src) {
     src->hasParamArrayInfo = false;
 }
 
+/* Storage can surround qualifiers and the base type. TLS uses the existing
+ * GNU lowering, but the standard spelling is admitted only in C11/C17. */
+static bool consumeThreadStorage(Parser* parser, ParsedType* type) {
+    switch (parser->currentToken.type) {
+        case TOKEN_STATIC: type->isStatic = true; break;
+        case TOKEN_EXTERN: type->isExtern = true; break;
+        case TOKEN_AUTO: type->isAuto = true; break;
+        case TOKEN_REGISTER: type->isRegister = true; break;
+        case TOKEN_THREAD_LOCAL: {
+            bool gnu = parser->currentToken.value &&
+                       strcmp(parser->currentToken.value, "__thread") == 0;
+            CCDialect dialect = parser->ctx ? cc_get_language_dialect(parser->ctx) : CC_DIALECT_C99;
+            if (!gnu && dialect != CC_DIALECT_C11 && dialect != CC_DIALECT_C17) {
+                printParseError("_Thread_local requires C11 or later", parser);
+                markParserFatalError(parser);
+            }
+            if (type->isThreadLocal) {
+                printParseError("Duplicate thread-local storage specifier", parser);
+                markParserFatalError(parser);
+            }
+            type->isThreadLocal = true;
+            break;
+        }
+        default: return false;
+    }
+    advance(parser);
+    return true;
+}
+
 static ParsedType parseTypeCore(Parser* parser, TypeContext ctx) {
     ParsedType type = parsedTypeDefault();
     if (!parser) {
@@ -366,7 +395,6 @@ static ParsedType parseTypeCore(Parser* parser, TypeContext ctx) {
     ParsedType atomicWrappedType = parsedTypeDefault();
     bool hasAtomicWrappedType = false;
     bool reportedAtomicUnsupported = false;
-    bool reportedThreadLocalUnsupported = false;
 
     // Type qualifiers / modifiers
     for (;;) {
@@ -384,22 +412,7 @@ static ParsedType parseTypeCore(Parser* parser, TypeContext ctx) {
             case TOKEN_IMAGINARY: type.isImaginary = true; advance(parser); continue;
             default: break;
         }
-        if (parser->currentToken.type == TOKEN_THREAD_LOCAL &&
-            parser->currentToken.value &&
-            strcmp(parser->currentToken.value, "__thread") == 0) {
-            type.isThreadLocal = true;
-            advance(parser);
-            continue;
-        }
-        if (parser->currentToken.type == TOKEN_THREAD_LOCAL) {
-            if (!reportedThreadLocalUnsupported) {
-                printParseError("_Thread_local is not supported yet", parser);
-                markParserFatalError(parser);
-                reportedThreadLocalUnsupported = true;
-            }
-            advance(parser);
-            continue;
-        }
+        if (consumeThreadStorage(parser, &type)) continue;
         if (isAtomicTypeKeywordToken(&parser->currentToken)) {
             if (!parser_allows_atomic_keyword(parser) && !reportedAtomicUnsupported) {
                 printParseError("_Atomic is not supported yet", parser);
@@ -623,7 +636,7 @@ static ParsedType parseTypeCore(Parser* parser, TypeContext ctx) {
                 return parsedTypeDefault();
             }
 
-            if (ctx == TYPECTX_Strict && !tagIsKnown(parser, tag, tagName)) {
+            if (ctx != TYPECTX_Declaration && !tagIsKnown(parser, tag, tagName)) {
                 free(tagName);
                 return parsedTypeDefault();
             }
@@ -641,6 +654,27 @@ static ParsedType parseTypeCore(Parser* parser, TypeContext ctx) {
             }
             sawBaseType = true;
         }
+    } else if (!sawBaseType && parser->currentToken.type == TOKEN_IDENTIFIER &&
+               parser->currentToken.value &&
+               strcmp(parser->currentToken.value, "__int128") == 0) {
+        /* Normalize the GNU spelling to the existing signed/unsigned 128-bit
+         * carriers so every semantic and lowering consumer sees the same type. */
+        advance(parser);
+        while (parser->currentToken.type == TOKEN_SIGNED ||
+               parser->currentToken.type == TOKEN_UNSIGNED) {
+            if (parser->currentToken.type == TOKEN_SIGNED) type.isSigned = true;
+            else type.isUnsigned = true;
+            advance(parser);
+        }
+        if (type.isShort || type.isLong || type.isComplex || type.isImaginary ||
+            (type.isSigned && type.isUnsigned)) {
+            printParseError("Invalid specifiers for __int128", parser);
+            markParserFatalError(parser);
+            return parsedTypeDefault();
+        }
+        type.kind = TYPE_NAMED;
+        type.userTypeName = strdup(type.isUnsigned ? "__uint128_t" : "__int128_t");
+        sawBaseType = true;
     } else if (!sawBaseType && parser->currentToken.type == TOKEN_IDENTIFIER) {
         const char* ident = parser->currentToken.value;
         bool hasTypeModifiers =
@@ -658,7 +692,7 @@ static ParsedType parseTypeCore(Parser* parser, TypeContext ctx) {
                 }
                 return parsedTypeDefault();
             }
-            if (ctx == TYPECTX_Strict) {
+            if (ctx != TYPECTX_Declaration) {
                 return parsedTypeDefault();
             }
 
@@ -706,6 +740,7 @@ static ParsedType parseTypeCore(Parser* parser, TypeContext ctx) {
             case TOKEN_IMAGINARY: type.isImaginary = true; advance(parser); continue;
             default: break;
         }
+        if (consumeThreadStorage(parser, &type)) continue;
         if (isAtomicTypeKeywordToken(&parser->currentToken)) {
             if (!parser_allows_atomic_keyword(parser) && !reportedAtomicUnsupported) {
                 printParseError("_Atomic is not supported yet", parser);
@@ -723,8 +758,8 @@ static ParsedType parseTypeCore(Parser* parser, TypeContext ctx) {
         break;
     }
 
-    // Pointer qualifiers (only consumed eagerly outside declaration contexts)
-    if (ctx != TYPECTX_Declaration) {
+    // Full declarators must apply their suffixes before their pointer chain.
+    if (ctx == TYPECTX_Strict) {
         while (parser->currentToken.type == TOKEN_ASTERISK ||
                (parser->ctx && cc_compat_block_pointers_enabled(parser->ctx) &&
                 parser->currentToken.type == TOKEN_BITWISE_XOR)) {
@@ -754,7 +789,7 @@ static ParsedType parseTypeCore(Parser* parser, TypeContext ctx) {
 ParsedType parseTypeCtx(Parser* parser, TypeContext ctx) {
     ProfilerScope scope = profiler_begin("parser_parse_type_ctx");
     profiler_record_value("parser_count_parse_type_ctx", 1);
-    if (ctx == TYPECTX_Strict) {
+    if (ctx != TYPECTX_Declaration) {
         profiler_record_value("parser_count_parse_type_ctx_strict", 1);
     } else if (ctx == TYPECTX_Declaration) {
         profiler_record_value("parser_count_parse_type_ctx_declaration", 1);

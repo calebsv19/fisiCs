@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "types-conversions",
+  "tests": [
+    {
+      "id": "07__followup_callback_compatible",
+      "bucket": "types-conversions",
+      "input": "cases/07__followup_callback_signature.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=0"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=0"
+      ]
+    },
+    {
+      "id": "07__followup_callback_return_mismatch",
+      "bucket": "types-conversions",
+      "input": "cases/07__followup_callback_signature.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1"
+      ],
+      "expects": [
+        "expect/07__followup_callback_return_mismatch.diagjson"
+      ],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "07__followup_callback_argument_mismatch",
+      "bucket": "types-conversions",
+      "input": "cases/07__followup_callback_signature.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2"
+      ],
+      "expects": [
+        "expect/07__followup_callback_argument_mismatch.diagjson"
+      ],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    }
+  ]
+}

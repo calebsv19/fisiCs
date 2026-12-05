@@ -408,12 +408,14 @@ bool cg_store_compound_literal_into_ptr(CodegenContext* ctx,
                                         LLVMTypeRef destType,
                                         const ParsedType* destParsed,
                                         ASTNode* literalNode) {
-    return cg_store_compound_literal_into_ptr_impl(ctx,
-                                                   destPtr,
-                                                   destType,
-                                                   destParsed,
-                                                   literalNode,
-                                                   true);
+    bool ok = cg_store_compound_literal_into_ptr_impl(ctx,
+                                                     destPtr,
+                                                     destType,
+                                                     destParsed,
+                                                     literalNode,
+                                                     true);
+    if (!ok && ctx) ctx->hadError = true;
+    return ok;
 }
 
 static bool cg_store_compound_literal_into_ptr_impl(CodegenContext* ctx,

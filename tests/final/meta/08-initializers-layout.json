@@ -118,7 +118,9 @@
         "init"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "08__layout_offsets",
@@ -196,6 +198,270 @@
       ],
       "requires": [],
       "status": "ok"
+    },
+    {
+      "id": "08__runtime_compound_pointer_arrays",
+      "bucket": "initializers-layout",
+      "input": "cases/08__runtime_compound_pointer_arrays.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c99",
+      "tags": [
+        "runtime",
+        "compound-literal",
+        "pointer-array"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "08__compound_lowering_failure",
+      "bucket": "initializers-layout",
+      "input": "cases/08__compound_lowering_failure.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c99",
+      "tags": [
+        "compound-literal",
+        "codegen-failure"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "08__runtime_escaped_string_initializers",
+      "bucket": "initializers-layout",
+      "input": "cases/08__runtime_escaped_string_initializers.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c99",
+      "tags": [
+        "runtime",
+        "string-initializer",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "bucket": "initializers-layout",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "static-array-decay",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "08__runtime_static_array_profile",
+      "inputs": [
+        "cases/08__static_array_profile.c",
+        "cases/08__static_array_profile_main.c"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true
+    },
+    {
+      "bucket": "initializers-layout",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "static-array-decay",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "08__runtime_static_array_profile_mixed",
+      "input": "cases/08__static_array_profile.c",
+      "mixed_clang_inputs": [
+        "cases/08__static_array_profile_main.c"
+      ],
+      "mixed_clang_args": [
+        "-std=c99"
+      ],
+      "run": true,
+      "expect_exit": 0
+    },
+    {
+      "bucket": "initializers-layout",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "static-array-decay",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "08__static_array_auto_reject",
+      "input": "cases/08__static_array_auto_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "initializers-layout",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "static-array-decay",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "08__static_array_pointer_read_reject",
+      "input": "cases/08__static_array_pointer_read_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "08__runtime_compound_array_memcmp",
+      "bucket": "initializers-layout",
+      "input": "cases/08__runtime_compound_array_memcmp.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "compound-literal",
+        "array-decay"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "08__runtime_compound_array_decay",
+      "bucket": "initializers-layout",
+      "input": "cases/08__runtime_compound_array_decay.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "compound-literal",
+        "array-decay"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "08__runtime_completed_extern_array_sizeof",
+      "bucket": "initializers-layout",
+      "input": "cases/08__runtime_completed_extern_array_sizeof.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c11",
+      "tags": [
+        "array",
+        "extern",
+        "sizeof"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "08__completed_array_before_reject",
+      "bucket": "initializers-layout",
+      "input": "cases/08__completed_array_before_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "array",
+        "extern",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "08__completed_array_conflict_reject",
+      "bucket": "initializers-layout",
+      "input": "cases/08__completed_array_conflict_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "array",
+        "extern",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "08__completed_array_incomplete_reject",
+      "bucket": "initializers-layout",
+      "input": "cases/08__completed_array_incomplete_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "array",
+        "extern",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "08__runtime_global_array_member_elision",
+      "bucket": "initializers-layout",
+      "input": "cases/08__runtime_global_array_member_elision.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "aggregate",
+        "brace-elision",
+        "global"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true
+    },
+    {
+      "id": "08__global_array_member_nonconstant_reject",
+      "bucket": "initializers-layout",
+      "input": "cases/08__global_array_member_nonconstant_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "aggregate",
+        "brace-elision",
+        "global"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "08__global_array_member_bad_designator_reject",
+      "bucket": "initializers-layout",
+      "input": "cases/08__global_array_member_bad_designator_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "aggregate",
+        "brace-elision",
+        "global"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

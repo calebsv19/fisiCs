@@ -586,7 +586,7 @@ static inline SourceRange empty_source_range(void) {
 }
 
 Token make_token(Lexer* lexer, TokenType type, char* value, LexerMark start) {
-    Token token;
+    Token token = {0};
     token.type = type;
     token.value = value;
     token.line = start.line;
@@ -767,6 +767,7 @@ void initLexer(Lexer* lexer, const char* source, const char* filePath, bool enab
 	lexer->line = 1;
 	lexer->lineStart = 0;
     lexer->fatalErrorCount = 0;
+    lexer->preprocessingNumbers = false;
     lexer->rawSource = source ? source : "";
     lexer->rawLineMap = NULL;
     lexer->rawColumnMap = NULL;
@@ -840,7 +841,10 @@ static bool skipCommentTrivia(Lexer* lexer, Token* errorToken) {
     return true;
 }
 
+static Token lexAfterTrivia(Lexer* lexer);
+
 Token getNextToken(Lexer* lexer) {
+    int start = lexer->position;
     for (;;) {
         skipWhitespace(lexer);
         if (isEOF(lexer) || lexer->source[lexer->position] != '/') {
@@ -856,6 +860,13 @@ Token getNextToken(Lexer* lexer) {
         }
     }
 
+    bool separated = lexer->position != start;
+    Token token = lexAfterTrivia(lexer);
+    token.hasLeadingSpace = separated;
+    return token;
+}
+
+static Token lexAfterTrivia(Lexer* lexer) {
     if (lexer_debug_enabled()) {
     	LEXER_DEBUG_PRINTF("DEBUG: Current char in getNextToken(): '%c' (ASCII: %d) at line %d\n",
     	 	      (lexer->position < lexer->length ? lexer->source[lexer->position] : '\0'),

@@ -140,7 +140,8 @@
         "switch"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "12__recovery__goto_missing_label_token_then_followup_label",

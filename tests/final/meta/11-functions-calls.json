@@ -184,6 +184,585 @@
       ],
       "requires": [],
       "status": "ok"
+    },
+    {
+      "id": "11__runtime_hfa_group_mixed_provider",
+      "bucket": "functions-calls",
+      "input": "cases/11__hfa_group_provider.c",
+      "mixed_clang_inputs": [
+        "cases/11__hfa_group_caller.c"
+      ],
+      "mixed_clang_args": [
+        "-std=c11"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "standard": "c11",
+      "tags": [
+        "hfa",
+        "mixed-abi",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "11__runtime_hfa_group_mixed_caller",
+      "bucket": "functions-calls",
+      "input": "cases/11__hfa_group_caller.c",
+      "mixed_clang_inputs": [
+        "cases/11__hfa_group_provider.c"
+      ],
+      "mixed_clang_args": [
+        "-std=c11"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "standard": "c11",
+      "tags": [
+        "hfa",
+        "mixed-abi",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "11__runtime_hfa_group_same_compiler",
+      "bucket": "functions-calls",
+      "inputs": [
+        "cases/11__hfa_group_provider.c",
+        "cases/11__hfa_group_caller.c"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "standard": "c11",
+      "tags": [
+        "hfa",
+        "consumer-regression"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "bucket": "functions-calls",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "va_arg",
+        "type-name",
+        "pointer"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "11__runtime_vaarg_pointer_all_main",
+      "input": "cases/11__vaarg_pointer_main.c",
+      "run": true,
+      "expect_exit": 0,
+      "inputs": [
+        "cases/11__vaarg_pointer_main.c",
+        "cases/11__vaarg_pointer_provider.c"
+      ],
+      "differential": true
+    },
+    {
+      "bucket": "functions-calls",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "va_arg",
+        "type-name",
+        "pointer"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "11__runtime_vaarg_pointer_mixed_main",
+      "input": "cases/11__vaarg_pointer_main.c",
+      "run": true,
+      "expect_exit": 0,
+      "mixed_clang_inputs": [
+        "cases/11__vaarg_pointer_provider.c"
+      ],
+      "mixed_clang_args": [
+        "-std=c11"
+      ]
+    },
+    {
+      "bucket": "functions-calls",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "va_arg",
+        "type-name",
+        "pointer"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "11__runtime_vaarg_pointer_mixed_provider",
+      "input": "cases/11__vaarg_pointer_provider.c",
+      "run": true,
+      "expect_exit": 0,
+      "mixed_clang_inputs": [
+        "cases/11__vaarg_pointer_main.c"
+      ],
+      "mixed_clang_args": [
+        "-std=c11"
+      ]
+    },
+    {
+      "bucket": "functions-calls",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "va_arg",
+        "type-name",
+        "pointer"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "11__vaarg_named_reject",
+      "input": "cases/11__vaarg_named_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "functions-calls",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "va_arg",
+        "type-name",
+        "pointer"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "11__vaarg_malformed_reject",
+      "input": "cases/11__vaarg_malformed_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__runtime_vaarg_result_all",
+      "bucket": "functions-calls",
+      "input": "cases/11__vaarg_result_main.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "va-arg",
+        "result-type"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/11__vaarg_result_main.c",
+        "cases/11__vaarg_result_provider.c"
+      ],
+      "differential": true
+    },
+    {
+      "id": "11__runtime_vaarg_result_caller",
+      "bucket": "functions-calls",
+      "input": "cases/11__vaarg_result_main.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "va-arg",
+        "result-type"
+      ],
+      "requires": [],
+      "status": "ok",
+      "mixed_clang_inputs": [
+        "cases/11__vaarg_result_provider.c"
+      ]
+    },
+    {
+      "id": "11__runtime_vaarg_result_provider",
+      "bucket": "functions-calls",
+      "input": "cases/11__vaarg_result_provider.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "va-arg",
+        "result-type"
+      ],
+      "requires": [],
+      "status": "ok",
+      "mixed_clang_inputs": [
+        "cases/11__vaarg_result_main.c"
+      ]
+    },
+    {
+      "id": "11__runtime_typedef_prototype_suffix",
+      "bucket": "functions-calls",
+      "input": "cases/11__runtime_typedef_prototype_suffix.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "prototype",
+        "typedef",
+        "attributes",
+        "knr"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "11__runtime_gnu_atomic_counters",
+      "bucket": "functions-calls",
+      "input": "cases/11__runtime_gnu_atomic_counters.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true
+    },
+    {
+      "id": "11__gnu_atomic_arity_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_arity_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_nonpointer_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_nonpointer_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_float_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_float_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_pointer_object_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_pointer_object_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_const_update_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_const_update_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_expected_width_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_expected_width_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_expected_const_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_expected_const_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_expected_not_pointer_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_expected_not_pointer_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_desired_float_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_desired_float_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_weak_float_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_weak_float_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_load_release_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_load_release_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_order_range_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_order_range_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_order_negative_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_order_negative_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_order_float_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_order_float_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_failure_release_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_failure_release_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_failure_stronger_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_failure_stronger_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_int128_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_int128_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_bool_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_bool_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "11__gnu_atomic_expected_sign_reject",
+      "bucket": "functions-calls",
+      "input": "cases/11__gnu_atomic_expected_sign_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "args": [
+        "--compat=gnu"
+      ],
+      "tags": [
+        "atomic",
+        "gnu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

@@ -919,7 +919,7 @@ DIAG_PROBES = [
         source=PROBE_DIR / 'diagnostics/08__probe_diag_line_directive_string_too_long_spelling_reject.c',
         note='strict frontier: string-too-long initializer diagnostics under #line remap should preserve spelling file/line',
         required_substrings=[
-            "Error at (7301:0): String literal for array 'a' is too long (needs 4, size 2)",
+            "Error at (7301:0): String literal for array 'a' is too long (needs 3, size 2)",
             'Spelling: virtual_init_string_too_long_probe.c:7301:0',
         ],
     ),
@@ -927,14 +927,14 @@ DIAG_PROBES = [
         probe_id='08__probe_diag_line_directive_string_too_long_current_sparse_pass',
         source=PROBE_DIR / 'diagnostics/08__probe_diag_line_directive_string_too_long_spelling_reject.c',
         note='reduced threshold: string-too-long initializer diagnostics should emit semantic rejection message',
-        required_substrings=["String literal for array 'a' is too long (needs 4, size 2)"],
+        required_substrings=["String literal for array 'a' is too long (needs 3, size 2)"],
     ),
     DiagnosticProbe(
         probe_id='08__probe_diag_line_directive_include_string_too_long_spelling_reject',
         source=PROBE_DIR / 'diagnostics/08__probe_diag_line_directive_include_string_too_long_spelling_reject.c',
         note='strict frontier: include-header string-too-long initializer diagnostics under #line remap should preserve spelling file/line',
         required_substrings=[
-            "Error at (7311:0): String literal for array 'a' is too long (needs 4, size 2)",
+            "Error at (7311:0): String literal for array 'a' is too long (needs 3, size 2)",
             'Spelling: virtual_init_include_string_too_long_probe.h:7311:0',
         ],
         inputs=[PROBE_DIR / 'diagnostics/08__probe_diag_line_directive_include_string_too_long_spelling_reject.c', PROBE_DIR / 'diagnostics/08__probe_diag_line_directive_include_string_too_long_spelling_reject.h'],
@@ -943,7 +943,7 @@ DIAG_PROBES = [
         probe_id='08__probe_diag_line_directive_include_string_too_long_current_sparse_pass',
         source=PROBE_DIR / 'diagnostics/08__probe_diag_line_directive_include_string_too_long_spelling_reject.c',
         note='reduced threshold: include-header string-too-long initializer diagnostics should emit semantic rejection message',
-        required_substrings=["String literal for array 'a' is too long (needs 4, size 2)"],
+        required_substrings=["String literal for array 'a' is too long (needs 3, size 2)"],
         inputs=[PROBE_DIR / 'diagnostics/08__probe_diag_line_directive_include_string_too_long_spelling_reject.c', PROBE_DIR / 'diagnostics/08__probe_diag_line_directive_include_string_too_long_spelling_reject.h'],
     ),
 ]

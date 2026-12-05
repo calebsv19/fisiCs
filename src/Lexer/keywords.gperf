@@ -60,5 +60,4 @@ asm
 _Complex
 _Imaginary
 pragma
-once
 %%

@@ -56,7 +56,6 @@ static const KeywordEntry kKeywords[] = {
     {"_Complex", 8},
     {"_Imaginary", 10},
     {"pragma", 6},
-    {"once", 4},
 };
 
 const char* in_keyword_set(const char* str, size_t len) {

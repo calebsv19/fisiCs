@@ -12,11 +12,10 @@ DIAG_PROBES = [
     DiagnosticProbe(
         probe_id="13__probe_wave63_for_initializer_incomplete_binary_no_tail_lowering",
         source=CASE_DIR / "13__probe_wave63_for_initializer_incomplete_binary_no_tail_lowering.c",
-        note="wave63 strict: an incomplete binary expression in the for initializer must become a semantic hard error and suppress all LLVM tail lowering",
+        note="wave63 strict: an incomplete binary expression in the for initializer must become a parser hard error and suppress all LLVM tail lowering",
         required_substrings=[
             "Unexpected token at start of expression",
-            "Operator '+' requires arithmetic operands",
-            "Skipping LLVM code generation due to semantic errors.",
+            "Error: compilation failed for",
         ],
         forbidden_substrings=[
             "@wave63_initializer_tail_global = global",
@@ -32,11 +31,10 @@ DIAG_PROBES = [
     DiagnosticProbe(
         probe_id="13__probe_wave63_for_condition_incomplete_binary_no_tail_lowering",
         source=CASE_DIR / "13__probe_wave63_for_condition_incomplete_binary_no_tail_lowering.c",
-        note="wave63 strict: an incomplete binary expression in the for condition must become a semantic hard error and suppress all LLVM tail lowering",
+        note="wave63 strict: an incomplete binary expression in the for condition must become a parser hard error and suppress all LLVM tail lowering",
         required_substrings=[
             "Unexpected token at start of expression",
-            "Operator '+' requires arithmetic operands",
-            "Skipping LLVM code generation due to semantic errors.",
+            "Error: compilation failed for",
         ],
         forbidden_substrings=[
             "@wave63_condition_tail_global = global",
@@ -52,11 +50,10 @@ DIAG_PROBES = [
     DiagnosticProbe(
         probe_id="13__probe_wave63_for_increment_incomplete_binary_no_tail_lowering",
         source=CASE_DIR / "13__probe_wave63_for_increment_incomplete_binary_no_tail_lowering.c",
-        note="wave63 strict: an incomplete binary expression in the for increment must become a semantic hard error and suppress all LLVM tail lowering",
+        note="wave63 strict: an incomplete binary expression in the for increment must become a parser hard error and suppress all LLVM tail lowering",
         required_substrings=[
             "Unexpected token at start of expression",
-            "Operator '+' requires arithmetic operands",
-            "Skipping LLVM code generation due to semantic errors.",
+            "Error: compilation failed for",
         ],
         forbidden_substrings=[
             "@wave63_tail_global = global",

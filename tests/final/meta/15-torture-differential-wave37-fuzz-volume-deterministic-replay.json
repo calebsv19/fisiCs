@@ -56,7 +56,6 @@
         "expect/15__torture__fuzz_seeded_malformed_volume_replay_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -66,7 +65,8 @@
         "replay"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diagjson__fuzz_seeded_malformed_volume_replay_no_crash",

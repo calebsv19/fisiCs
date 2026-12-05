@@ -89,9 +89,10 @@
         "recovery",
         "ordering"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_pointer_plus_pointer",
@@ -111,9 +112,10 @@
         "ordering",
         "pointer-arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitwise_float",
@@ -133,9 +135,10 @@
         "ordering",
         "nested"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shift_width",
@@ -156,9 +159,10 @@
         "nested",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_call_too_few_args",
@@ -178,9 +182,10 @@
         "ordering",
         "call-arity"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_fnptr_too_few_args",
@@ -201,9 +206,10 @@
         "function-pointer",
         "call-arity"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_invalid_cast",
@@ -223,9 +229,10 @@
         "ordering",
         "cast"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_incompatible_assignment",
@@ -245,9 +252,10 @@
         "ordering",
         "assignment"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_unary_plus_pointer",
@@ -267,9 +275,10 @@
         "ordering",
         "unary"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitnot_float",
@@ -289,9 +298,10 @@
         "ordering",
         "unary"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_assign_non_lvalue",
@@ -311,9 +321,10 @@
         "ordering",
         "assignment"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shift_pointer",
@@ -333,9 +344,10 @@
         "ordering",
         "shift"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_logical_and_struct",
@@ -355,9 +367,10 @@
         "ordering",
         "logical"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_logical_or_struct",
@@ -377,9 +390,10 @@
         "ordering",
         "logical"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_subscript_scalar_base",
@@ -399,9 +413,10 @@
         "ordering",
         "subscript"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_subscript_scalar_base",
@@ -422,9 +437,10 @@
         "nested",
         "subscript"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_fnptr_assign_incompatible",
@@ -445,9 +461,10 @@
         "function-pointer",
         "assignment"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_fnptr_assign_incompatible",
@@ -469,9 +486,10 @@
         "function-pointer",
         "assignment"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_mod_float",
@@ -491,9 +509,10 @@
         "ordering",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_mod_float",
@@ -514,9 +533,10 @@
         "nested",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_relational_struct",
@@ -536,9 +556,10 @@
         "ordering",
         "relational"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_relational_struct",
@@ -559,9 +580,10 @@
         "nested",
         "relational"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_deref_non_pointer",
@@ -581,9 +603,10 @@
         "ordering",
         "unary"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_deref_non_pointer",
@@ -604,9 +627,10 @@
         "nested",
         "unary"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_equality_struct",
@@ -626,9 +650,10 @@
         "ordering",
         "equality"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_equality_struct",
@@ -649,9 +674,10 @@
         "nested",
         "equality"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_fnptr_qualifier_loss",
@@ -672,9 +698,10 @@
         "function-pointer",
         "qualifiers"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_fnptr_qualifier_loss",
@@ -696,9 +723,10 @@
         "function-pointer",
         "qualifiers"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_sub_assign_pointer_rhs",
@@ -719,9 +747,10 @@
         "assignment",
         "pointer-arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_sub_assign_pointer_rhs",
@@ -743,9 +772,10 @@
         "assignment",
         "pointer-arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shl_assign_count_negative_const",
@@ -766,9 +796,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shl_assign_count_negative_const",
@@ -790,9 +821,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shr_assign_count_eq_width_const",
@@ -813,9 +845,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shr_assign_count_eq_width_const",
@@ -837,9 +870,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shl_assign_float_rhs",
@@ -860,9 +894,10 @@
         "assignment",
         "integer-operands"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shl_assign_float_rhs",
@@ -884,9 +919,10 @@
         "assignment",
         "integer-operands"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shl_assign_pointer_lhs",
@@ -907,9 +943,10 @@
         "assignment",
         "integer-operands"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shl_assign_pointer_lhs",
@@ -931,9 +968,10 @@
         "assignment",
         "integer-operands"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_fnptr_too_many_args",
@@ -954,9 +992,10 @@
         "function-pointer",
         "call-arity"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_fnptr_too_many_args",
@@ -978,9 +1017,10 @@
         "function-pointer",
         "call-arity"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shr_assign_float_rhs",
@@ -1001,9 +1041,10 @@
         "assignment",
         "integer-operands"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shr_assign_float_rhs",
@@ -1025,9 +1066,10 @@
         "assignment",
         "integer-operands"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shr_assign_pointer_lhs",
@@ -1048,9 +1090,10 @@
         "assignment",
         "integer-operands"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shr_assign_pointer_lhs",
@@ -1072,9 +1115,10 @@
         "assignment",
         "integer-operands"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_fnptr_volatile_qualifier_loss",
@@ -1095,9 +1139,10 @@
         "function-pointer",
         "qualifiers"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_fnptr_volatile_qualifier_loss",
@@ -1119,9 +1164,10 @@
         "function-pointer",
         "qualifiers"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_fnptr_deep_const_qualifier_loss",
@@ -1142,9 +1188,10 @@
         "function-pointer",
         "qualifiers"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_fnptr_deep_const_qualifier_loss",
@@ -1166,9 +1213,10 @@
         "function-pointer",
         "qualifiers"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shl_assign_count_eq_width_const",
@@ -1189,9 +1237,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shl_assign_count_eq_width_const",
@@ -1213,9 +1262,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shl_assign_count_gt_width_const",
@@ -1236,9 +1286,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shl_assign_count_gt_width_const",
@@ -1260,9 +1311,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shr_assign_count_negative_const",
@@ -1283,9 +1335,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shr_assign_count_negative_const",
@@ -1307,9 +1360,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_shr_assign_count_gt_width_const",
@@ -1330,9 +1384,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shr_assign_count_gt_width_const",
@@ -1354,9 +1409,10 @@
         "assignment",
         "shift-width"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitor_assign_float_rhs",
@@ -1377,9 +1433,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitor_assign_float_rhs",
@@ -1401,9 +1458,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitxor_assign_float_rhs",
@@ -1424,9 +1482,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitxor_assign_float_rhs",
@@ -1448,9 +1507,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitor_assign_pointer_lhs",
@@ -1471,9 +1531,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitor_assign_pointer_lhs",
@@ -1495,9 +1556,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitxor_assign_pointer_lhs",
@@ -1518,9 +1580,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitxor_assign_pointer_lhs",
@@ -1542,9 +1605,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitor_assign_float_lhs",
@@ -1565,9 +1629,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitor_assign_float_lhs",
@@ -1589,9 +1654,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitxor_assign_float_lhs",
@@ -1612,9 +1678,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitxor_assign_float_lhs",
@@ -1636,9 +1703,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitor_assign_pointer_rhs",
@@ -1659,9 +1727,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitor_assign_pointer_rhs",
@@ -1683,9 +1752,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitxor_assign_pointer_rhs",
@@ -1706,9 +1776,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitxor_assign_pointer_rhs",
@@ -1730,9 +1801,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitand_assign_float_rhs",
@@ -1753,9 +1825,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitand_assign_float_rhs",
@@ -1777,9 +1850,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_mod_assign_float_rhs",
@@ -1800,9 +1874,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_mod_assign_float_rhs",
@@ -1824,9 +1899,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_mod_assign_pointer_lhs",
@@ -1847,9 +1923,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_mod_assign_pointer_lhs",
@@ -1871,9 +1948,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_mod_assign_float_lhs",
@@ -1894,9 +1972,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_mod_assign_float_lhs",
@@ -1918,9 +1997,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitor_assign_struct_lhs",
@@ -1941,9 +2021,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitor_assign_struct_lhs",
@@ -1965,9 +2046,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitxor_assign_struct_lhs",
@@ -1988,9 +2070,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitxor_assign_struct_lhs",
@@ -2012,9 +2095,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_mul_assign_pointer_lhs",
@@ -2035,9 +2119,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_mul_assign_pointer_lhs",
@@ -2059,9 +2144,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_div_assign_pointer_rhs",
@@ -2082,9 +2168,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_div_assign_pointer_rhs",
@@ -2106,9 +2193,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_add_assign_struct_lhs",
@@ -2129,9 +2217,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_add_assign_struct_lhs",
@@ -2153,9 +2242,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_sub_assign_pointer_float_rhs",
@@ -2176,9 +2266,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_sub_assign_pointer_float_rhs",
@@ -2200,9 +2291,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitand_assign_pointer_lhs",
@@ -2223,9 +2315,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitand_assign_pointer_lhs",
@@ -2247,9 +2340,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitand_assign_pointer_rhs",
@@ -2270,9 +2364,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitand_assign_pointer_rhs",
@@ -2294,9 +2389,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitand_assign_struct_lhs",
@@ -2317,9 +2413,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitand_assign_struct_lhs",
@@ -2341,9 +2438,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_add_assign_pointer_rhs",
@@ -2364,9 +2462,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_add_assign_pointer_rhs",
@@ -2388,9 +2487,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_add_assign_pointer_float_rhs",
@@ -2411,9 +2511,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_add_assign_pointer_float_rhs",
@@ -2435,9 +2536,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_add_assign_struct_rhs",
@@ -2458,9 +2560,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_add_assign_struct_rhs",
@@ -2482,9 +2585,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_sub_assign_struct_lhs",
@@ -2505,9 +2609,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_sub_assign_struct_lhs",
@@ -2529,9 +2634,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_sub_assign_struct_rhs",
@@ -2552,9 +2658,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_sub_assign_struct_rhs",
@@ -2576,9 +2683,10 @@
         "assignment",
         "arithmetic"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitand_assign_float_lhs",
@@ -2599,9 +2707,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitand_assign_float_lhs",
@@ -2623,9 +2732,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_ternary_missing_colon_then_bitand_assign_struct_rhs",
@@ -2646,9 +2756,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_bitand_assign_struct_rhs",
@@ -2670,9 +2781,10 @@
         "assignment",
         "bitwise"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     }
   ]
 }

@@ -12,7 +12,15 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "diag", "parser-recovery", "semantic-followup", "provenance", "wave37", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "parser-recovery",
+        "semantic-followup",
+        "provenance",
+        "wave37",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -24,7 +32,15 @@
         "expect/12__diagjson__wave37_direct_param_hole_then_semantic_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "diagjson", "parser-recovery", "semantic-followup", "provenance", "wave37", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "semantic-followup",
+        "provenance",
+        "wave37",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -37,7 +53,16 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "include", "diag", "parser-recovery", "semantic-followup", "provenance", "wave37", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "include",
+        "diag",
+        "parser-recovery",
+        "semantic-followup",
+        "provenance",
+        "wave37",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -49,7 +74,16 @@
         "expect/12__diagjson__wave37_include_param_hole_then_semantic_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "include", "diagjson", "parser-recovery", "semantic-followup", "provenance", "wave37", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "include",
+        "diagjson",
+        "parser-recovery",
+        "semantic-followup",
+        "provenance",
+        "wave37",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -62,7 +96,17 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "macro", "diag", "parser-recovery", "semantic-followup", "ordering", "provenance", "wave37", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "macro",
+        "diag",
+        "parser-recovery",
+        "semantic-followup",
+        "ordering",
+        "provenance",
+        "wave37",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -74,7 +118,17 @@
         "expect/12__diagjson__wave37_macro_followup_provenance_order_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "macro", "diagjson", "parser-recovery", "semantic-followup", "ordering", "provenance", "wave37", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "macro",
+        "diagjson",
+        "parser-recovery",
+        "semantic-followup",
+        "ordering",
+        "provenance",
+        "wave37",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -87,9 +141,19 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "diag", "parser-recovery", "control-flow", "semantic-followup", "provenance", "wave37", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "parser-recovery",
+        "control-flow",
+        "semantic-followup",
+        "provenance",
+        "wave37",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__diagjson__wave37_control_recovery_then_semantic_followup_current",
@@ -99,9 +163,19 @@
         "expect/12__diagjson__wave37_control_recovery_then_semantic_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "diagjson", "parser-recovery", "control-flow", "semantic-followup", "provenance", "wave37", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "control-flow",
+        "semantic-followup",
+        "provenance",
+        "wave37",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

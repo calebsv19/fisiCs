@@ -1,2 +1,4 @@
 Diagnostics:
-Semantic analysis: no issues found.
+Error at (12401:12): Conflicting types for variable
+   Hint: arr_def_inc_diag
+   Spelling: virtual_scope_include_extern_array_def_mismatch_diag_case.h:12401:12

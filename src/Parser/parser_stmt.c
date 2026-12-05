@@ -175,6 +175,7 @@ ASTNode* parseIfStatement(Parser* parser) {
     advance(parser); // Consume 'if'
          
     if (parser->currentToken.type != TOKEN_LPAREN) {
+        reportParserDiagAtCurrentToken(parser, "expected '(' after 'if'");
         printf("Error: expected '(' after 'if' at line %d\n", parser->currentToken.line);
         return NULL;
     }
@@ -239,10 +240,17 @@ ASTNode* parseWhileLoop(Parser* parser) {
     }
     advance(parser); // Consume '('
     
+    size_t errorsBefore = compiler_diagnostics_parser_error_count(parser->ctx);
     ASTNode* condition = parseBooleanExpression(parser);
     if (!condition) {
-        printf("Error: Invalid condition in 'while' loop at line %d\n", parser->currentToken.line);
-        return NULL;
+        if (compiler_diagnostics_parser_error_count(parser->ctx) == errorsBefore) {
+            printParseError("invalid while condition", parser);
+        }
+        /* Consume the malformed loop as one statement. The next declaration
+         * must still be visible to recovery and subsequent semantic checks. */
+        if (parser->currentToken.type != TOKEN_RPAREN) {
+            return NULL;
+        }
     }
      
     if (parser->currentToken.type != TOKEN_RPAREN) {
@@ -298,6 +306,7 @@ ASTNode* parseDoWhileLoop(Parser* parser) {
     
     // Ensure '(' follows 'while'
     if (parser->currentToken.type != TOKEN_LPAREN) {
+        reportParserDiagAtCurrentToken(parser, "expected '(' after 'while'");
         printf("Error: expected '(' after 'while' at line %d\n", parser->currentToken.line);
         return NULL;
     }
@@ -313,6 +322,7 @@ ASTNode* parseDoWhileLoop(Parser* parser) {
      
     // Ensure ')' follows condition
     if (parser->currentToken.type != TOKEN_RPAREN) {
+        reportParserDiagAtCurrentToken(parser, "expected ')' after condition");
         printf("Error: expected ')' after condition at line %d\n", 
 			parser->currentToken.line);
         return NULL;
@@ -341,6 +351,7 @@ ASTNode* parseForLoop(Parser* parser) {
     advance(parser); // Consume 'for'
      
     if (parser->currentToken.type != TOKEN_LPAREN) {   
+        reportParserDiagAtCurrentToken(parser, "expected '(' after 'for'");
         printf("Error: expected '(' after 'for' at line %d\n", parser->currentToken.line);
         return NULL;
     }
@@ -409,10 +420,16 @@ ASTNode* parseForLoopCondition(Parser* parser) {
     ASTNode* condition = NULL;
     
     if (parser->currentToken.type != TOKEN_SEMICOLON) {
-        condition = parseAssignmentExpression(parser);  // Avoid comma expressions here
+        size_t errorsBefore = compiler_diagnostics_parser_error_count(parser->ctx);
+        condition = parseExpression(parser);
         if (!condition) {
-            printf("Error: Invalid condition in for-loop at line %d\n", parser->currentToken.line);
-            return NULL;
+            if (compiler_diagnostics_parser_error_count(parser->ctx) == errorsBefore) {
+                printParseError("invalid for-loop condition", parser);
+            }
+            /* Only an omitted condition denotes an unconditional loop. */
+            if (parser->currentToken.type == TOKEN_SEMICOLON) {
+                condition = createNumberLiteralNode("0");
+            }
         }
     }
      
@@ -476,24 +493,11 @@ ASTNode* parseReturnStatement(Parser* parser) {
     }
 
     if (parser->currentToken.type != TOKEN_SEMICOLON) {
+        reportParserDiagAtCurrentToken(parser, "expected ';' after return statement");
         printf("Error: expected ';' after return statement at line %d\n", parser->currentToken.line);
         return NULL;
     }
     advance(parser); // Consume ';'
-
-    // If it's a comma expression, emit multiple returns as a block (unchanged)
-    if (expr && expr->type == AST_COMMA_EXPRESSION) {
-        size_t stmtCount = expr->commaExpr.exprCount;
-        ASTNode** stmtArray = malloc(sizeof(ASTNode*) * stmtCount);
-        if (!stmtArray) {
-            return NULL;
-        }
-        for (size_t i = 0; i < stmtCount; i++) {
-            stmtArray[i] = createReturnNode(expr->commaExpr.expressions[i]);
-        }
-        ASTNode* block = createBlockNode(stmtArray, stmtCount);
-        return block;
-    }
 
     ASTNode* ret = createReturnNode(expr);
     if (ret && !expr) {
@@ -600,11 +604,16 @@ ASTNode* parseLabel(Parser* parser) {
 ASTNode* parseAsmStatement(Parser* parser) {
     advance(parser); // consume 'asm'
 
-    if (parser->currentToken.type == TOKEN_VOLATILE ||
-        parser->currentToken.type == TOKEN_INLINE) {
+    while (parser->currentToken.type == TOKEN_VOLATILE ||
+           parser->currentToken.type == TOKEN_INLINE ||
+           (parser->currentToken.type == TOKEN_IDENTIFIER && parser->currentToken.value &&
+            (strcmp(parser->currentToken.value, "__volatile__") == 0 ||
+             strcmp(parser->currentToken.value, "__volatile") == 0))) {
         advance(parser);
     }
 
+    unsigned bodyTokens = 0;
+    bool emptyBarrier = true;
     char* asmText = NULL;
     if (parser->currentToken.type == TOKEN_LPAREN) {
         int depth = 0;
@@ -619,6 +628,14 @@ ASTNode* parseAsmStatement(Parser* parser) {
                 }
             } else if (!asmText && parser->currentToken.type == TOKEN_STRING) {
                 asmText = strdup(parser->currentToken.value);
+            }
+            if (!(depth == 1 && parser->currentToken.type == TOKEN_LPAREN && bodyTokens == 0)) {
+                const Token* token = &parser->currentToken;
+                bool matches = (bodyTokens == 0 && token->type == TOKEN_STRING && token->value && token->value[0] == '\0') ||
+                    (bodyTokens >= 1 && bodyTokens <= 3 && token->type == TOKEN_COLON) ||
+                    (bodyTokens == 4 && token->type == TOKEN_STRING && token->value && strcmp(token->value, "memory") == 0);
+                emptyBarrier = emptyBarrier && matches;
+                ++bodyTokens;
             }
             advance(parser);
         }
@@ -637,7 +654,12 @@ ASTNode* parseAsmStatement(Parser* parser) {
     }
     advance(parser);
 
-    return createAsmNode(asmText);
+    ASTNode* node = createAsmNode(asmText);
+    if (node) {
+        node->asmStmt.supportedEmptyAsm = emptyBarrier && (bodyTokens == 1 || bodyTokens == 5);
+        node->asmStmt.memoryClobber = node->asmStmt.supportedEmptyAsm && bodyTokens == 5;
+    }
+    return node;
 }
 
 static bool currentTokenStartsDeclaration(Parser* parser) {

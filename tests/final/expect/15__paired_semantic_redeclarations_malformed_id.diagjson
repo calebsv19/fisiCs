@@ -1,0 +1,27 @@
+{
+  "diag_count": 1,
+  "diagnostics": [
+    {
+      "category_id": 8,
+      "category_name": "extension",
+      "code": 4202,
+      "code_id": 4202,
+      "code_name": "extension.semantic_metadata.invalid",
+      "column": 5,
+      "has_file": true,
+      "has_hint": true,
+      "has_message": true,
+      "kind": 0,
+      "length": 11,
+      "line": 13,
+      "severity_id": 2,
+      "severity_name": "error",
+      "stage": "extension"
+    }
+  ],
+  "error_count": 1,
+  "note_count": 0,
+  "profile": "fisics_diagnostics_v1",
+  "schema_version": 1,
+  "warning_count": 0
+}

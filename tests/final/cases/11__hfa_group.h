@@ -1,0 +1,15 @@
+typedef struct {float x,y,z;} V3;
+typedef struct {double v[4];} D4;
+typedef struct {float x,y;} F2;
+typedef struct {F2 xy;float z;} Nested;
+typedef struct {float x;int n;} Mixed;
+typedef int (*Check)(V3,V3,V3,double,double,int,V3*);
+int check3(V3,V3,V3,double,double,int,V3*);
+Check getcheck(void);
+V3 return3(V3);
+D4 check4(D4,D4,D4,double);
+Nested checknested(Nested,Nested,Nested,float);
+Mixed checkmixed(Mixed,int);
+typedef _Complex double (*ComplexCheck)(_Complex double, _Complex double);
+_Complex double checkcomplex(_Complex double, _Complex double);
+ComplexCheck getcomplex(void);

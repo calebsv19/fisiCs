@@ -7,7 +7,8 @@
 
 static bool cg_builtin_is_c11_atomic_load(const char* calleeName) {
     return calleeName &&
-           (strcmp(calleeName, "__c11_atomic_load") == 0 ||
+           (strcmp(calleeName, "__atomic_load_n") == 0 ||
+            strcmp(calleeName, "__c11_atomic_load") == 0 ||
             strcmp(calleeName, "atomic_load_explicit") == 0);
 }
 
@@ -64,7 +65,8 @@ static bool cg_builtin_is_c11_atomic_fence(const char* calleeName, bool* isSigna
 
 static bool cg_builtin_atomic_fetch_binop(const char* calleeName, LLVMAtomicRMWBinOp* opOut) {
     if (!calleeName || !opOut) return false;
-    if (strcmp(calleeName, "__c11_atomic_fetch_add") == 0 ||
+    if (strcmp(calleeName, "__atomic_fetch_add") == 0 ||
+        strcmp(calleeName, "__c11_atomic_fetch_add") == 0 ||
         strcmp(calleeName, "atomic_fetch_add_explicit") == 0) {
         *opOut = LLVMAtomicRMWBinOpAdd;
         return true;
@@ -155,8 +157,10 @@ bool cg_try_codegen_atomic_builtin_call(CodegenContext* ctx,
     bool isExchange = cg_builtin_is_c11_atomic_exchange(calleeName);
     bool isInit = cg_builtin_is_c11_atomic_init(calleeName);
     bool isWeakCompareExchange = false;
-    bool isCompareExchange =
+    bool isGnuCompareExchange = calleeName && strcmp(calleeName, "__atomic_compare_exchange_n") == 0;
+    bool isCompareExchange = isGnuCompareExchange ||
         cg_builtin_is_c11_atomic_compare_exchange(calleeName, &isWeakCompareExchange);
+    bool isGnuAtomic = calleeName && strncmp(calleeName, "__atomic_", 9) == 0;
     bool isSignalFence = false;
     bool isFence = cg_builtin_is_c11_atomic_fence(calleeName, &isSignalFence);
     LLVMAtomicRMWBinOp fetchBinop = LLVMAtomicRMWBinOpAdd;
@@ -201,6 +205,7 @@ bool cg_try_codegen_atomic_builtin_call(CodegenContext* ctx,
                                                         false);
         }
         LLVMSetOrdering(load, ordering);
+        if (isGnuAtomic) LLVMSetVolatile(load, 1);
         *resultOut = cg_builtin_atomic_cast_result(ctx,
                                                    node,
                                                    load,
@@ -332,16 +337,24 @@ bool cg_try_codegen_atomic_builtin_call(CodegenContext* ctx,
                                                                valueType,
                                                                atomicType,
                                                                "atomic.cmpxchg.desired.op.cast");
+        unsigned successIndex = isGnuCompareExchange ? 4 : 3;
+        unsigned failureIndex = successIndex + 1;
+        bool runtimeOrders = isGnuCompareExchange &&
+            (!LLVMIsAConstantInt(args[successIndex]) || !LLVMIsAConstantInt(args[failureIndex]));
+        if (isGnuCompareExchange && LLVMIsAConstantInt(args[3]))
+            isWeakCompareExchange = LLVMConstIntGetZExtValue(args[3]) != 0;
+        /* A runtime weak flag may use strong CAS; weak permits, but does
+         * not require, spurious failure. All argument expressions ran once. */
         LLVMAtomicOrdering successOrdering = LLVMAtomicOrderingSequentiallyConsistent;
-        if (node->functionCall.argumentCount >= 4 && args[3]) {
-            successOrdering = cg_atomic_order_from_builtin_arg(args[3],
+        if (!runtimeOrders && node->functionCall.argumentCount > successIndex && args[successIndex]) {
+            successOrdering = cg_atomic_order_from_builtin_arg(args[successIndex],
                                                                LLVMAtomicOrderingSequentiallyConsistent,
                                                                false,
                                                                false);
         }
         LLVMAtomicOrdering failureOrdering = LLVMAtomicOrderingSequentiallyConsistent;
-        if (node->functionCall.argumentCount >= 5 && args[4]) {
-            failureOrdering = cg_atomic_order_from_builtin_arg(args[4],
+        if (!runtimeOrders && node->functionCall.argumentCount > failureIndex && args[failureIndex]) {
+            failureOrdering = cg_atomic_order_from_builtin_arg(args[failureIndex],
                                                                LLVMAtomicOrderingSequentiallyConsistent,
                                                                true,
                                                                false);
@@ -358,6 +371,7 @@ bool cg_try_codegen_atomic_builtin_call(CodegenContext* ctx,
                                                       failureOrdering,
                                                       0);
         LLVMSetWeak(cmpxchg, isWeakCompareExchange ? 1 : 0);
+        if (isGnuAtomic) LLVMSetVolatile(cmpxchg, 1);
         LLVMValueRef observed = LLVMBuildExtractValue(ctx->builder,
                                                       cmpxchg,
                                                       0,
@@ -435,6 +449,7 @@ bool cg_try_codegen_atomic_builtin_call(CodegenContext* ctx,
                                                opValue,
                                                ordering,
                                                0);
+    if (isGnuAtomic) LLVMSetVolatile(exchange, 1);
     *resultOut = cg_builtin_atomic_cast_result(ctx,
                                                node,
                                                exchange,

@@ -169,16 +169,6 @@ static bool functionSymbolParamHasRestrict(const Symbol* sym, size_t flatIndex) 
     return functionAstParamHasRestrict(sym->definition, flatIndex);
 }
 
-static void analyzeDesignatedInitializerExpr(DesignatedInit* init, Scope* scope) {
-    if (!init) return;
-    if (init->indexExpr) {
-        analyzeExpression(init->indexExpr, scope);
-    }
-    if (init->expression) {
-        analyzeExpression(init->expression, scope);
-    }
-}
-
 static bool tryEvaluateArrayLengthExpr(ASTNode* sizeExpr, Scope* scope, size_t* outLen) {
     if (!sizeExpr || !outLen) return false;
     long long value = 0;
@@ -581,6 +571,11 @@ TypeInfo analyzeFunctionCallExpression(ASTNode* node, Scope* scope) {
     }
 
     TypeInfo result = makeInvalidType();
+    if (analyzeGnuAtomicCall(node, scope, calleeName, argInfos, &result)) {
+        free(argInfos);
+        free(argRawInfos);
+        return result;
+    }
     if (calleeName &&
         (strcmp(calleeName, "__builtin_va_arg") == 0 ||
          strcmp(calleeName, "va_arg") == 0)) {
@@ -749,6 +744,11 @@ TypeInfo analyzePointerDereferenceExpression(ASTNode* node, Scope* scope) {
                 if (base.recordDefinition) {
                     targetInfo.recordDefinition = base.recordDefinition;
                 }
+                if (targetInfo.category == TYPEINFO_FUNCTION) {
+                    reportOperandError(node, "pointer to object type", "[]");
+                    parsedTypeFree(&targetParsed);
+                    return makeInvalidType();
+                }
                 typeInfoAdoptParsedType(&targetInfo, &targetParsed);
                 targetInfo.isLValue = true;
                 parsedTypeFree(&targetParsed);
@@ -837,7 +837,21 @@ TypeInfo analyzeMemberAccessExpression(ASTNode* node, Scope* scope) {
 
 TypeInfo analyzeArrayAccessExpression(ASTNode* node, Scope* scope) {
     TypeInfo arrayInfo = analyzeExpression(node->arrayAccess.array, scope);
-    analyzeExpression(node->arrayAccess.index, scope);
+    TypeInfo indexInfo = analyzeExpression(node->arrayAccess.index, scope);
+    if (!arrayInfo.isArray && typeInfoIsInteger(&arrayInfo) &&
+        (indexInfo.isArray || typeInfoIsPointerLike(&indexInfo))) {
+        /* Lower E1[E2] with the pointer operand as the base in either spelling. */
+        ASTNode* integerOperand = node->arrayAccess.array;
+        node->arrayAccess.array = node->arrayAccess.index;
+        node->arrayAccess.index = integerOperand;
+        TypeInfo originalBase = arrayInfo;
+        arrayInfo = indexInfo;
+        indexInfo = originalBase;
+    }
+    if (typeInfoIsKnown(&indexInfo) && !typeInfoIsInteger(&indexInfo)) {
+        reportOperandError(node, "integer subscript", "[]");
+        return makeInvalidType();
+    }
     if (arrayInfo.originalType) {
         ParsedType arrayParsed = parsedTypeClone(arrayInfo.originalType);
         (void)resolveNamedParsedTypeInScope(&arrayParsed, scope);
@@ -893,6 +907,11 @@ TypeInfo analyzeArrayAccessExpression(ASTNode* node, Scope* scope) {
                 profiler_record_value("semantic_count_type_info_site_temp", 1);
                 profiler_record_value("semantic_count_type_info_temp_array_pointer_target", 1);
                 TypeInfo targetInfo = typeInfoFromParsedType(&targetParsed, scope);
+                if (targetInfo.category == TYPEINFO_FUNCTION) {
+                    reportOperandError(node, "pointer to object type", "[]");
+                    parsedTypeFree(&targetParsed);
+                    return makeInvalidType();
+                }
                 typeInfoAdoptParsedType(&targetInfo, &targetParsed);
                 parsedTypeFree(&targetParsed);
                 targetInfo.isLValue = true;
@@ -916,13 +935,39 @@ TypeInfo analyzeArrayAccessExpression(ASTNode* node, Scope* scope) {
 }
 
 TypeInfo analyzeCompoundLiteralExpression(ASTNode* node, Scope* scope) {
+    const ParsedType* literal = &node->compoundLiteral.literalType;
+    TypeInfo literalInfo = typeInfoFromParsedType(literal, scope);
+    if (literalInfo.originalType) literal = literalInfo.originalType;
+    const TypeDerivation* outer = parsedTypeGetDerivation(literal, 0);
+    bool rowPointer = false;
+    if (outer && outer->kind == TYPE_DERIVATION_POINTER) {
+        ParsedType target = parsedTypePointerTargetType(literal);
+        parsedTypeResolvePlainNamedTypedefInScope(&target, scope);
+        rowPointer = parsedTypeIsDirectArray(&target);
+        parsedTypeFree(&target);
+    }
     for (size_t i = 0; i < node->compoundLiteral.entryCount; ++i) {
-        analyzeDesignatedInitializerExpr(node->compoundLiteral.entries[i], scope);
+        DesignatedInit* entry = node->compoundLiteral.entries[i];
+        if (!entry) continue;
+        if (entry->indexExpr) analyzeExpression(entry->indexExpr, scope);
+        if (!entry->expression) continue;
+        TypeInfo value = analyzeExpression(entry->expression, scope);
+        if (rowPointer && value.category != TYPEINFO_INVALID) {
+            value = decayToRValue(value);
+            if (canAssignTypesInScope(&literalInfo, &value, scope) == ASSIGN_INCOMPATIBLE &&
+                !isNullPointerConstant(entry->expression, scope)) {
+                reportNodeError(entry->expression, "Incompatible initializer for pointer-to-array compound literal", NULL);
+            }
+        }
     }
     inferCompoundLiteralArrayLength(node, scope);
     profiler_record_value("semantic_count_type_info_site_temp", 1);
     profiler_record_value("semantic_count_type_info_temp_compound_literal", 1);
     TypeInfo info = typeInfoFromParsedType(&node->compoundLiteral.literalType, scope);
+    if (node->compoundLiteral.literalType.kind == TYPE_ENUM) {
+        node->compoundLiteral.literalType.isUnsigned = !info.isSigned;
+        node->compoundLiteral.literalType.isLong = info.bitWidth > 32;
+    }
     node->compoundLiteral.isStaticStorage = scope ? (scope->depth == 0) : false;
     info.isLValue = true;
     return info;

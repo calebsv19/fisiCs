@@ -59,9 +59,9 @@
         "parser-diag",
         "cast"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

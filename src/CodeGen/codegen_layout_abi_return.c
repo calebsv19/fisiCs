@@ -59,6 +59,8 @@ static LLVMTypeRef cg_coerce_small_mixed_aggregate_abi_type(CodegenContext* ctx,
     if (kind != LLVMStructTypeKind && kind != LLVMArrayTypeKind) {
         return aggregateType;
     }
+    LLVMTypeRef hfaType = cg_aarch64_hfa_abi_type(ctx, aggregateType);
+    if (hfaType) return hfaType;
     LLVMTargetDataRef td = ctx->module ? LLVMGetModuleDataLayout(ctx->module) : NULL;
     if (!td || !LLVMTypeIsSized(aggregateType)) {
         return aggregateType;

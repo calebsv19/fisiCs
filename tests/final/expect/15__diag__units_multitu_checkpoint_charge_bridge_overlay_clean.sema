@@ -35,6 +35,7 @@ Scope depth 0
   - function: __builtin_object_size
   - function: strnlen
   - function: sprintf
+  - function: __atomic_load_n
   - function: timingsafe_bcmp
   - typedef: int64_t
   - function: fgetc
@@ -140,6 +141,7 @@ Scope depth 0
   - typedef: __darwin_nl_item
   - function: memset
   - function: getdelim
+  - function: __atomic_fetch_add
   - function: swab
   - function: strcasestr
   - function: ftrylockfile
@@ -231,6 +233,7 @@ Scope depth 0
   - function: freopen
   - function: clearerr
   - function: __c11_atomic_fetch_add
+  - function: __atomic_compare_exchange_n
   - function: flsl
   - function: strcat
   - function: strstr

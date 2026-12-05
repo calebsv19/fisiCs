@@ -186,7 +186,9 @@ static bool cg_init_pointer_from_compound_literal(CodegenContext* ctx,
     }
 
     LLVMValueRef ptrValue = tmp;
-    if (LLVMGetTypeKind(litType) == LLVMArrayTypeKind) {
+    if (LLVMGetTypeKind(litType) == LLVMPointerTypeKind) {
+        ptrValue = LLVMBuildLoad2(ctx->builder, litType, tmp, "compound.literal.value");
+    } else if (LLVMGetTypeKind(litType) == LLVMArrayTypeKind) {
         LLVMValueRef zero = LLVMConstInt(LLVMInt32TypeInContext(ctx->llvmContext), 0, 0);
         LLVMValueRef idx[2] = { zero, zero };
         ptrValue = LLVMBuildGEP2(ctx->builder, litType, tmp, idx, 2, "compound.literal.decay");
@@ -292,7 +294,7 @@ LLVMValueRef codegenVariableDeclaration(CodegenContext* ctx, ASTNode* node) {
                 (varNameNode && varNameNode->type == AST_IDENTIFIER)
                     ? varNameNode->valueNode.value
                     : NULL;
-            declareFunctionFromParsedType(ctx, functionName, &resolvedDeclarator);
+            declareFunctionFromParsedType(ctx, functionName, &resolvedDeclarator, effectiveParsed);
             parsedTypeFree(&resolvedDeclarator);
             continue;
         }

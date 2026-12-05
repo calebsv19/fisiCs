@@ -1,3 +1,2 @@
 Diagnostics:
 Error: Unexpected token at start of expression at tests/final/cases/12__decl_init_recovery.c:2 (got ';')
-Error: Invalid initializer in variable declaration at tests/final/cases/12__decl_init_recovery.c:2 (got ';')

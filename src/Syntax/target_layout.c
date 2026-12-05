@@ -157,6 +157,7 @@ char* tl_to_llvm_datalayout(const TargetLayout* tl) {
     append_field(&cur, &remain, "-i16:%zu", i16a);
     append_field(&cur, &remain, "-i32:%zu", i32a);
     append_field(&cur, &remain, "-i64:%zu", i64a);
+    append_field(&cur, &remain, "-i128:128");
 
     /* Float alignments */
     size_t f32a = tl->floatAlign  ? tl->floatAlign * 8  : 32;

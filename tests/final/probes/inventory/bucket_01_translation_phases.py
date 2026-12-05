@@ -312,9 +312,12 @@ DIAG_JSON_PROBES = [
     DiagnosticJsonProbe(
         probe_id='01__probe_diagjson_line_directive_macro_line_map_strict',
         source=PROBE_DIR / 'diagnostics/01__probe_diagjson_line_directive_macro_line_map_strict.c',
-        note='diagnostics JSON should preserve #line remapped location for macro-formed semantic diagnostics',
-        expected_codes=[1000, 2000],
+        note='The malformed macro expression is diagnosed at its remapped invocation.',
+        allowed_exit_codes=(1,),
+        expected_codes=[1000],
         expected_line=404,
+        expected_column=13,
+        expected_has_file=True,
     ),
     DiagnosticJsonProbe(
         probe_id='01__probe_diagjson_line_directive_nonvoid_return_location_reject',

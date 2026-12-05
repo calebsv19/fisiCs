@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "diagnostics-recovery",
+  "tests": [
+    {
+      "id": "12__paired_callback_declarator_healthy",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_callback_declarator.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=0"
+      ],
+      "expect_compile_exit": 0,
+      "tags": [
+        "paired-boundaries",
+        "_callback_declarator"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFAULT=0"
+      ]
+    },
+    {
+      "id": "12__paired_callback_declarator_initializer_separator",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_callback_declarator.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=1"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_callback_declarator"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_callback_declarator_callback_arity",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_callback_declarator.c",
+      "expects": [
+        "expect/12__paired_callback_declarator_callback_arity.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=2"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_callback_declarator"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_callback_declarator_argument_delimiter",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_callback_declarator.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=4"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_callback_declarator"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_typedef_initializers_healthy",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_typedef_initializers.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=0"
+      ],
+      "expect_compile_exit": 0,
+      "tags": [
+        "paired-boundaries",
+        "_typedef_initializers"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFAULT=0"
+      ]
+    },
+    {
+      "id": "12__paired_typedef_initializers_designator_delimiter",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_typedef_initializers.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=2"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_typedef_initializers"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_typedef_initializers_unknown_member",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_typedef_initializers.c",
+      "expects": [
+        "expect/12__paired_typedef_initializers_unknown_member.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=3"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_typedef_initializers"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_typedef_initializers_sizeof_bitfield",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_typedef_initializers.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=4"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_typedef_initializers"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_typedef_initializers_address_bitfield",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_typedef_initializers.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=5"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_typedef_initializers"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_typedef_initializers_assign_array",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_typedef_initializers.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=6"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_typedef_initializers"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_control_grammar_healthy",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_control_grammar.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=0"
+      ],
+      "expect_compile_exit": 0,
+      "tags": [
+        "paired-boundaries",
+        "_control_grammar"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFAULT=0"
+      ]
+    },
+    {
+      "id": "12__paired_control_grammar_conditional_delimiter",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_control_grammar.c",
+      "expects": [
+        "expect/12__paired_control_grammar_conditional_delimiter.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=1"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_control_grammar"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_control_grammar_duplicate_case",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_control_grammar.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=2"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_control_grammar"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_control_grammar_case_delimiter",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_control_grammar.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=3"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_control_grammar"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_control_grammar_variable_case",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_control_grammar.c",
+      "expects": [
+        "expect/12__paired_control_grammar_variable_case.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT=4"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_control_grammar"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    }
+  ]
+}

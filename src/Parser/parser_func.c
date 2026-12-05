@@ -196,7 +196,10 @@ static bool currentListIsKNR(Parser* parser) {
     bool sawIdent = false;
     while (probe.currentToken.type != TOKEN_RPAREN &&
            probe.currentToken.type != TOKEN_EOF) {
-        if (probe.currentToken.type != TOKEN_IDENTIFIER) {
+        /* A visible typedef denotes a parameter type, even when attributes
+         * or an assembly-name suffix follow the closing parenthesis. */
+        if (probe.currentToken.type != TOKEN_IDENTIFIER ||
+            parserIsTypedefVisible(&probe, probe.currentToken.value)) {
             ok = false;
             break;
         }

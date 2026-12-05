@@ -24,6 +24,20 @@ static bool isComparisonOperator(const char* op);
 static bool isRelationalComparisonOperator(const char* op);
 static bool isLogicalOperator(const char* op);
 
+/* C also defines an integer constant zero cast to unqualified void * as a
+ * null pointer constant. This does not admit ordinary void-pointer values. */
+static bool isVoidPointerNullCast(ASTNode* expr, const TypeInfo* info) {
+    if (!expr || expr->type != AST_CAST_EXPRESSION || !info ||
+        !typeInfoIsPointerLike(info) || !info->originalType) return false;
+    ParsedType target = parsedTypePointerTargetType(info->originalType);
+    bool result = target.kind == TYPE_PRIMITIVE &&
+                  target.primitiveType == TOKEN_VOID &&
+                  target.derivationCount == 0 && target.pointerDepth == 0 &&
+                  !target.isConst && !target.isVolatile && !target.isRestrict;
+    parsedTypeFree(&target);
+    return result;
+}
+
 static bool typeInfoIsComplexLike(const TypeInfo* info) {
     return info && typeInfoIsFloating(info) && (info->isComplex || info->isImaginary);
 }
@@ -391,6 +405,8 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
             bool isCompoundAssignment = strcmp(op, "=") != 0;
             size_t errorsBeforeTarget = getErrorCount();
             TypeInfo targetInfo = analyzeExpression(node->assignment.target, scope);
+            if (targetInfo.pointerDepth > 0)
+                fisics_units_note_pointer_mutation(scope->ctx, node->assignment.target, false);
             size_t errorsAfterTarget = getErrorCount();
             bool targetHadError = errorsAfterTarget > errorsBeforeTarget;
             if (!isModifiableLValue(&targetInfo) &&
@@ -411,9 +427,13 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                 assignResult = canAssignTypesInScope(&targetInfo, &rvalue, scope);
                 if (assignResult == ASSIGN_INCOMPATIBLE &&
                     typeInfoIsPointerLike(&targetInfo) &&
-                    typeInfoIsInteger(&rvalue)) {
+                    (typeInfoIsInteger(&rvalue) ||
+                     isVoidPointerNullCast(node->assignment.value, &rvalue))) {
+                    ASTNode* constant = typeInfoIsInteger(&rvalue)
+                                            ? node->assignment.value
+                                            : node->assignment.value->castExpr.expression;
                     long long zero = 1;
-                    if (constEvalInteger(node->assignment.value, scope, &zero, true) && zero == 0) {
+                    if (constEvalInteger(constant, scope, &zero, true) && zero == 0) {
                         assignResult = ASSIGN_OK;
                     }
                 }
@@ -556,7 +576,10 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                             reportOperandError(node, "pointer arithmetic on void*", op);
                             return makeInvalidType();
                         }
-                        // Allow pointer difference if both are pointer-like; target equality is relaxed.
+                        if (!pointerDifferenceTypesCompatible(&left, &right, scope)) {
+                            reportOperandError(node, "pointers to compatible object types", op);
+                            return makeInvalidType();
+                        }
                         TypeInfo diff = makeIntegerType(64, true, TOKEN_LONG);
                         diff.isLValue = false;
                         return diff;
@@ -594,6 +617,18 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                     return makeBoolType();
                 }
                 if (typeInfoIsPointerLike(&left) && typeInfoIsPointerLike(&right)) {
+                    bool leftSlot = typeInfoPointsToCallbackObject(&left, scope);
+                    bool rightSlot = typeInfoPointsToCallbackObject(&right, scope);
+                    if (leftSlot || rightSlot) {
+                        if ((!relationalComparison &&
+                             (typeInfoIsVoidPointer(&left) || typeInfoIsVoidPointer(&right))) ||
+                            (leftSlot && rightSlot && callbackObjectTargetsCompatible(&left, &right, scope) &&
+                             canAssignTypesInScope(&left, &right, scope) != ASSIGN_INCOMPATIBLE)) {
+                            return makeBoolType();
+                        }
+                        reportOperandError(node, "pointers to compatible types", op);
+                        return makeInvalidType();
+                    }
                     bool leftFunctionPointer = typeInfoIsFunctionPointerLike(&left);
                     bool rightFunctionPointer = typeInfoIsFunctionPointerLike(&right);
                     if (leftFunctionPointer || rightFunctionPointer) {
@@ -694,6 +729,8 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
             TypeInfo operand = analyzeExpression(node->expr.left, scope);
 
             if (!op) return operand;
+            if (operand.pointerDepth > 0 && (!strcmp(op, "++") || !strcmp(op, "--") || !strcmp(op, "&")))
+                fisics_units_note_pointer_mutation(scope->ctx, node->expr.left, !strcmp(op, "&"));
 
             if (strcmp(op, "++") == 0 || strcmp(op, "--") == 0) {
                 if (!isModifiableLValue(&operand)) {
@@ -871,6 +908,10 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
         case AST_CAST_EXPRESSION: {
             profiler_record_value("semantic_count_type_info_temp_cast_expr", 1);
             TypeInfo target = typeInfoFromParsedType(&node->castExpr.castType, scope);
+            if (node->castExpr.castType.kind == TYPE_ENUM) {
+                node->castExpr.castType.isUnsigned = !target.isSigned;
+                node->castExpr.castType.isLong = target.bitWidth > 32;
+            }
             TypeInfo source = analyzeExpression(node->castExpr.expression, scope);
             source = decayToRValue(source);
             bool targetKnown = typeInfoIsKnown(&target);
@@ -931,7 +972,7 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                     return makeInvalidType();
                 }
                 if (target.isBitfield) {
-                    addError(node->line, 0, "sizeof applied to bitfield", NULL);
+                    reportNodeError(node, "sizeof applied to bitfield", NULL);
                     return makeInvalidType();
                 }
                 if (node->expr.left->type == AST_DOT_ACCESS ||
@@ -947,11 +988,16 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                         }
                     }
                     if (analyzeExprLookupFieldIsBitfield(&baseInfo, node->expr.left->memberAccess.field, scope)) {
-                        addError(node->line, 0, "sizeof applied to bitfield", NULL);
+                        reportNodeError(node, "sizeof applied to bitfield", NULL);
                         return makeInvalidType();
                     }
                 }
-                if ((target.category == TYPEINFO_STRUCT || target.category == TYPEINFO_UNION) && !target.isComplete) {
+                const TypeDerivation* array = target.isArray
+                    ? parsedTypeGetArrayDerivation(target.originalType, 0) : NULL;
+                bool incompleteArray = array && !array->as.array.hasConstantSize &&
+                    !array->as.array.isVLA && !array->as.array.sizeExpr;
+                if (incompleteArray ||
+                    ((target.category == TYPEINFO_STRUCT || target.category == TYPEINFO_UNION) && !target.isComplete)) {
                     addError(node->line, 0, "sizeof applied to incomplete type", NULL);
                     return makeInvalidType();
                 }

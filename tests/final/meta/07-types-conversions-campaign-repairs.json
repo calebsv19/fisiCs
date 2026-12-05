@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "types-conversions",
+  "tests": [
+    {
+      "id": "07__runtime_bool_index_direct",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/12__paired_bool_index.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": []
+    },
+    {
+      "id": "07__runtime_bool_index_promoted",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/12__paired_bool_index.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DEXPLICIT_PROMOTION"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DEXPLICIT_PROMOTION"
+      ]
+    },
+    {
+      "id": "07__runtime_reversed_row",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/12__paired_reversed_subscript.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": []
+    },
+    {
+      "id": "07__runtime_index_types",
+      "bucket": "types-conversions",
+      "input": "cases/07__subscript_index_types.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=0"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFAULT=0"
+      ]
+    },
+    {
+      "id": "07__reject_float_index",
+      "bucket": "types-conversions",
+      "input": "cases/07__subscript_index_types.c",
+      "expects": [
+        "expect/07__reject_float_index.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=1"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "07__reject_double_index",
+      "bucket": "types-conversions",
+      "input": "cases/07__subscript_index_types.c",
+      "expects": [
+        "expect/07__reject_double_index.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=2"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "07__reject_pointer_index",
+      "bucket": "types-conversions",
+      "input": "cases/07__subscript_index_types.c",
+      "expects": [
+        "expect/07__reject_pointer_index.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=3"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "07__reject_row_float_index",
+      "bucket": "types-conversions",
+      "input": "cases/07__subscript_index_types.c",
+      "expects": [
+        "expect/07__reject_row_float_index.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=4"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "07__runtime_pointer_difference",
+      "bucket": "types-conversions",
+      "input": "cases/07__difference_row_shapes.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": []
+    },
+    {
+      "id": "07__reject_pointer_difference_extent",
+      "bucket": "types-conversions",
+      "input": "cases/07__difference_row_shapes.c",
+      "expects": [
+        "expect/07__reject_pointer_difference_extent.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DWRONG_EXTENT"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "07__reject_pointer_difference_base",
+      "bucket": "types-conversions",
+      "input": "probes/diagnostics/12__paired_frontier_pointer_difference.c",
+      "expects": [
+        "expect/07__reject_pointer_difference_base.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "07__runtime_row_extent",
+      "bucket": "types-conversions",
+      "input": "probes/diagnostics/12__paired_frontier_row_extent.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "07__reject_row_extent",
+      "bucket": "types-conversions",
+      "input": "probes/diagnostics/12__paired_frontier_row_extent.c",
+      "expects": [
+        "expect/07__reject_row_extent.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "07__runtime_row_parameter",
+      "bucket": "types-conversions",
+      "input": "probes/diagnostics/12__paired_frontier_row_parameter.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "07__reject_row_parameter",
+      "bucket": "types-conversions",
+      "input": "probes/diagnostics/12__paired_frontier_row_parameter.c",
+      "expects": [
+        "expect/07__reject_row_parameter.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "07__runtime_conventional_row",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/12__paired_reversed_subscript.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DCONVENTIONAL_ORDER"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DCONVENTIONAL_ORDER"
+      ]
+    },
+    {
+      "id": "07__runtime_pointer_subscript",
+      "bucket": "types-conversions",
+      "input": "probes/diagnostics/12__paired_frontier_subscript.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "07__reject_pointer_subscript_double",
+      "bucket": "types-conversions",
+      "input": "probes/diagnostics/12__paired_frontier_subscript.c",
+      "expects": [
+        "expect/07__reject_pointer_subscript_double.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "07__runtime_compatible_pointer_difference",
+      "bucket": "types-conversions",
+      "input": "probes/diagnostics/12__paired_frontier_pointer_difference.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "07__reject_pointer_difference_signedness",
+      "bucket": "types-conversions",
+      "input": "cases/07__difference_row_shapes.c",
+      "expects": [
+        "expect/07__reject_pointer_difference_signedness.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DWRONG_SIGN"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    }
+  ]
+}

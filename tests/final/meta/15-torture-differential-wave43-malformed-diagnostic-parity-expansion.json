@@ -11,7 +11,6 @@
         "expect/15__diag__malformed_unbalanced_block_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -20,7 +19,8 @@
         "unbalanced-block"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diag__malformed_unclosed_comment_no_crash",
@@ -67,7 +67,6 @@
       "expects": [
         "expect/15__diagjson__malformed_pp_directive_no_crash.diagjson"
       ],
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -77,7 +76,8 @@
         "directive"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diagjson__malformed_unterminated_string_no_crash",

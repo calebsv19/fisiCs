@@ -11,7 +11,6 @@
         "expect/15__diag__malformed_token_stream_seeded_a_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -20,7 +19,8 @@
         "token-stream"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diag__malformed_pp_macro_paste_fragments_no_crash",
@@ -30,7 +30,6 @@
         "expect/15__diag__malformed_pp_macro_paste_fragments_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -40,7 +39,8 @@
         "macro-paste"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 0
     },
     {
       "id": "15__diag__malformed_include_graph_guard_collision_no_crash",

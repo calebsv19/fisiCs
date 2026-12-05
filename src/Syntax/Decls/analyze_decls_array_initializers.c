@@ -423,13 +423,13 @@ void validateArrayInitializerEntries(ParsedType* type,
                                              NULL);
                 parsedTypeFree(&elementParsed);
                 return;
-            } else if (hasDeclaredLen && needed > declaredLen) {
+            } else if (hasDeclaredLen && res.length > declaredLen) {
                 char buffer[256];
                 snprintf(buffer,
                          sizeof(buffer),
                          "String literal for array '%s' is too long (needs %zu, size %zu)",
                          arrayName,
-                         needed,
+                         res.length,
                          declaredLen);
                 reportErrorAtLineOnlyAstNode(contextNode,
                                              stringExpr,
@@ -451,7 +451,6 @@ void validateArrayInitializerEntries(ParsedType* type,
 
     bool hasDesignators = false;
     bool hasCompound = false;
-    size_t scalarCount = 0;
     for (size_t i = 0; i < valueCount; ++i) {
         DesignatedInit* init = values[i];
         if (!init || !init->expression) continue;
@@ -461,15 +460,30 @@ void validateArrayInitializerEntries(ParsedType* type,
         if (init->expression->type == AST_COMPOUND_LITERAL) {
             hasCompound = true;
         }
-        scalarCount++;
     }
 
     if (elementIsArray && !hasDesignators && !hasCompound) {
         size_t block = 0;
         if (arrayInnerBlockSize(type, &block) && block > 0) {
+            ParsedType rowElement = parsedTypeArrayElementType(&elementParsed);
+            TypeInfo rowElementInfo = typeInfoFromParsedType(&rowElement, scope);
+            bool charRow = typeInfoIsCharLike(&rowElementInfo);
+            parsedTypeFree(&rowElement);
+            size_t occupied = 0;
+            for (size_t i = 0; i < valueCount; ++i) {
+                DesignatedInit* entry = values[i];
+                if (!entry || !entry->expression) continue;
+                if (charRow && isStringLiteralInitializer(entry) && occupied % block == 0) {
+                    validateArrayInitializerEntries(&elementParsed, arrayName, &entry, 1,
+                                                    scope, entry->expression, NULL);
+                    occupied += block;
+                } else {
+                    ++occupied;
+                }
+            }
             if (hasDeclaredLen) {
                 size_t capacity = declaredLen * block;
-                if (scalarCount > capacity) {
+                if (occupied > capacity) {
                     char buffer[256];
                     snprintf(buffer,
                              sizeof(buffer),
@@ -485,8 +499,8 @@ void validateArrayInitializerEntries(ParsedType* type,
                 parsedTypeFree(&elementParsed);
                 return;
             }
-            if (outInferredLength && scalarCount > 0) {
-                size_t inferred = (scalarCount + block - 1) / block;
+            if (outInferredLength && occupied > 0) {
+                size_t inferred = (occupied + block - 1) / block;
                 *outInferredLength = (long long)inferred;
                 parsedTypeFree(&elementParsed);
                 return;
@@ -568,6 +582,9 @@ void validateArrayInitializerEntries(ParsedType* type,
             } else if (!typeInfoIsStructLike(&elementInfo)) {
                 validateScalarCompoundLiteral(init->expression, contextNode, arrayName);
             }
+        } else if (elementIsArray && isStringLiteralInitializer(init)) {
+            validateArrayInitializerEntries(&elementParsed, arrayName, &init, 1,
+                                            scope, init->expression, NULL);
         } else if (!elementIsArray && init->expression) {
             TypeInfo rhs = analyzeExpression(init->expression, scope);
             rhs = decayToRValue(rhs);

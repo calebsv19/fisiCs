@@ -886,7 +886,9 @@
         "negative"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "04__union__basic",
@@ -946,7 +948,9 @@
         "negative"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "04__struct__flex_not_last_reject",
@@ -1198,11 +1202,11 @@
       "capture_frontend_diag": true,
       "tags": [
         "thread-local",
-        "unsupported",
-        "c11"
+        "pre-c11-mode-gate"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "standard": "c99"
     },
     {
       "id": "04__atomic_unsupported",
@@ -1216,6 +1220,637 @@
         "atomic",
         "unsupported",
         "c11"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "04__runtime_sdk_incomplete_extern",
+      "bucket": "declarations",
+      "input": "cases/04__runtime_sdk_incomplete_extern.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-incomplete-extern"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "04__sdk_incomplete_definition_reject",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_incomplete_definition_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-incomplete-extern"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "04__sdk_incomplete_local_reject",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_incomplete_local_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-incomplete-extern"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "04__sdk_incomplete_initializer_reject",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_incomplete_initializer_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-incomplete-extern"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "04__sdk_incomplete_sizeof_reject",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_incomplete_sizeof_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-incomplete-extern"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "04__sdk_incomplete_array_reject",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_incomplete_array_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "sdk-incomplete-extern"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "04__runtime_sdk_unsigned_enum",
+      "bucket": "declarations",
+      "input": "cases/04__runtime_sdk_unsigned_enum.c",
+      "expects": [],
+      "standard": "gnu11",
+      "tags": [
+        "sdk-types"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "04__sdk_enum_implicit_overflow_reject",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_enum_implicit_overflow_reject.c",
+      "expects": [],
+      "standard": "gnu11",
+      "tags": [
+        "sdk-types"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "04__sdk_unsigned_enum_strict_reject",
+      "bucket": "declarations",
+      "input": "cases/04__runtime_sdk_unsigned_enum.c",
+      "expects": [],
+      "standard": "c11",
+      "expect_compile_exit": 1,
+      "tags": [
+        "sdk-types"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "04__runtime_sdk_enum_abi_provider",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_enum_abi_provider.c",
+      "mixed_clang_inputs": [
+        "cases/04__sdk_enum_abi_main.c"
+      ],
+      "mixed_clang_args": [
+        "-std=gnu11"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "standard": "gnu11",
+      "tags": [
+        "sdk-types"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "04__runtime_sdk_enum_abi_caller",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_enum_abi_main.c",
+      "mixed_clang_inputs": [
+        "cases/04__sdk_enum_abi_provider.c"
+      ],
+      "mixed_clang_args": [
+        "-std=gnu11"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "standard": "gnu11",
+      "tags": [
+        "sdk-types"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "04__runtime_sdk_enum64",
+      "bucket": "declarations",
+      "input": "cases/04__runtime_sdk_enum64.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "gnu11",
+      "tags": [
+        "sdk-types"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "04__sdk_enum_unrepresentable_reject",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_enum_unrepresentable_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "gnu11",
+      "tags": [
+        "sdk-types"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "04__sdk_enum_literal_overflow_reject",
+      "bucket": "declarations",
+      "input": "cases/04__sdk_enum_literal_overflow_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "gnu11",
+      "tags": [
+        "sdk-types"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_auto_reject",
+      "input": "cases/04__c11_tls_auto_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_register_reject",
+      "input": "cases/04__c11_tls_register_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_bare_block_reject",
+      "input": "cases/04__c11_tls_bare_block_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_function_reject",
+      "input": "cases/04__c11_tls_function_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_parameter_reject",
+      "input": "cases/04__c11_tls_parameter_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_member_reject",
+      "input": "cases/04__c11_tls_member_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_inline_member_reject",
+      "input": "cases/04__c11_tls_inline_member_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_typedef_reject",
+      "input": "cases/04__c11_tls_typedef_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_conflict_reject",
+      "input": "cases/04__c11_tls_conflict_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_duplicate_reject",
+      "input": "cases/04__c11_tls_duplicate_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_redecl_to_tls_reject",
+      "input": "cases/04__c11_tls_redecl_to_tls_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_redecl_from_tls_reject",
+      "input": "cases/04__c11_tls_redecl_from_tls_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_block_redecl_reject",
+      "input": "cases/04__c11_tls_block_redecl_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_block_to_tls_reject",
+      "input": "cases/04__c11_tls_block_to_tls_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__c11_tls_initializer_reject",
+      "input": "cases/04__c11_tls_initializer_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__runtime_c11_tls_mixed_main",
+      "input": "cases/04__c11_tls_main.c",
+      "run": true,
+      "expect_exit": 0,
+      "mixed_clang_inputs": [
+        "cases/04__c11_tls_provider.c"
+      ],
+      "mixed_clang_args": [
+        "-std=c11",
+        "-pthread"
+      ]
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__runtime_c11_tls_mixed_provider",
+      "input": "cases/04__c11_tls_provider.c",
+      "run": true,
+      "expect_exit": 0,
+      "mixed_clang_inputs": [
+        "cases/04__c11_tls_main.c"
+      ],
+      "mixed_clang_args": [
+        "-std=c11",
+        "-pthread"
+      ]
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "thread-local",
+        "c11"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__runtime_c11_tls_all_main",
+      "input": "cases/04__c11_tls_main.c",
+      "run": true,
+      "expect_exit": 0,
+      "inputs": [
+        "cases/04__c11_tls_main.c",
+        "cases/04__c11_tls_provider.c"
+      ],
+      "differential": true
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "int128",
+        "gnu-extension",
+        "integer-width"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__runtime_int128_all_main",
+      "input": "cases/04__int128_main.c",
+      "run": true,
+      "expect_exit": 0,
+      "inputs": [
+        "cases/04__int128_main.c",
+        "cases/04__int128_provider.c"
+      ],
+      "differential": true
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "int128",
+        "gnu-extension",
+        "integer-width"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__runtime_int128_mixed_main",
+      "input": "cases/04__int128_main.c",
+      "run": true,
+      "expect_exit": 0,
+      "mixed_clang_inputs": [
+        "cases/04__int128_provider.c"
+      ]
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "int128",
+        "gnu-extension",
+        "integer-width"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__runtime_int128_mixed_provider",
+      "input": "cases/04__int128_provider.c",
+      "run": true,
+      "expect_exit": 0,
+      "mixed_clang_inputs": [
+        "cases/04__int128_main.c"
+      ]
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "int128",
+        "gnu-extension",
+        "integer-width"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__int128_mixed_sign_reject",
+      "input": "cases/04__int128_mixed_sign_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "int128",
+        "gnu-extension",
+        "integer-width"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__int128_short_reject",
+      "input": "cases/04__int128_short_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "bucket": "declarations",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "int128",
+        "gnu-extension",
+        "integer-width"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "04__int128_long_reject",
+      "input": "cases/04__int128_long_reject.c",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "04__runtime_nested_member_tags",
+      "bucket": "declarations",
+      "input": "cases/04__runtime_nested_member_tags.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c11",
+      "tags": [
+        "struct",
+        "union",
+        "nested-tags",
+        "scope"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "04__nested_member_tag_scope_reject",
+      "bucket": "declarations",
+      "input": "cases/04__nested_member_tag_scope_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "expect_compile_exit": 1,
+      "tags": [
+        "nested-tags",
+        "scope",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "04__nested_member_tag_conflict_reject",
+      "bucket": "declarations",
+      "input": "cases/04__nested_member_tag_conflict_reject.c",
+      "expects": [],
+      "standard": "c11",
+      "expect_compile_exit": 1,
+      "tags": [
+        "nested-tags",
+        "scope",
+        "reject"
       ],
       "requires": [],
       "status": "ok"

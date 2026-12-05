@@ -63,9 +63,9 @@
         "switch",
         "case"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "09__parserdiag__label_without_statement_eof_reject",

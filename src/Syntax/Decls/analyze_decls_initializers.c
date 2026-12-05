@@ -254,7 +254,12 @@ void validateVariableInitializer(ParsedType* type,
           strcmp(init->expression->expr.op, "&") == 0 &&
           init->expression->expr.left &&
           init->expression->expr.left->type == AST_COMPOUND_LITERAL))) {
-        return;
+        /* Typed pointer literals undergo the ordinary assignment checks below. */
+        if (init->expression->type != AST_COMPOUND_LITERAL) return;
+        const ParsedType* literal = &init->expression->compoundLiteral.literalType;
+        TypeInfo literalInfo = typeInfoFromParsedType(literal, scope);
+        const TypeDerivation* outer = parsedTypeGetDerivation(literalInfo.originalType, 0);
+        if (!outer || outer->kind != TYPE_DERIVATION_POINTER) return;
     }
     if (typeInfoIsStructLike(&info)) {
         if (!init->expression) {
@@ -369,6 +374,14 @@ static bool isFunctionAddressConstant(ASTNode* expr, Scope* scope) {
 static bool isStaticStorageObjectAddressConstant(ASTNode* expr, Scope* scope) {
     if (!expr || !scope) return false;
     switch (expr->type) {
+        case AST_IDENTIFIER: {
+            if (!expr->valueNode.value) return false;
+            Symbol* sym = resolveInScopeChain(scope, expr->valueNode.value);
+            if (!sym || sym->kind != SYMBOL_VARIABLE) return false;
+            TypeInfo info = typeInfoFromParsedType(&sym->type, scope);
+            return info.category == TYPEINFO_ARRAY &&
+                   isStaticStorageObjectLvalue(expr, scope);
+        }
         case AST_UNARY_EXPRESSION:
             if (!expr->expr.op ||
                 strcmp(expr->expr.op, "&") != 0 ||

@@ -47,9 +47,9 @@
         "recover",
         "switch"
       ],
-      "allow_nonzero_exit": true,
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__parserdiag__recovery_goto_missing_label",

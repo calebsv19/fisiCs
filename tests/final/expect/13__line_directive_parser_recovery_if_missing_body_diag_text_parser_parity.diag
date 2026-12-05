@@ -1,3 +1,7 @@
 Diagnostics:
-Error at (133001:5): Control reaches end of non-void function 'main'
-   Spelling: virtual_ir_parser_recovery_if_missing_body_diagjson_current_parser_only.c:133001:5
+Error: Unexpected token at start of expression at virtual_ir_parser_recovery_if_missing_body_diagjson_current_parser_only.c:133003 (got '}')
+Error: Unexpected token at start of expression at virtual_ir_parser_recovery_if_missing_body_diagjson_current_parser_only.c:133003 (got '}')
+Error: Failed to parse expression at line 133003
+Error: Invalid body in 'if' statement at line 133003
+Error: Failed to parse expression at line 133003
+Error: invalid statement inside block at line 133003

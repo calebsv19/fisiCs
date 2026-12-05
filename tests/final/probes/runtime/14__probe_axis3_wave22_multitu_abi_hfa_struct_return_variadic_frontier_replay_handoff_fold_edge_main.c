@@ -36,7 +36,7 @@ int main(void) {
             (unsigned)(173 + i * 43),
             (unsigned)(31 + i * 29),
             (unsigned)(47 + i * 17),
-            25,
+            24,
             2, 191u + (unsigned)i * 29u,
             0, 1.0625 + (double)i * 0.09765625,
             1, 69 + i * 7,

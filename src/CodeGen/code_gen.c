@@ -6,6 +6,10 @@
 
 #include <stdio.h>
 
+bool codegen_had_error(const CodegenContext* ctx) {
+    return !ctx || ctx->hadError;
+}
+
 LLVMValueRef codegen_generate(CodegenContext* ctx, ASTNode* node) {
     ProfilerScope scope = profiler_begin("codegen_generate_root");
     if (!ctx || !node) {

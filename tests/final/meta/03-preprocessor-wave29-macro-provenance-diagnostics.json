@@ -62,7 +62,10 @@
         "probe-current"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "allow_empty_diag": true,
+      "allow_empty_diag_json": true,
+      "expect_compile_exit": 0
     },
     {
       "id": "03__macro_token_paste_line_remap_current",

@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "initializers-layout",
+  "tests": [
+    {
+      "id": "08__runtime_static_address_offset",
+      "bucket": "initializers-layout",
+      "input": "probes/runtime/12__paired_static_address_offset.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": []
+    },
+    {
+      "id": "08__runtime_static_address_element",
+      "bucket": "initializers-layout",
+      "input": "probes/runtime/12__paired_static_address_offset.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DELEMENT_ADDRESS"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DELEMENT_ADDRESS"
+      ]
+    },
+    {
+      "id": "08__runtime_static_address_base",
+      "bucket": "initializers-layout",
+      "input": "probes/runtime/12__paired_static_address_offset.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DDIRECT_ADDRESS"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DDIRECT_ADDRESS"
+      ]
+    },
+    {
+      "id": "08__reject_constant_negative_bound",
+      "bucket": "initializers-layout",
+      "input": "probes/diagnostics/12__paired_frontier_negative_extent.c",
+      "expects": [
+        "expect/08__reject_constant_negative_bound.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "08__runtime_constant_positive_bound",
+      "bucket": "initializers-layout",
+      "input": "probes/diagnostics/12__paired_frontier_negative_extent.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "08__reject_nested_designator",
+      "bucket": "initializers-layout",
+      "input": "probes/diagnostics/12__paired_frontier_nested_designator.c",
+      "expects": [
+        "expect/08__reject_nested_designator.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "08__runtime_nested_designator_checked",
+      "bucket": "initializers-layout",
+      "input": "probes/diagnostics/12__paired_frontier_nested_designator.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "08__runtime_string_exact_extent",
+      "bucket": "initializers-layout",
+      "input": "cases/08__string_array_extent.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": []
+    },
+    {
+      "id": "08__reject_string_short_extent",
+      "bucket": "initializers-layout",
+      "input": "cases/08__string_array_extent.c",
+      "expects": [
+        "expect/08__reject_string_short_extent.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DTOO_SHORT"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "08__reject_nested_designator_index_bound",
+      "bucket": "initializers-layout",
+      "input": "cases/12__paired_typedef_initializers.c",
+      "expects": [
+        "expect/08__reject_nested_designator_index_bound.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DFAULT=1"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "08__reject_static_address_sum",
+      "bucket": "initializers-layout",
+      "input": "probes/runtime/12__paired_static_address_offset.c",
+      "expects": [
+        "expect/08__reject_static_address_sum.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DPOINTER_SUM"
+      ],
+      "expect_compile_exit": 1,
+      "link": true
+    }
+  ]
+}

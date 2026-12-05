@@ -78,6 +78,7 @@ from . import bucket_08_initializers_layout_wave90
 from . import bucket_08_initializers_layout_wave91
 from . import bucket_07_types_conversions_wave86
 from . import bucket_12_diagnostics_recovery
+from . import bucket_12_paired_boundaries
 from . import bucket_12_diagnostics_recovery_wave39_identity
 from . import bucket_12_diagnostics_recovery_wave42
 from . import bucket_12_diagnostics_recovery_wave43
@@ -163,6 +164,7 @@ RUNTIME_PROBES = (
     bucket_09_statements_controlflow_wave87.RUNTIME_PROBES +
     bucket_09_statements_controlflow_wave88.RUNTIME_PROBES +
     bucket_12_diagnostics_recovery.RUNTIME_PROBES +
+    bucket_12_paired_boundaries.RUNTIME_PROBES +
     bucket_12_diagnostics_recovery_wave42.RUNTIME_PROBES
     + bucket_12_diagnostics_recovery_wave43.RUNTIME_PROBES
     + bucket_12_diagnostics_recovery_wave44.RUNTIME_PROBES
@@ -306,6 +308,7 @@ DIAG_JSON_PROBES = (
     bucket_11_functions_calls_wave90.DIAG_JSON_PROBES +
     bucket_11_functions_calls_wave92.DIAG_JSON_PROBES +
     bucket_12_diagnostics_recovery.DIAG_JSON_PROBES +
+    bucket_12_paired_boundaries.DIAG_JSON_PROBES +
     bucket_12_diagnostics_recovery_wave39_identity.DIAG_JSON_PROBES +
     bucket_12_diagnostics_recovery_wave42.DIAG_JSON_PROBES +
     bucket_12_diagnostics_recovery_wave43.DIAG_JSON_PROBES +

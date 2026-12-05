@@ -1,3 +1,11 @@
 Diagnostics:
-Error at (6311:10): Operator '+' requires arithmetic operands
-   Spelling: virtual_wave63_for_initializer_incomplete_binary.c:6311:10
+Error: Unexpected token at start of expression at virtual_wave63_for_initializer_incomplete_binary.c:6311 (got ';')
+Error: Unexpected token at start of expression at virtual_wave63_for_initializer_incomplete_binary.c:6311 (got ';')
+Error: expected ';' after expression at virtual_wave63_for_initializer_incomplete_binary.c:6311 (got ')')
+Error: Invalid initializer in for-loop at line 6311
+Error: expected ')' after for-loop increment at line 6311
+Error: Failed to parse expression at line 6311
+Error: invalid statement inside block at line 6311
+Error: invalid statement inside block at line 6311
+Error at (6310:5): Control reaches end of non-void function 'wave63_initializer_prefix'
+   Spelling: virtual_wave63_for_initializer_incomplete_binary.c:6310:5

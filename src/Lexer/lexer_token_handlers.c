@@ -325,6 +325,9 @@ Token handleNumber(Lexer* lexer) {
             lexer->position++;
         }
         char* text = strndup(lexer->source + startPos, lexer->position - startPos);
+        if (lexer->preprocessingNumbers && strchr(text, '_')) {
+            return make_token(lexer, TOKEN_PP_NUMBER, text, startMark);
+        }
         report_lexer_error(lexer, startMark, "Invalid numeric literal suffix", text);
         return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
     }
@@ -877,6 +880,5 @@ TokenType keywordToTokenType(const char* word) {
     if (strcmp(word, "_Static_assert") == 0) return TOKEN_STATIC_ASSERT;
     if (strcmp(word, "asm") == 0) return TOKEN_ASM;
     if (strcmp(word, "pragma") == 0) return TOKEN_PRAGMA;
-    if (strcmp(word, "once") == 0) return TOKEN_ONCE;
     return TOKEN_IDENTIFIER;
 }

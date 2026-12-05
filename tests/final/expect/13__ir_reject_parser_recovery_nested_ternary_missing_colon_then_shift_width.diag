@@ -1,4 +1,4 @@
 Diagnostics:
+Error: Expected ':' in ternary expression at tests/final/cases/13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shift_width.c:5 (got '5')
 Warning at (6:13): Invalid shift width -1 for 32-bit operand
    Spelling: tests/final/cases/13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_shift_width.c:6:13
-Semantic analysis: no issues found.

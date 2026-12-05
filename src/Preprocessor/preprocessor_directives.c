@@ -16,6 +16,7 @@ typedef struct {
     size_t capacity;
     bool variadic;
     bool hasVaOpt;
+    char* variadicName; // GNU name... spelling, normalized in replacement tokens.
 } MacroParamParse;
 
 static void macro_param_parse_destroy(MacroParamParse* params) {
@@ -29,6 +30,8 @@ static void macro_param_parse_destroy(MacroParamParse* params) {
     params->capacity = 0;
     params->variadic = false;
     params->hasVaOpt = false;
+    free(params->variadicName);
+    params->variadicName = NULL;
 }
 
 static bool macro_param_append(MacroParamParse* params, const char* name) {
@@ -75,11 +78,12 @@ static bool parse_macro_parameters(const Token* tokens,
         return true;
     }
     bool expectParam = true;
-    bool variadicDetected = false;
+    bool closed = false;
 
     while (i < count) {
         const Token* tok = &tokens[i];
         if (tok->type == TOKEN_RPAREN) {
+            closed = true;
             i++;
             break;
         }
@@ -91,7 +95,22 @@ static bool parse_macro_parameters(const Token* tokens,
             i++;
             continue;
         }
-        if (tok->type == TOKEN_IDENTIFIER) {
+        if (token_is_macro_identifier(tok)) {
+            for (size_t n = 0; n < params->count; ++n) {
+                if (strcmp(params->names[n], tok->value) == 0) {
+                    *cursor = i;
+                    return false;
+                }
+            }
+            if (i + 1 < count && tokens[i + 1].type == TOKEN_ELLIPSIS) {
+                params->variadicName = pp_strdup_local(tok->value);
+                if (!params->variadicName) return false;
+                params->variadic = true;
+                i += 2;
+                if (i >= count || tokens[i].type != TOKEN_RPAREN) return false;
+                *cursor = i + 1;
+                return true;
+            }
             if (!macro_param_append(params, tok->value)) {
                 return false;
             }
@@ -101,18 +120,18 @@ static bool parse_macro_parameters(const Token* tokens,
         }
         if (tok->type == TOKEN_ELLIPSIS) {
             params->variadic = true;
-            variadicDetected = true;
-            expectParam = false;
             i++;
-            continue;
+            if (i >= count || tokens[i].type != TOKEN_RPAREN) return false;
+            *cursor = i + 1;
+            return true;
         }
         return false;
     }
 
-    if (i > count) {
+    if (!closed) {
         return false;
     }
-    if (expectParam && !variadicDetected) {
+    if (expectParam) {
         return false;
     }
     *cursor = i;
@@ -137,6 +156,7 @@ static bool collect_macro_body(const Token* tokens,
         if (!pp_token_buffer_append_clone_remap(body, pp, tok)) {
             return false;
         }
+        body->tokens[body->count - 1].spellingIsLogical = true;
         i++;
     }
     *cursor = i;
@@ -175,7 +195,7 @@ bool process_define(Preprocessor* pp,
         isFunction = true;
         if (!parse_macro_parameters(tokens, count, &i, &params)) {
             DiagKind kind = pp->lenientMissingIncludes ? DIAG_WARNING : DIAG_ERROR;
-            pp_report_diag(pp, nameTok, kind, CDIAG_PREPROCESSOR_GENERIC, "invalid parameter list in #define %s", nameTok->value ? nameTok->value : "");
+            pp_report_diag(pp, &tokens[i], kind, CDIAG_PREPROCESSOR_GENERIC, "invalid parameter list in #define %s", nameTok->value ? nameTok->value : "");
             if (pp->lenientMissingIncludes) {
                 while (i < count && tokens[i].type != TOKEN_EOF && tokens[i].line == directiveLine) {
                     i++;
@@ -200,6 +220,59 @@ bool process_define(Preprocessor* pp,
             return true;
         }
         goto cleanup;
+    }
+
+    // Keywords are preprocessing identifiers when used as macro parameters.
+    // Normalize only parameter references; ordinary C keywords remain unchanged.
+    for (size_t b = 0; b < body.count; ++b) {
+        Token* tok = &body.tokens[b];
+        if (!token_is_macro_identifier(tok)) continue;
+        for (size_t n = 0; n < params.count; ++n) {
+            if (strcmp(tok->value, params.names[n]) == 0) {
+                tok->type = TOKEN_IDENTIFIER;
+                break;
+            }
+        }
+    }
+
+    // Canonicalize only identifier tokens, preserving strings and source ranges.
+    // The existing variadic expander then owns raw/expanded arguments and #/##.
+    if (params.variadicName) {
+        for (size_t b = 0; b < body.count; ++b) {
+            Token* tok = &body.tokens[b];
+            if (token_is_macro_identifier(tok) &&
+                strcmp(tok->value, params.variadicName) == 0) {
+                char* canonical = pp_strdup_local("__VA_ARGS__");
+                if (!canonical) goto cleanup;
+                free(tok->value);
+                tok->value = canonical;
+                tok->type = TOKEN_IDENTIFIER;
+            }
+        }
+    }
+
+    for (size_t b = 0; b < body.count; ++b) {
+        const Token* tok = &body.tokens[b];
+        if (tok->type == TOKEN_DOUBLE_HASH && (b == 0 || b + 1 == body.count)) {
+            pp_report_diag(pp, tok, DIAG_ERROR, CDIAG_PREPROCESSOR_GENERIC,
+                           "'##' cannot occur at either end of a macro replacement list");
+            goto cleanup;
+        }
+        if (isFunction && tok->type == TOKEN_HASH) {
+            const Token* next = b + 1 < body.count ? &body.tokens[b + 1] : NULL;
+            bool formal = false;
+            if (token_is_macro_identifier(next)) {
+                formal = params.variadic && strcmp(next->value, "__VA_ARGS__") == 0;
+                for (size_t n = 0; n < params.count && !formal; ++n) {
+                    formal = strcmp(next->value, params.names[n]) == 0;
+                }
+            }
+            if (!formal) {
+                pp_report_diag(pp, tok, DIAG_ERROR, CDIAG_PREPROCESSOR_GENERIC,
+                               "'#' must precede a macro parameter");
+                goto cleanup;
+            }
+        }
     }
 
     if (isFunction && params.variadic) {
@@ -286,7 +359,12 @@ bool process_pragma(Preprocessor* pp,
     size_t i = *cursor;
     int directiveLine = tokens[i].line;
     i++;
-    if (i < count && tokens[i].type == TOKEN_ONCE) {
+    /* "once" is an ordinary identifier outside this directive. Accept
+     * legacy TOKEN_ONCE input too, for pre-tokenized callers. */
+    if (i < count && tokens[i].line == directiveLine &&
+        (tokens[i].type == TOKEN_ONCE ||
+         (tokens[i].type == TOKEN_IDENTIFIER && tokens[i].value &&
+          strcmp(tokens[i].value, "once") == 0))) {
         pp_profiler_record_value_if_enabled(counterEnabled, "pp_count_pragma_once_headers_detected", 1);
         const char* path = token_file(&tokens[i]);
         if (!path) path = token_file(&tokens[*cursor]);

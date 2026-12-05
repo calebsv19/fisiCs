@@ -12,6 +12,7 @@ typedef struct LLVMOpaqueValue* LLVMValueRef;
 extern "C" {
 #endif
 
+LLVMValueRef codegenEmptyAsm(CodegenContext* ctx, ASTNode* node);
 LLVMValueRef codegenProgram(CodegenContext* ctx, ASTNode* node);
 LLVMValueRef codegenBlock(CodegenContext* ctx, ASTNode* node);
 LLVMValueRef codegenBinaryExpression(CodegenContext* ctx, ASTNode* node);

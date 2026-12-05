@@ -1,3 +1,4 @@
 Diagnostics:
-Error at (1:5): Control reaches end of non-void function 'main'
-   Spelling: tests/final/cases/13__ir_reject_parser_recovery_switch_missing_lparen.c:1:5
+Error: '(' at tests/final/cases/13__ir_reject_parser_recovery_switch_missing_lparen.c:3 (got 'x')
+Error: expected ';' after expression at tests/final/cases/13__ir_reject_parser_recovery_switch_missing_lparen.c:3 (got ')')
+Error: invalid statement inside block at line 3

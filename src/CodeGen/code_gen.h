@@ -17,6 +17,7 @@ CodegenContext* codegen_context_create(const char* moduleName, const struct Sema
 void codegen_context_destroy(CodegenContext* ctx);
 
 LLVMModuleRef codegen_get_module(const CodegenContext* ctx);
+bool codegen_had_error(const CodegenContext* ctx);
 
 LLVMValueRef codegen_generate(CodegenContext* ctx, ASTNode* node);
 

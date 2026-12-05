@@ -1,0 +1,656 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "torture-differential",
+  "tests": [
+    {
+      "id": "15__storage_alias_shadow_valid",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=1",
+        "-DRHS_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1",
+        "-DRHS_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_shadow_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_shadow_wrong",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=1",
+        "-DRHS_FOOT=1"
+      ],
+      "expects": [
+        "expect/15__storage_alias_shadow_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_rebind_valid",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=2",
+        "-DRHS_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2",
+        "-DRHS_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_rebind_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_rebind_wrong",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_alias_binding.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=2",
+        "-DRHS_FOOT=0"
+      ],
+      "expects": [
+        "expect/15__storage_alias_rebind_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_function_scope",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_scope_leak.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DRENAMED=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DRENAMED=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_function_scope.stdout"
+    },
+    {
+      "id": "15__storage_alias_indexed_wrong",
+      "bucket": "torture-differential",
+      "input": "probes/diagnostics/15__storage_subscript_unit.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DINDEX=1"
+      ],
+      "expects": [
+        "expect/15__storage_alias_indexed_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_saved_copy_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DFOOT_VALUE=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DFOOT_VALUE=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_saved_copy_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_saved_copy_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [
+        "expect/15__storage_alias_saved_copy_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_both_arms_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DFOOT_VALUE=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_both_arms_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_both_arms_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DFOOT_VALUE=0"
+      ],
+      "expects": [
+        "expect/15__storage_alias_both_arms_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_conflicting_arms_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DFOOT_VALUE=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_conflicting_arms_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_late_init_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DFOOT_VALUE=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_late_init_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_late_init_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DFOOT_VALUE=0"
+      ],
+      "expects": [
+        "expect/15__storage_alias_late_init_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_escaped_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DFOOT_VALUE=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_escaped_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_unevaluated_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=6",
+        "-DFOOT_VALUE=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=6",
+        "-DFOOT_VALUE=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_unevaluated_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_unevaluated_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=6",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [
+        "expect/15__storage_alias_unevaluated_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_loop_invariant_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DFOOT_VALUE=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DFOOT_VALUE=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_loop_invariant_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_loop_invariant_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [
+        "expect/15__storage_alias_loop_invariant_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_loop_retarget_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=8",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=8",
+        "-DFOOT_VALUE=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_loop_retarget_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_static_file_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_qualifiers.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DFOOT_VALUE=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DFOOT_VALUE=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_static_file_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_static_file_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_qualifiers.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [
+        "expect/15__storage_alias_static_file_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_const_file_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_qualifiers.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DFOOT_VALUE=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DFOOT_VALUE=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_const_file_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_const_file_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_qualifiers.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [
+        "expect/15__storage_alias_const_file_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_static_local_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_qualifiers.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DFOOT_VALUE=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DFOOT_VALUE=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_static_local_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_static_local_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_qualifiers.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [
+        "expect/15__storage_alias_static_local_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_volatile_pointee_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_qualifiers.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DFOOT_VALUE=0"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DFOOT_VALUE=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_volatile_pointee_valid.stdout"
+    },
+    {
+      "id": "15__storage_alias_volatile_pointee_wrong",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_qualifiers.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [
+        "expect/15__storage_alias_volatile_pointee_wrong.diagjson"
+      ],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__storage_alias_mutable_static_valid",
+      "bucket": "torture-differential",
+      "input": "cases/15__storage_alias_qualifiers.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DFOOT_VALUE=1"
+      ],
+      "expects": [],
+      "tags": [
+        "storage-alias-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DFOOT_VALUE=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__storage_alias_mutable_static_valid.stdout"
+    }
+  ]
+}

@@ -10,7 +10,13 @@
       "expects": [
         "expect/14__diagjson__continue_outside_loop_reject.diagjson"
       ],
-      "tags": ["runtime", "diagnostic", "negative", "control", "diagjson"],
+      "tags": [
+        "runtime",
+        "diagnostic",
+        "negative",
+        "control",
+        "diagjson"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -21,7 +27,13 @@
       "expects": [
         "expect/14__diagjson__break_outside_loop_reject.diagjson"
       ],
-      "tags": ["runtime", "diagnostic", "negative", "control", "diagjson"],
+      "tags": [
+        "runtime",
+        "diagnostic",
+        "negative",
+        "control",
+        "diagjson"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -32,9 +44,16 @@
       "expects": [
         "expect/14__diagjson__case_outside_switch_reject.diagjson"
       ],
-      "tags": ["runtime", "diagnostic", "negative", "control", "diagjson"],
+      "tags": [
+        "runtime",
+        "diagnostic",
+        "negative",
+        "control",
+        "diagjson"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "14__diagjson__default_outside_switch_reject",
@@ -43,9 +62,16 @@
       "expects": [
         "expect/14__diagjson__default_outside_switch_reject.diagjson"
       ],
-      "tags": ["runtime", "diagnostic", "negative", "control", "diagjson"],
+      "tags": [
+        "runtime",
+        "diagnostic",
+        "negative",
+        "control",
+        "diagjson"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

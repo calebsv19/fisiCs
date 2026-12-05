@@ -31,6 +31,8 @@ Overlay-aware probe support:
   probe inventory entry can express the check directly
 
 Binary lifecycle support:
+- set `FISICS_BIN=/absolute/path/to/candidate` to test an isolated compiler;
+  the default remains `./fisics`. The selected binary is staged once per run.
 - the probe runner now resolves the requested `fisics` path once at startup,
   falls back to numbered sibling binaries such as `fisics 2` when needed, and
   stages an immutable temp copy for the whole run

@@ -10,9 +10,19 @@
       "expects": [
         "expect/13__line_directive_parser_recovery_if_missing_lparen_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["ir", "negative", "line-directive", "diagjson", "parser-recovery", "if", "current-threshold", "probe-promotion"],
+      "tags": [
+        "ir",
+        "negative",
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "if",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "13__line_directive_include_parser_recovery_if_missing_lparen_diagjson_current_parser_only",
@@ -21,9 +31,20 @@
       "expects": [
         "expect/13__line_directive_include_parser_recovery_if_missing_lparen_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["ir", "negative", "line-directive", "diagjson", "include", "parser-recovery", "if", "current-threshold", "probe-promotion"],
+      "tags": [
+        "ir",
+        "negative",
+        "line-directive",
+        "diagjson",
+        "include",
+        "parser-recovery",
+        "if",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "13__line_directive_parser_recovery_switch_missing_rparen_diagjson_current_parser_only",
@@ -32,7 +53,16 @@
       "expects": [
         "expect/13__line_directive_parser_recovery_switch_missing_rparen_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["ir", "negative", "line-directive", "diagjson", "parser-recovery", "switch", "current-threshold", "probe-promotion"],
+      "tags": [
+        "ir",
+        "negative",
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "switch",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -43,7 +73,17 @@
       "expects": [
         "expect/13__line_directive_include_parser_recovery_switch_missing_rparen_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["ir", "negative", "line-directive", "diagjson", "include", "parser-recovery", "switch", "current-threshold", "probe-promotion"],
+      "tags": [
+        "ir",
+        "negative",
+        "line-directive",
+        "diagjson",
+        "include",
+        "parser-recovery",
+        "switch",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     }

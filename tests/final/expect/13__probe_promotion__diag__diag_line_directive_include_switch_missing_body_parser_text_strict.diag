@@ -1,5 +1,3 @@
 Diagnostics:
 Error: expected statement after switch condition at virtual_probe_ir_include_parser_switch_missing_body_diagjson.h:134353 (got '}')
 Error: invalid statement inside block at line 134353
-Error at (134351:5): Control reaches end of non-void function 'main'
-   Spelling: virtual_probe_ir_include_parser_switch_missing_body_diagjson.h:134351:5

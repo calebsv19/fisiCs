@@ -35,14 +35,16 @@ DIAG_PROBES = [
     DiagnosticProbe(
         probe_id='15__probe_diag_malformed_pp_macro_paste_fragments_no_crash',
         source=PROBE_DIR / 'diagnostics/15__probe_diag_malformed_pp_macro_paste_fragments_no_crash.c',
-        note='malformed macro-paste fragments should fail closed without crashing',
-        required_substrings=["GNU ', ##__VA_ARGS__' extension is not supported"],
+        note='Omitting the variadic argument elides the GNU comma and compiles cleanly.',
+        allowed_exit_codes=(0,),
+        expect_any_diagnostic=False,
     ),
     DiagnosticProbe(
         probe_id='15__probe_diag_pp_macro_paste_variadic_comma_extension_no_diag',
         source=PROBE_DIR / 'diagnostics/15__probe_diag_malformed_pp_macro_paste_fragments_no_crash.c',
-        note="GNU-style ', ##__VA_ARGS__' macro-paste extension should fail closed with preprocessing diagnostics",
-        required_substrings=["GNU ', ##__VA_ARGS__' extension is not supported"],
+        note='Omitting the variadic argument elides the GNU comma and compiles cleanly.',
+        allowed_exit_codes=(0,),
+        expect_any_diagnostic=False,
     ),
     DiagnosticProbe(
         probe_id='15__probe_diag_malformed_pp_macro_paste_operator_tail_no_crash',
@@ -53,8 +55,9 @@ DIAG_PROBES = [
     DiagnosticProbe(
         probe_id='15__probe_diag_malformed_pp_gnu_comma_vaargs_chain_no_crash',
         source=PROBE_DIR / 'diagnostics/15__probe_diag_malformed_pp_gnu_comma_vaargs_chain_no_crash.c',
-        note='GNU comma-vaargs nested chain should fail closed with preprocessing diagnostics',
-        required_substrings=["GNU ', ##__VA_ARGS__' extension is not supported"],
+        note='Omitting the variadic argument elides the GNU comma and compiles cleanly.',
+        allowed_exit_codes=(0,),
+        expect_any_diagnostic=False,
     ),
     DiagnosticProbe(
         probe_id='15__probe_diag_malformed_pp_token_paste_variadic_tail_no_crash',
@@ -287,8 +290,9 @@ DIAG_PROBES = [
     DiagnosticProbe(
         probe_id='15__probe_diag_axis4_wave3_malformed_include_gnu_comma_vaargs_reentry_no_crash',
         source=PROBE_DIR / 'diagnostics/15__probe_diag_axis4_wave3_malformed_include_gnu_comma_vaargs_reentry_no_crash.c',
-        note='axis4 wave3: include-graph variadic macro reentry should fail closed on GNU comma-paste extension usage',
-        required_substrings=["GNU ', ##__VA_ARGS__' extension is not supported"],
+        note='Omitting the variadic argument elides the GNU comma and compiles cleanly.',
+        allowed_exit_codes=(0,),
+        expect_any_diagnostic=False,
     ),
     DiagnosticProbe(
         probe_id='15__probe_diag_axis4_wave3_malformed_include_token_paste_tail_reentry_no_crash',

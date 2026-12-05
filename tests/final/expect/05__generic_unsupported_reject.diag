@@ -1,6 +1,5 @@
 Diagnostics:
 Error: Unexpected token at start of expression at tests/final/cases/05__generic_unsupported_reject.c:1 (got 'int')
-Error: Invalid initializer in variable declaration at tests/final/cases/05__generic_unsupported_reject.c:1 (got 'int')
-Error: Expected identifier in declarator at tests/final/cases/05__generic_unsupported_reject.c:1 (got ':')
-Error: invalid declarator at tests/final/cases/05__generic_unsupported_reject.c:1 (got ':')
+Error: Expected identifier in declarator at tests/final/cases/05__generic_unsupported_reject.c:1 (got 'default')
+Error: invalid declarator at tests/final/cases/05__generic_unsupported_reject.c:1 (got 'default')
 Error: Invalid function argument at line 1

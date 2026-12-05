@@ -53,7 +53,6 @@
         "expect/15__diag__malformed_return_semicolon_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -61,7 +60,8 @@
         "parser"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diagjson__malformed_pp_if_chain_no_crash",

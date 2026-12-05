@@ -464,8 +464,9 @@ DIAG_PROBES = [
     DiagnosticProbe(
         probe_id='03__probe_macro_gnu_comma_line_remap_strict',
         source=PROBE_DIR / 'diagnostics/03__probe_macro_gnu_comma_line_remap_current.c',
-        note='strict macro provenance: GNU comma vaargs rejection should report the #line-remapped macro call site',
-        required_substrings=['virtual_macro_gnu_comma.c:531:34', "GNU ', ##__VA_ARGS__' extension is not supported"],
+        note='GNU comma elision is accepted with remapped source provenance and no diagnostic',
+        expect_any_diagnostic=False,
+        allowed_exit_codes=(0,),
     ),
     DiagnosticProbe(
         probe_id='03__probe_macro_token_paste_line_remap_current',
@@ -620,11 +621,9 @@ DIAG_JSON_PROBES = [
     DiagnosticJsonProbe(
         probe_id='03__probe_diagjson_macro_gnu_comma_line_remap_strict',
         source=PROBE_DIR / 'diagnostics/03__probe_macro_gnu_comma_line_remap_current.c',
-        note='strict macro provenance: diagnostics JSON should preserve #line-remapped GNU comma vaargs call-site location',
-        expected_codes=[3000],
-        expected_line=531,
-        expected_column=34,
-        expected_has_file=True,
+        note='GNU comma elision emits an empty diagnostic JSON after line remapping',
+        require_any_diagnostic=False,
+        allowed_exit_codes=(0,),
     ),
     DiagnosticJsonProbe(
         probe_id='03__probe_diagjson_macro_token_paste_line_remap_current',

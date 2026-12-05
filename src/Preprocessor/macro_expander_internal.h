@@ -6,7 +6,12 @@
 #include "Preprocessor/macro_expander.h"
 
 typedef struct {
-    PPTokenBuffer* items;
+    PPTokenBuffer tokens;
+    bool spaceBeforeComma;
+} PPRawArgument;
+
+typedef struct {
+    PPRawArgument* items;
     size_t count;
     size_t capacity;
 } PPArgumentList;
@@ -14,6 +19,7 @@ typedef struct {
 typedef struct {
     PPTokenBuffer raw;
     PPTokenBuffer expanded;
+    bool spaceBeforeComma;
 } MacroArg;
 
 typedef struct {

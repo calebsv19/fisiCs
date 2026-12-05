@@ -67,7 +67,6 @@
       "expects": [
         "expect/15__diagjson__malformed_return_semicolon_no_crash.diagjson"
       ],
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -76,7 +75,8 @@
         "diagjson"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

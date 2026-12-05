@@ -1,7 +1,7 @@
 IR:
 ; ModuleID = 'compiler_module'
 source_filename = "compiler_module"
-target datalayout = "e-p:64:64:64-i8:8-i16:16-i32:32-i64:64-f32:32-f64:64-f64:64-a:0:128-n8:16:32:64"
+target datalayout = "e-p:64:64:64-i8:8-i16:16-i32:32-i64:64-i128:128-f32:32-f64:64-f64:64-a:0:128-n8:16:32:64"
 
 %Word = type { i32 }
 
@@ -12,6 +12,7 @@ target datalayout = "e-p:64:64:64-i8:8-i16:16-i32:32-i64:64-f32:32-f64:64-f64:64
 
 define internal i64 @step(i64 %0) {
 entry:
+  %ret.abi.pack.slot = alloca i64, align 8
   %ret.abi.unpack.slot = alloca %Word, align 16
   %w = alloca %Word, align 16
   store %Word zeroinitializer, ptr %ret.abi.unpack.slot, align 4
@@ -22,8 +23,11 @@ entry:
   %compound.load = load i32, ptr %fieldPtr, align 4
   %compound.add = add i32 %compound.load, 3
   store i32 %compound.add, ptr %fieldPtr, align 4
-  %w1 = load i64, ptr %w, align 8
-  ret i64 %w1
+  %w1 = load %Word, ptr %w, align 4
+  store i64 0, ptr %ret.abi.pack.slot, align 8
+  store %Word %w1, ptr %ret.abi.pack.slot, align 4
+  %return.abi.pack = load i64, ptr %ret.abi.pack.slot, align 8
+  ret i64 %return.abi.pack
 }
 
 define i32 @main() {

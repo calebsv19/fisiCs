@@ -6,7 +6,6 @@
 #include <string.h>
 
 static bool typeInfoIsStructLike(const TypeInfo* info);
-static bool inlineAggregateHasField(const ASTNode* aggregateDef, const char* fieldName);
 static bool aggregateTypeHasField(const ParsedType* parsedType,
                                   const TypeInfo* info,
                                   const char* fieldName,
@@ -46,32 +45,6 @@ static bool typeInfoIsStructLike(const TypeInfo* info) {
     return info && (info->category == TYPEINFO_STRUCT || info->category == TYPEINFO_UNION);
 }
 
-static bool inlineAggregateHasField(const ASTNode* aggregateDef, const char* fieldName) {
-    if (!aggregateDef || !fieldName || !fieldName[0]) {
-        return false;
-    }
-    if (aggregateDef->type != AST_STRUCT_DEFINITION &&
-        aggregateDef->type != AST_UNION_DEFINITION) {
-        return false;
-    }
-    for (size_t i = 0; i < aggregateDef->structDef.fieldCount; ++i) {
-        ASTNode* field = aggregateDef->structDef.fields ? aggregateDef->structDef.fields[i] : NULL;
-        if (!field || field->type != AST_VARIABLE_DECLARATION || !field->varDecl.varNames) {
-            continue;
-        }
-        for (size_t k = 0; k < field->varDecl.varCount; ++k) {
-            ASTNode* nameNode = field->varDecl.varNames[k];
-            if (!nameNode || nameNode->type != AST_IDENTIFIER || !nameNode->valueNode.value) {
-                continue;
-            }
-            if (strcmp(nameNode->valueNode.value, fieldName) == 0) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
 static bool aggregateTypeHasField(const ParsedType* parsedType,
                                   const TypeInfo* info,
                                   const char* fieldName,
@@ -79,18 +52,13 @@ static bool aggregateTypeHasField(const ParsedType* parsedType,
     if (!fieldName || !fieldName[0]) {
         return true;
     }
-    if (parsedType && parsedType->inlineStructOrUnionDef &&
-        inlineAggregateHasField(parsedType->inlineStructOrUnionDef, fieldName)) {
+    if (lookupAggregateFieldTypeForInitValidation(parsedType, info, fieldName, scope)) {
         return true;
     }
     if (!scope || !scope->ctx || !info || !info->userTypeName) {
         return false;
     }
     CCTagKind kind = (info->category == TYPEINFO_UNION) ? CC_TAG_UNION : CC_TAG_STRUCT;
-    ASTNode* tagDef = cc_tag_definition(scope->ctx, kind, info->userTypeName);
-    if (tagDef && inlineAggregateHasField(tagDef, fieldName)) {
-        return true;
-    }
     const CCTagFieldLayout* layouts = NULL;
     size_t count = 0;
     if (!cc_get_tag_field_layouts(scope->ctx, kind, info->userTypeName, &layouts, &count) ||
@@ -179,7 +147,8 @@ static const ParsedType* lookupFieldTypeInAggregateDefForInitValidation(ASTNode*
             return &field->varDecl.declaredType;
         }
 
-        if (field->varDecl.varCount == 0) {
+        if (field->varDecl.varCount == 0 ||
+            (field->varDecl.varCount == 1 && field->varDecl.varNames && !field->varDecl.varNames[0])) {
             const ParsedType* anonType = &field->varDecl.declaredType;
             profiler_record_value("semantic_count_type_info_decl_anon_field", 1);
             TypeInfo anonInfo = typeInfoFromParsedType(anonType, scope);
@@ -245,6 +214,20 @@ void validateAggregateDesignatedFieldsRecursive(const ParsedType* aggregateType,
         return;
     }
 
+    if (parsedTypeIsDirectArray(aggregateType)) {
+        ParsedType element = parsedTypeArrayElementType(aggregateType);
+        TypeInfo elementInfo = typeInfoFromParsedType(&element, scope);
+        for (size_t i = 0; i < compoundExpr->compoundLiteral.entryCount; ++i) {
+            DesignatedInit* entry = compoundExpr->compoundLiteral.entries[i];
+            if (entry && entry->expression) {
+                validateAggregateDesignatedFieldsRecursive(&element, &elementInfo, entry->expression,
+                                                           variableName, scope, fallbackLine, depth + 1);
+            }
+        }
+        parsedTypeFree(&element);
+        return;
+    }
+
     bool canValidateFields = aggregateTypeCanValidateFields(aggregateType, aggregateInfo, scope);
     for (size_t i = 0; i < compoundExpr->compoundLiteral.entryCount; ++i) {
         DesignatedInit* entry =
@@ -285,7 +268,12 @@ void validateAggregateDesignatedFieldsRecursive(const ParsedType* aggregateType,
             continue;
         }
 
-        if (arrayLeafIsFunctionPointer(fieldType, scope)) {
+        bool indexed = false;
+        for (size_t j = 0; j < entry->expression->compoundLiteral.entryCount; ++j) {
+            DesignatedInit* child = entry->expression->compoundLiteral.entries[j];
+            if (child && child->indexExpr) indexed = true;
+        }
+        if ((indexed && parsedTypeIsDirectArray(fieldType)) || arrayLeafIsFunctionPointer(fieldType, scope)) {
             ParsedType fieldArray = parsedTypeClone(fieldType);
             validateArrayInitializerEntries(
                 &fieldArray,
@@ -296,12 +284,11 @@ void validateAggregateDesignatedFieldsRecursive(const ParsedType* aggregateType,
                 entry->expression,
                 NULL);
             parsedTypeFree(&fieldArray);
-            continue;
         }
 
         profiler_record_value("semantic_count_type_info_site_decl", 1);
         TypeInfo fieldInfo = typeInfoFromParsedType(fieldType, scope);
-        if (!typeInfoIsStructLike(&fieldInfo)) {
+        if (!typeInfoIsStructLike(&fieldInfo) && !parsedTypeIsDirectArray(fieldType)) {
             continue;
         }
 

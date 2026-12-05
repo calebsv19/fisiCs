@@ -1,3 +1,2 @@
 Diagnostics:
-Error at (325:13): Operator '+' requires arithmetic operands
-   Spelling: virtual_phase01_probe.c:325:13
+Error: Unexpected token at start of expression at virtual_phase01_probe.c:325 (got ')')

@@ -51,7 +51,8 @@
         "chain"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 0
     },
     {
       "id": "15__diag__malformed_pp_token_paste_variadic_tail_no_crash",
@@ -509,7 +510,14 @@
         "chain"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "run": true,
+      "expect_exit": 1,
+      "differential": true,
+      "clang_args": [
+        "-std=gnu99"
+      ],
+      "allow_empty_diag_json": true
     },
     {
       "id": "15__diagjson__malformed_pp_token_paste_variadic_tail_no_crash",

@@ -10,9 +10,20 @@
       "expects": [
         "expect/10__line_directive_extern_array_mismatch_first_decl_line_diag_text_current_nodiag.diag"
       ],
-      "tags": ["line-directive", "diag", "scope", "linkage", "array-bounds", "placement-boundary", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "scope",
+        "linkage",
+        "array-bounds",
+        "placement-boundary",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "10__line_directive_extern_array_mismatch_first_decl_line_diagjson_current_empty",
@@ -21,9 +32,19 @@
       "expects": [
         "expect/10__line_directive_extern_array_mismatch_first_decl_line_diagjson_current_empty.diagjson"
       ],
-      "tags": ["line-directive", "diagjson", "scope", "linkage", "array-bounds", "placement-boundary", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "scope",
+        "linkage",
+        "array-bounds",
+        "placement-boundary",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "10__line_directive_extern_array_mismatch_second_decl_line_diag_text_current_nodiag",
@@ -32,7 +53,16 @@
       "expects": [
         "expect/10__line_directive_extern_array_mismatch_second_decl_line_diag_text_current_nodiag.diag"
       ],
-      "tags": ["line-directive", "diag", "scope", "linkage", "array-bounds", "placement-boundary", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "scope",
+        "linkage",
+        "array-bounds",
+        "placement-boundary",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -43,7 +73,16 @@
       "expects": [
         "expect/10__line_directive_extern_array_mismatch_second_decl_line_diagjson_current_empty.diagjson"
       ],
-      "tags": ["line-directive", "diagjson", "scope", "linkage", "array-bounds", "placement-boundary", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "scope",
+        "linkage",
+        "array-bounds",
+        "placement-boundary",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -54,7 +93,16 @@
       "expects": [
         "expect/10__line_directive_extern_array_vs_scalar_conflict_diag_text_strict.diag"
       ],
-      "tags": ["line-directive", "diag", "scope", "linkage", "array-bounds", "control-lane", "strict", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "scope",
+        "linkage",
+        "array-bounds",
+        "control-lane",
+        "strict",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -65,7 +113,16 @@
       "expects": [
         "expect/10__line_directive_extern_array_vs_scalar_conflict_diagjson_strict.diagjson"
       ],
-      "tags": ["line-directive", "diagjson", "scope", "linkage", "array-bounds", "control-lane", "strict", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "scope",
+        "linkage",
+        "array-bounds",
+        "control-lane",
+        "strict",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     }

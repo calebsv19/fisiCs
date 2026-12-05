@@ -183,7 +183,6 @@
         "expect/15__torture__malformed_unbalanced_block_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -191,7 +190,8 @@
         "parser"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__torture__malformed_no_crash",

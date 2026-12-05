@@ -69,6 +69,8 @@ struct ASTNode {
 	    ASTNode** members;
 	    ASTNode** values;  // NULL if implicit
 	    size_t memberCount;
+        bool unsignedIntRepresentation; // compatible integer signedness
+        unsigned representationBits;
 	} enumDef;
 
 
@@ -268,6 +270,9 @@ struct ASTNode {
 
         struct {
             char *value;
+            bool hasEnumValue;
+            long long enumValue;
+            ParsedType enumType; // resolved constant type; owns no nested storage
         } valueNode;  // Used for Identifiers, Basic Types, Numbers, and Strings
 
         // Parsed type wrapper
@@ -298,6 +303,8 @@ struct ASTNode {
 
 	struct {
 	    char* asmText;
+            bool supportedEmptyAsm;
+            bool memoryClobber;
         } asmStmt;
 
     };

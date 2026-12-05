@@ -1,0 +1,404 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "torture-differential",
+  "tests": [
+    {
+      "id": "15__paired_physical_calls_healthy",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_physical_calls.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFAULT=0"
+      ],
+      "expect_compile_exit": 0,
+      "tags": [
+        "paired-boundaries",
+        "_physical_calls"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFAULT=0"
+      ]
+    },
+    {
+      "id": "15__paired_physical_calls_wrong_initializer",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_physical_calls.c",
+      "expects": [
+        "expect/15__paired_physical_calls_wrong_initializer.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFAULT=1"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_physical_calls"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_physical_calls_wrong_argument",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_physical_calls.c",
+      "expects": [
+        "expect/15__paired_physical_calls_wrong_argument.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFAULT=2"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_physical_calls"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_physical_calls_cast_wrong_return",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_physical_calls.c",
+      "expects": [
+        "expect/15__paired_physical_calls_cast_wrong_return.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFAULT=3"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_physical_calls"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_physical_calls_mixed_conditional",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_physical_calls.c",
+      "expects": [
+        "expect/15__paired_physical_calls_mixed_conditional.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFAULT=4"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_physical_calls"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_physical_calls_mixed_addition",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_physical_calls.c",
+      "expects": [
+        "expect/15__paired_physical_calls_mixed_addition.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFAULT=5"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_physical_calls"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_units_callback_healthy",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_units_callback.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFAULT=0"
+      ],
+      "expect_compile_exit": 0,
+      "tags": [
+        "paired-boundaries",
+        "_units_callback"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFAULT=0"
+      ]
+    },
+    {
+      "id": "15__paired_units_callback_callback_signature",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_units_callback.c",
+      "expects": [
+        "expect/15__paired_units_callback_callback_signature.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFAULT=1"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_units_callback"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_units_callback_member_assignment",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_units_callback.c",
+      "expects": [
+        "expect/15__paired_units_callback_member_assignment.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFAULT=2"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_units_callback"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_units_callback_add_assignment",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_units_callback.c",
+      "expects": [
+        "expect/15__paired_units_callback_add_assignment.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFAULT=3"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_units_callback"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_units_callback_sub_assignment",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_units_callback.c",
+      "expects": [
+        "expect/15__paired_units_callback_sub_assignment.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFAULT=4"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_units_callback"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_units_callback_comparison",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_units_callback.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFAULT=5"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_units_callback"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_semantic_redeclarations_healthy",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_semantic_redeclarations.c",
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "--overlay=semantic-metadata",
+        "-DFAULT=0"
+      ],
+      "expect_compile_exit": 0,
+      "tags": [
+        "paired-boundaries",
+        "_semantic_redeclarations"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFAULT=0"
+      ]
+    },
+    {
+      "id": "15__paired_semantic_redeclarations_conflicting_prototype",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_semantic_redeclarations.c",
+      "expects": [
+        "expect/15__paired_semantic_redeclarations_conflicting_prototype.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=semantic-metadata",
+        "-DFAULT=1"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_semantic_redeclarations"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_semantic_redeclarations_malformed_id",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_semantic_redeclarations.c",
+      "expects": [
+        "expect/15__paired_semantic_redeclarations_malformed_id.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=semantic-metadata",
+        "-DFAULT=2"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_semantic_redeclarations"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_semantic_redeclarations_duplicated_id",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_semantic_redeclarations.c",
+      "expects": [
+        "expect/15__paired_semantic_redeclarations_duplicated_id.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=semantic-metadata",
+        "-DFAULT=3"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_semantic_redeclarations"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_semantic_redeclarations_colliding_variables",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_semantic_redeclarations.c",
+      "expects": [
+        "expect/15__paired_semantic_redeclarations_colliding_variables.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=semantic-metadata",
+        "-DFAULT=4"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_semantic_redeclarations"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "15__paired_semantic_redeclarations_duplicated_edge",
+      "bucket": "torture-differential",
+      "input": "cases/15__paired_semantic_redeclarations.c",
+      "expects": [
+        "expect/15__paired_semantic_redeclarations_duplicated_edge.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "--overlay=semantic-metadata",
+        "-DFAULT=5"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "_semantic_redeclarations"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    }
+  ]
+}

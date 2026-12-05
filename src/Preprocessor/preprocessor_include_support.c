@@ -248,7 +248,10 @@ static bool pragma_is_once_directive(const Token* tokens,
                                      size_t cursor) {
     int directiveLine = tokens[cursor].line;
     size_t i = cursor + 1;
-    if (i >= count || tokens[i].line != directiveLine || tokens[i].type != TOKEN_ONCE) {
+    if (i >= count || tokens[i].line != directiveLine ||
+        !(tokens[i].type == TOKEN_ONCE ||
+          (tokens[i].type == TOKEN_IDENTIFIER && tokens[i].value &&
+           strcmp(tokens[i].value, "once") == 0))) {
         return false;
     }
     i++;

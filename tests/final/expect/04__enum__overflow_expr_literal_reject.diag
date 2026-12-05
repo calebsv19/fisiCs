@@ -2,3 +2,6 @@ Diagnostics:
 Error at (2:5): Enumerator value contains an out-of-range integer literal
    Hint: OLE_VALUE
    Spelling: tests/final/cases/04__enum__overflow_expr_literal_reject.c:2:5
+Error at (2:5): Enumerator value is out of range for type 'int'
+   Hint: OLE_VALUE
+   Spelling: tests/final/cases/04__enum__overflow_expr_literal_reject.c:2:5

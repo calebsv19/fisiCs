@@ -347,6 +347,13 @@ bool validateFunctionParameters(ASTNode** params,
                 nameNode ? nameNode->macroDefinition
                          : (param ? param->macroDefinition : (SourceRange){0});
 
+            if (paramType->isThreadLocal) {
+                addErrorWithRanges(paramLoc, paramCallSite, paramDefSite,
+                                   "Thread-local storage is not valid on a parameter",
+                                   paramName ? paramName : funcName);
+                ok = false;
+            }
+
             StorageClass storage = deduceStorageClass(paramType);
             if (storage == STORAGE_EXTERN || storage == STORAGE_AUTO) {
                 addErrorWithRanges(paramLoc,

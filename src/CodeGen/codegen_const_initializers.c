@@ -283,7 +283,13 @@ static LLVMValueRef cg_make_const_string_global(CodegenContext* ctx,
                                                 const char* contents,
                                                 LLVMTypeRef targetPtrType) {
     if (!ctx || !contents || !targetPtrType) return NULL;
-    size_t len = strlen(contents);
+    char* decoded = NULL;
+    size_t len = 0;
+    LiteralDecodeResult decodedResult = decode_c_string_literal(contents, 8, &decoded, &len);
+    if (!decodedResult.ok || !decoded) {
+        free(decoded);
+        return NULL;
+    }
     LLVMTypeRef i8 = LLVMInt8TypeInContext(ctx->llvmContext);
     LLVMTypeRef arrayTy = LLVMArrayType(i8, (unsigned)(len + 1));
 
@@ -294,7 +300,8 @@ static LLVMValueRef cg_make_const_string_global(CodegenContext* ctx,
     LLVMSetLinkage(global, LLVMPrivateLinkage);
     LLVMSetGlobalConstant(global, 1);
     LLVMSetUnnamedAddr(global, LLVMGlobalUnnamedAddr);
-    LLVMValueRef strConst = LLVMConstStringInContext(ctx->llvmContext, contents, (unsigned)len, 0);
+    LLVMValueRef strConst = LLVMConstStringInContext(ctx->llvmContext, decoded, (unsigned)len, 0);
+    free(decoded);
     LLVMSetInitializer(global, strConst);
 
     LLVMTypeRef defaultPtr = LLVMPointerType(i8, 0);
@@ -747,13 +754,23 @@ LLVMValueRef cg_build_const_initializer(CodegenContext* ctx,
         if (elemBits != 8) {
             CG_CONST_INIT_RETURN(NULL);
         }
+        char* decoded = NULL;
+        size_t textLen = 0;
+        LiteralDecodeResult decodedResult =
+            decode_c_string_literal(text ? text : "", 8, &decoded, &textLen);
+        if (!decodedResult.ok || !decoded) {
+            free(decoded);
+            CG_CONST_INIT_RETURN(NULL);
+        }
         LLVMValueRef* chars = (LLVMValueRef*)calloc(len, sizeof(LLVMValueRef));
-        if (!chars) CG_CONST_INIT_RETURN(NULL);
-        size_t textLen = text ? strlen(text) : 0;
+        if (!chars) {
+            free(decoded);
+            CG_CONST_INIT_RETURN(NULL);
+        }
         for (unsigned i = 0; i < len; ++i) {
             unsigned char c = 0;
             if (i < textLen) {
-                c = (unsigned char)text[i];
+                c = (unsigned char)decoded[i];
             } else if (i == textLen) {
                 c = 0;
             }
@@ -761,6 +778,7 @@ LLVMValueRef cg_build_const_initializer(CodegenContext* ctx,
         }
         LLVMValueRef arr = LLVMConstArray(elem, chars, len);
         free(chars);
+        free(decoded);
         CG_CONST_INIT_RETURN(arr);
     }
 

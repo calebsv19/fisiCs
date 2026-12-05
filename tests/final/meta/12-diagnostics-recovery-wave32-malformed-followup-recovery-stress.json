@@ -12,7 +12,13 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["diag", "parser-recovery", "declaration", "semantic-followup", "wave32"],
+      "tags": [
+        "diag",
+        "parser-recovery",
+        "declaration",
+        "semantic-followup",
+        "wave32"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -24,7 +30,13 @@
         "expect/12__diagjson__wave32_bad_enum_member_then_undeclared_followup.diagjson"
       ],
       "standard": "c99",
-      "tags": ["diagjson", "parser-recovery", "declaration", "semantic-followup", "wave32"],
+      "tags": [
+        "diagjson",
+        "parser-recovery",
+        "declaration",
+        "semantic-followup",
+        "wave32"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -37,7 +49,13 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["diag", "parser-recovery", "declaration", "semantic-followup", "wave32"],
+      "tags": [
+        "diag",
+        "parser-recovery",
+        "declaration",
+        "semantic-followup",
+        "wave32"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -49,7 +67,13 @@
         "expect/12__diagjson__wave32_bad_struct_declarator_then_type_mismatch_followup.diagjson"
       ],
       "standard": "c99",
-      "tags": ["diagjson", "parser-recovery", "declaration", "semantic-followup", "wave32"],
+      "tags": [
+        "diagjson",
+        "parser-recovery",
+        "declaration",
+        "semantic-followup",
+        "wave32"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -62,7 +86,13 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["diag", "parser-recovery", "declarator", "semantic-followup", "wave32"],
+      "tags": [
+        "diag",
+        "parser-recovery",
+        "declarator",
+        "semantic-followup",
+        "wave32"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -74,7 +104,13 @@
         "expect/12__diagjson__wave32_bad_function_declarator_then_undeclared_followup.diagjson"
       ],
       "standard": "c99",
-      "tags": ["diagjson", "parser-recovery", "declarator", "semantic-followup", "wave32"],
+      "tags": [
+        "diagjson",
+        "parser-recovery",
+        "declarator",
+        "semantic-followup",
+        "wave32"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -87,9 +123,16 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["diag", "parser-recovery", "initializer", "semantic-followup", "wave32"],
+      "tags": [
+        "diag",
+        "parser-recovery",
+        "initializer",
+        "semantic-followup",
+        "wave32"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__diagjson__wave32_bad_designated_initializer_then_type_mismatch_followup",
@@ -99,9 +142,16 @@
         "expect/12__diagjson__wave32_bad_designated_initializer_then_type_mismatch_followup.diagjson"
       ],
       "standard": "c99",
-      "tags": ["diagjson", "parser-recovery", "initializer", "semantic-followup", "wave32"],
+      "tags": [
+        "diagjson",
+        "parser-recovery",
+        "initializer",
+        "semantic-followup",
+        "wave32"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

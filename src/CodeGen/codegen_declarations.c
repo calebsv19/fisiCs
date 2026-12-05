@@ -649,7 +649,8 @@ void declareFunctionSymbol(CodegenContext* ctx, const Symbol* sym) {
 
 void declareFunctionFromParsedType(CodegenContext* ctx,
                                    const char* name,
-                                   const ParsedType* functionType) {
+                                   const ParsedType* functionType,
+                                   const ParsedType* declarationType) {
     if (!ctx || !name || !parsedTypeIsDirectFunction(functionType)) {
         return;
     }
@@ -694,7 +695,7 @@ void declareFunctionFromParsedType(CodegenContext* ctx,
                         true,
                         true,
                         NULL,
-                        functionType);
+                        declarationType);
     }
     parsedTypeFree(&returnType);
     free(paramTypes);

@@ -40,6 +40,9 @@ Macro handling, conditional skipping, and include resolution live here. This is 
   - Write the include graph to JSON via `include_graph_write_json`; surfaced to users with `--emit-deps-json <file>` or `EMIT_DEPS_JSON=path`.
 
 ## Usage notes
+- Macro parameters may use C keyword spellings (for example `return` in IOKit macros); only their replacement-list references are treated as parameters. Standalone null directives (`#`, including a following comment) are consumed; stray mid-line hashes remain invalid.
+- Underscored SDK version pp-numbers such as `10_0` survive macro processing for discarding, stringification or pasting into identifiers; surviving numeric tokens are diagnosed before C parsing. This is bounded support for these spellings, not a complete preprocessing-number grammar implementation.
+- GNU trailing named variadic parameters (`name...`) are accepted for system-header compatibility and normalized to the existing variadic expansion path. Substitution, stringification and token pasting follow that path; GNU comma swallowing (` , ##name` or `, ##__VA_ARGS__`) removes the comma for omitted tails, retaining it for explicitly empty or expands-to-empty arguments. Variadic parameters must be last and parameter names must be unique.
 - All tokens carry spelling, macro call-site, and macro definition ranges; AST nodes inherit this so diagnostics can cite both sites.
 - Unknown identifiers in `#if` expressions evaluate to `0`; `defined(name)` consults the shared macro table.
 - The preprocessor owns include caching; the lexer only tokenizes a resolved file once. The include graph is attached to `CompilerContext` for downstream tooling.

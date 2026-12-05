@@ -16,7 +16,9 @@
         "line-map"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "01__macro_expansion_order_chain",

@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "diagnostics-recovery",
+  "tests": [
+    {
+      "id": "12__paired_transaction_healthy",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_transaction_primary.c",
+      "inputs": [
+        "cases/12__paired_transaction_primary.c",
+        "cases/12__paired_transaction_secondary.c",
+        "cases/12__paired_transaction_entry.c"
+      ],
+      "expects": [],
+      "standard": "c99",
+      "args": [
+        "-DFAULT_MASK=0"
+      ],
+      "expect_compile_exit": 0,
+      "tags": [
+        "paired-boundaries",
+        "three-tu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFAULT_MASK=0"
+      ]
+    },
+    {
+      "id": "12__paired_transaction_primary_secondary_entry",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_transaction_primary.c",
+      "inputs": [
+        "cases/12__paired_transaction_primary.c",
+        "cases/12__paired_transaction_secondary.c",
+        "cases/12__paired_transaction_entry.c"
+      ],
+      "expects": [
+        "expect/12__paired_transaction_primary_secondary_entry.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT_MASK=7"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "three-tu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_transaction_primary_entry_secondary",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_transaction_primary.c",
+      "inputs": [
+        "cases/12__paired_transaction_primary.c",
+        "cases/12__paired_transaction_entry.c",
+        "cases/12__paired_transaction_secondary.c"
+      ],
+      "expects": [
+        "expect/12__paired_transaction_primary_entry_secondary.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT_MASK=7"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "three-tu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_transaction_secondary_primary_entry",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_transaction_secondary.c",
+      "inputs": [
+        "cases/12__paired_transaction_secondary.c",
+        "cases/12__paired_transaction_primary.c",
+        "cases/12__paired_transaction_entry.c"
+      ],
+      "expects": [
+        "expect/12__paired_transaction_secondary_primary_entry.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT_MASK=7"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "three-tu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_transaction_secondary_entry_primary",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_transaction_secondary.c",
+      "inputs": [
+        "cases/12__paired_transaction_secondary.c",
+        "cases/12__paired_transaction_entry.c",
+        "cases/12__paired_transaction_primary.c"
+      ],
+      "expects": [
+        "expect/12__paired_transaction_secondary_entry_primary.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT_MASK=7"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "three-tu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_transaction_entry_primary_secondary",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_transaction_entry.c",
+      "inputs": [
+        "cases/12__paired_transaction_entry.c",
+        "cases/12__paired_transaction_primary.c",
+        "cases/12__paired_transaction_secondary.c"
+      ],
+      "expects": [
+        "expect/12__paired_transaction_entry_primary_secondary.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT_MASK=7"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "three-tu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_transaction_entry_secondary_primary",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_transaction_entry.c",
+      "inputs": [
+        "cases/12__paired_transaction_entry.c",
+        "cases/12__paired_transaction_secondary.c",
+        "cases/12__paired_transaction_primary.c"
+      ],
+      "expects": [
+        "expect/12__paired_transaction_entry_secondary_primary.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT_MASK=7"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "three-tu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    },
+    {
+      "id": "12__paired_transaction_one_bad_last",
+      "bucket": "diagnostics-recovery",
+      "input": "cases/12__paired_transaction_entry.c",
+      "inputs": [
+        "cases/12__paired_transaction_entry.c",
+        "cases/12__paired_transaction_secondary.c",
+        "cases/12__paired_transaction_primary.c"
+      ],
+      "expects": [
+        "expect/12__paired_transaction_one_bad_last.diagjson"
+      ],
+      "standard": "c99",
+      "args": [
+        "-DFAULT_MASK=1"
+      ],
+      "expect_compile_exit": 1,
+      "tags": [
+        "paired-boundaries",
+        "three-tu"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true
+    }
+  ]
+}

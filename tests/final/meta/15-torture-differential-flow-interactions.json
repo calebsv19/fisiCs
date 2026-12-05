@@ -1,0 +1,2472 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "torture-differential",
+  "tests": [
+    {
+      "id": "15__flow_recovery_1_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_unbraced_1_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_recovery_1_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_1_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_1_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_1_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_1_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_1_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_1_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_1_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_1_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_1_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_1_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_1_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_declaration_1_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBAD_ARITY=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1",
+        "-DBAD_ARITY=0"
+      ]
+    },
+    {
+      "id": "15__flow_declaration_1_arity",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1",
+        "-DBAD_ARITY=1"
+      ],
+      "expects": [
+        "expect/15__flow_declaration_1_arity.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_side_effects_1_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_side_effects.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "side_effects"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1"
+      ]
+    },
+    {
+      "id": "15__flow_builtin_site_1_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_builtin_site.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "builtin_site"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1"
+      ]
+    },
+    {
+      "id": "15__flow_comma_return_1_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_comma_return.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "comma_return"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1"
+      ]
+    },
+    {
+      "id": "15__flow_extension_1_units_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=1",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_1_units_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=1",
+        "-DPHYSICAL=0",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_1_units_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_extension_1_physical_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=1",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_1_physical_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=1",
+        "-DPHYSICAL=1",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_1_physical_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_2_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_unbraced_2_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_recovery_2_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_2_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_2_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_2_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_2_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_2_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_2_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_2_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_2_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_2_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_2_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_2_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_declaration_2_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBAD_ARITY=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2",
+        "-DBAD_ARITY=0"
+      ]
+    },
+    {
+      "id": "15__flow_declaration_2_arity",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2",
+        "-DBAD_ARITY=1"
+      ],
+      "expects": [
+        "expect/15__flow_declaration_2_arity.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_side_effects_2_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_side_effects.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "side_effects"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2"
+      ]
+    },
+    {
+      "id": "15__flow_builtin_site_2_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_builtin_site.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "builtin_site"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2"
+      ]
+    },
+    {
+      "id": "15__flow_comma_return_2_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_comma_return.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "comma_return"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2"
+      ]
+    },
+    {
+      "id": "15__flow_extension_2_units_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=2",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_2_units_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=2",
+        "-DPHYSICAL=0",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_2_units_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_extension_2_physical_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=2",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_2_physical_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=2",
+        "-DPHYSICAL=1",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_2_physical_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_3_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_unbraced_3_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_recovery_3_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_3_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_3_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_3_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_3_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_3_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_3_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_3_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_3_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_3_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_3_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_3_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_declaration_3_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBAD_ARITY=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3",
+        "-DBAD_ARITY=0"
+      ]
+    },
+    {
+      "id": "15__flow_declaration_3_arity",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3",
+        "-DBAD_ARITY=1"
+      ],
+      "expects": [
+        "expect/15__flow_declaration_3_arity.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_side_effects_3_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_side_effects.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "side_effects"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3"
+      ]
+    },
+    {
+      "id": "15__flow_builtin_site_3_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_builtin_site.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "builtin_site"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3"
+      ]
+    },
+    {
+      "id": "15__flow_comma_return_3_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_comma_return.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "comma_return"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3"
+      ]
+    },
+    {
+      "id": "15__flow_extension_3_units_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=3",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_3_units_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=3",
+        "-DPHYSICAL=0",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_3_units_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_extension_3_physical_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=3",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_3_physical_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=3",
+        "-DPHYSICAL=1",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_3_physical_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_4_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_unbraced_4_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_recovery_4_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_4_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_4_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_4_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_4_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_4_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_4_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_4_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_4_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_4_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_4_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_4_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_declaration_4_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBAD_ARITY=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4",
+        "-DBAD_ARITY=0"
+      ]
+    },
+    {
+      "id": "15__flow_declaration_4_arity",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4",
+        "-DBAD_ARITY=1"
+      ],
+      "expects": [
+        "expect/15__flow_declaration_4_arity.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_side_effects_4_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_side_effects.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "side_effects"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4"
+      ]
+    },
+    {
+      "id": "15__flow_builtin_site_4_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_builtin_site.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "builtin_site"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4"
+      ]
+    },
+    {
+      "id": "15__flow_comma_return_4_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_comma_return.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "comma_return"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4"
+      ]
+    },
+    {
+      "id": "15__flow_extension_4_units_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=4",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_4_units_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=4",
+        "-DPHYSICAL=0",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_4_units_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_extension_4_physical_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=4",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_4_physical_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=4",
+        "-DPHYSICAL=1",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_4_physical_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_5_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=5",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_unbraced_5_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=5",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_recovery_5_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_5_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_5_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_5_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_5_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_5_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_5_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_5_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_5_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_5_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_5_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_5_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_declaration_5_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBAD_ARITY=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=5",
+        "-DBAD_ARITY=0"
+      ]
+    },
+    {
+      "id": "15__flow_declaration_5_arity",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5",
+        "-DBAD_ARITY=1"
+      ],
+      "expects": [
+        "expect/15__flow_declaration_5_arity.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_side_effects_5_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_side_effects.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "side_effects"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=5"
+      ]
+    },
+    {
+      "id": "15__flow_builtin_site_5_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_builtin_site.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "builtin_site"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=5"
+      ]
+    },
+    {
+      "id": "15__flow_comma_return_5_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_comma_return.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "comma_return"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=5"
+      ]
+    },
+    {
+      "id": "15__flow_extension_5_units_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=5",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=5",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_5_units_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=5",
+        "-DPHYSICAL=0",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_5_units_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_extension_5_physical_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=5",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=5",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_5_physical_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=5",
+        "-DPHYSICAL=1",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_5_physical_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_6_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=6",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_unbraced_6_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=6",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=0"
+      ]
+    },
+    {
+      "id": "15__flow_recovery_6_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_6_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_6_followup",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBROKEN=0",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_6_followup.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_6_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_6_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_6_condition",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=0"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_6_condition.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_recovery_6_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_recovery.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_recovery_6_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "recovery"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_unbraced_6_both",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_unbraced.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBROKEN=1",
+        "-DFOLLOWUP=1"
+      ],
+      "expects": [
+        "expect/15__flow_unbraced_6_both.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "unbraced"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_declaration_6_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBAD_ARITY=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=6",
+        "-DBAD_ARITY=0"
+      ]
+    },
+    {
+      "id": "15__flow_declaration_6_arity",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_declaration.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6",
+        "-DBAD_ARITY=1"
+      ],
+      "expects": [
+        "expect/15__flow_declaration_6_arity.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "declaration"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_side_effects_6_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_side_effects.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "side_effects"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=6"
+      ]
+    },
+    {
+      "id": "15__flow_builtin_site_6_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_builtin_site.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "builtin_site"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=6"
+      ]
+    },
+    {
+      "id": "15__flow_comma_return_6_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_comma_return.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "comma_return"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=6"
+      ]
+    },
+    {
+      "id": "15__flow_extension_6_units_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=6",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=6",
+        "-DPHYSICAL=0",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_6_units_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DFORM=6",
+        "-DPHYSICAL=0",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_6_units_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_extension_6_physical_clean",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=6",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=6",
+        "-DPHYSICAL=1",
+        "-DBROKEN=0"
+      ]
+    },
+    {
+      "id": "15__flow_extension_6_physical_bad",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_extension.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DFORM=6",
+        "-DPHYSICAL=1",
+        "-DBROKEN=1"
+      ],
+      "expects": [
+        "expect/15__flow_extension_6_physical_bad.diagjson"
+      ],
+      "tags": [
+        "flow-interactions",
+        "extension"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "15__flow_for_comma_1_visits_exit",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_for_comma.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1"
+      ],
+      "expects": [],
+      "tags": [
+        "flow-interactions",
+        "for_comma"
+      ],
+      "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 0,
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1"
+      ]
+    }
+  ]
+}

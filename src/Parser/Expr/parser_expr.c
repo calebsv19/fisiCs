@@ -803,7 +803,7 @@ ASTNode* handleExpressionOrAssignment(Parser* parser) {
 
     // Ensure expression ends in a semicolon
     if (parser->currentToken.type != TOKEN_SEMICOLON) {
-        printf("Error: expected ';' after expression at line %d\n", parser->currentToken.line);
+        printParseError("expected ';' after expression", parser);
         return NULL;
     }
     advance(parser); // Consume ';'

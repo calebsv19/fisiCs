@@ -139,6 +139,7 @@ typedef struct CGSwitchCaseContext {
 } CGSwitchCaseContext;
 
 struct CodegenContext {
+    bool hadError; // Sticky failure: never publish a partially lowered module.
     LLVMContextRef llvmContext;
     LLVMModuleRef module;
     LLVMBuilderRef builder;
@@ -366,7 +367,8 @@ void declareGlobalVariableSymbol(CodegenContext* ctx, const Symbol* sym);
 void declareFunctionSymbol(CodegenContext* ctx, const Symbol* sym);
 void declareFunctionFromParsedType(CodegenContext* ctx,
                                    const char* name,
-                                   const ParsedType* functionType);
+                                   const ParsedType* functionType,
+                                   const ParsedType* declarationType);
 
 LLVMValueRef codegenNode(CodegenContext* ctx, ASTNode* node);
 LLVMValueRef codegenProgram(CodegenContext* ctx, ASTNode* node);
@@ -422,3 +424,4 @@ LLVMValueRef cg_build_const_initializer(CodegenContext* ctx,
 #endif /* CODEGEN_PRIVATE_H */
 
 bool cg_aarch64_hfa(CodegenContext *, LLVMTypeRef);
+LLVMTypeRef cg_aarch64_hfa_abi_type(CodegenContext *, LLVMTypeRef);

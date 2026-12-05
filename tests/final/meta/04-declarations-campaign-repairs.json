@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "declarations",
+  "tests": [
+    {
+      "id": "04__reject_void_object",
+      "bucket": "declarations",
+      "input": "probes/diagnostics/12__paired_frontier_void_object.c",
+      "expects": [
+        "expect/04__reject_void_object.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "04__runtime_valid_object",
+      "bucket": "declarations",
+      "input": "probes/diagnostics/12__paired_frontier_void_object.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    },
+    {
+      "id": "04__reject_duplicate_member_location",
+      "bucket": "declarations",
+      "input": "probes/diagnostics/12__paired_frontier_duplicated_member_location.c",
+      "expects": [
+        "expect/04__reject_duplicate_member_location.diagjson"
+      ],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [],
+      "expect_compile_exit": 1,
+      "link": true
+    },
+    {
+      "id": "04__runtime_distinct_member",
+      "bucket": "declarations",
+      "input": "probes/diagnostics/12__paired_frontier_duplicated_member_location.c",
+      "expects": [],
+      "standard": "c99",
+      "tags": [
+        "campaign-repair"
+      ],
+      "requires": [],
+      "status": "ok",
+      "args": [
+        "-DREPAIRED"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DREPAIRED"
+      ]
+    }
+  ]
+}

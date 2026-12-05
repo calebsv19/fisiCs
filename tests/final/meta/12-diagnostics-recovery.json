@@ -100,7 +100,8 @@
         "recover"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "12__cascading_errors",
@@ -116,7 +117,8 @@
         "recover"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "12__typedef_recovery",
@@ -149,7 +151,8 @@
         "recover"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "12__for_missing_paren",
@@ -165,7 +168,8 @@
         "recover"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "12__decl_init_recovery",

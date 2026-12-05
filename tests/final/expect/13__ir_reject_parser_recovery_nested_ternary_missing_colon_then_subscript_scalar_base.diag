@@ -1,3 +1,4 @@
 Diagnostics:
+Error: Expected ':' in ternary expression at tests/final/cases/13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_subscript_scalar_base.c:5 (got '5')
 Error at (8:12): Operator '[]' requires pointer or array base
    Spelling: tests/final/cases/13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_subscript_scalar_base.c:8:12

@@ -176,6 +176,35 @@ const ASTNode* fisics_units_lookup_origin(const CompilerContext* ctx, const ASTN
     }
     return NULL;
 }
+void fisics_units_note_pointer_mutation(CompilerContext* ctx, const ASTNode* use, bool takesAddress) {
+    if (!ctx || !ctx->extensionState || !use || use->type != AST_IDENTIFIER) return;
+    FisicsExtensionState* state = ctx->extensionState;
+    for (size_t i = 0; i < state->unitsExprBindingCount; ++i) {
+        if (state->unitsExprBindings[i].node == use) {
+            state->unitsExprBindings[i].mayModifyPointer = true;
+            state->unitsExprBindings[i].takesPointerAddress |= takesAddress;
+            return;
+        }
+    }
+}
+
+bool fisics_units_pointer_may_change(const CompilerContext* ctx, const ASTNode* declaration, bool* addressTaken) {
+    const FisicsExtensionState* state = ctx->extensionState;
+    *addressTaken = !state;
+    if (!state) return true;
+    bool mayChange = false;
+    for (size_t i = 0; i < state->unitsExprBindingCount; ++i) {
+        const FisicsUnitsExprBinding* use = &state->unitsExprBindings[i];
+        if (use->originNode != declaration) continue;
+        mayChange |= use->mayModifyPointer;
+        if (use->takesPointerAddress) {
+            *addressTaken = true;
+            return true;
+        }
+    }
+    return mayChange;
+}
+
 void fisics_units_note_origin(CompilerContext* ctx,const ASTNode* node,const ASTNode* origin) {
     if (!ctx || !ctx->extensionState || !origin) return;
     for (size_t i=0;i<ctx->extensionState->unitsExprBindingCount;++i)

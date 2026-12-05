@@ -189,7 +189,8 @@ void cg_promote_integer_operands(CodegenContext* ctx,
 bool cg_is_unsigned_parsed(const ParsedType* type, LLVMTypeRef llvmType) {
     if (type) {
         if (type->kind == TYPE_ENUM) {
-            return false;
+            return type->isUnsigned || (type->inlineEnumDef &&
+                type->inlineEnumDef->enumDef.unsignedIntRepresentation);
         }
         if (type->kind == TYPE_PRIMITIVE) {
             if (type->primitiveType == TOKEN_BOOL) {

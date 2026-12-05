@@ -1,0 +1,52 @@
+{
+  "diag_count": 1,
+  "diagnostics": [
+    {
+      "category_id": 8,
+      "category_name": "extension",
+      "code": 4112,
+      "code_id": 4112,
+      "code_name": "extension.units.argument_dim_mismatch",
+      "column": 15,
+      "details": {
+        "context": "argument",
+        "lhs_dim": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lhs_dim_text": "m",
+        "rhs_dim": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rhs_dim_text": "s"
+      },
+      "has_file": true,
+      "has_hint": true,
+      "has_message": true,
+      "kind": 0,
+      "length": 5,
+      "line": 13,
+      "severity_id": 2,
+      "severity_name": "error",
+      "stage": "extension"
+    }
+  ],
+  "error_count": 1,
+  "note_count": 0,
+  "profile": "fisics_diagnostics_v1",
+  "schema_version": 1,
+  "warning_count": 0
+}

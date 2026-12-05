@@ -113,7 +113,7 @@ LLVMValueRef codegenNode(CodegenContext* ctx, ASTNode* node) {
         case AST_STATIC_ASSERT:
             return 0; // semantic-only declaration
         case AST_ASM:
-            return 0; // inline asm is parsed but not lowered yet
+            return codegenEmptyAsm(ctx, node);
         default:
             codegenDispatchReportUnhandledNodeType(nodeType);
             return 0;

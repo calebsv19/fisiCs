@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "torture-differential",
+  "tests": [
+    {
+      "id": "15__flow_allocation_1_take_1",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_allocation.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=memory-check",
+        "-DFORM=1",
+        "-DTAKE=1",
+        "-DEXPECT_VISITS=0"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "expect_compile_exit": 0,
+      "expected_stderr": "expect/14__runtime_memory_check_clean_free_null.stderr",
+      "differential": false,
+      "tags": [
+        "flow-interactions",
+        "flow-allocation",
+        "memory-check"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "15__flow_allocation_2_take_1",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_allocation.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=memory-check",
+        "-DFORM=2",
+        "-DTAKE=1",
+        "-DEXPECT_VISITS=3"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "expect_compile_exit": 0,
+      "expected_stderr": "expect/14__runtime_memory_check_clean_free_null.stderr",
+      "differential": false,
+      "tags": [
+        "flow-interactions",
+        "flow-allocation",
+        "memory-check"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "15__flow_allocation_3_take_0",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_allocation.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=memory-check",
+        "-DFORM=3",
+        "-DTAKE=0",
+        "-DEXPECT_VISITS=0"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "expect_compile_exit": 0,
+      "expected_stderr": "expect/15__flow_allocation_before_cleanup.stderr",
+      "differential": false,
+      "tags": [
+        "flow-interactions",
+        "flow-allocation",
+        "memory-check"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "15__flow_allocation_3_take_1",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_allocation.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=memory-check",
+        "-DFORM=3",
+        "-DTAKE=1",
+        "-DEXPECT_VISITS=1"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "expect_compile_exit": 0,
+      "expected_stderr": "expect/14__runtime_memory_check_clean_free_null.stderr",
+      "differential": false,
+      "tags": [
+        "flow-interactions",
+        "flow-allocation",
+        "memory-check"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "15__flow_allocation_4_take_0",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_allocation.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=memory-check",
+        "-DFORM=4",
+        "-DTAKE=0",
+        "-DEXPECT_VISITS=0"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "expect_compile_exit": 0,
+      "expected_stderr": "expect/15__flow_allocation_before_cleanup.stderr",
+      "differential": false,
+      "tags": [
+        "flow-interactions",
+        "flow-allocation",
+        "memory-check"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "15__flow_allocation_4_take_1",
+      "bucket": "torture-differential",
+      "input": "cases/15__flow_allocation.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=memory-check",
+        "-DFORM=4",
+        "-DTAKE=1",
+        "-DEXPECT_VISITS=1"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "expect_compile_exit": 0,
+      "expected_stderr": "expect/14__runtime_memory_check_clean_free_null.stderr",
+      "differential": false,
+      "tags": [
+        "flow-interactions",
+        "flow-allocation",
+        "memory-check"
+      ],
+      "requires": [],
+      "status": "ok"
+    }
+  ]
+}

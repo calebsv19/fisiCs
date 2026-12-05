@@ -31,7 +31,6 @@
         "expect/15__diag__corpus_external_macro_guard_reject.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -41,7 +40,8 @@
         "diag"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diag__corpus_pinned_macro_include_chain_reject",
@@ -51,7 +51,6 @@
         "expect/15__diag__corpus_pinned_macro_include_chain_reject.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -62,7 +61,8 @@
         "diag"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diag__corpus_pinned_typedef_decl_cycle_reject",
@@ -92,7 +92,6 @@
         "expect/15__diag__fuzz_seeded_malformed_volume_replay_no_crash.diag"
       ],
       "capture_frontend_diag": true,
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -103,7 +102,8 @@
         "diag"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diag__malformed_header_macro_cycle_chain_no_crash",

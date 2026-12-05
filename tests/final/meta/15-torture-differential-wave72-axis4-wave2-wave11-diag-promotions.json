@@ -22,8 +22,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave2_malformed_include_macro_arity_flip_reentry_no_crash",
       "bucket": "torture-differential",
@@ -43,8 +42,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave3_malformed_include_gnu_comma_vaargs_reentry_no_crash",
       "bucket": "torture-differential",
@@ -63,9 +61,9 @@
         "axis4"
       ],
       "requires": [],
-      "status": "ok"
-    }
-,
+      "status": "ok",
+      "expect_compile_exit": 0
+    },
     {
       "id": "15__diag__axis4_wave3_malformed_include_token_paste_tail_reentry_no_crash",
       "bucket": "torture-differential",
@@ -85,8 +83,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave4_line_map_deep_missing_symbol_reentry_no_crash",
       "bucket": "torture-differential",
@@ -106,8 +103,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave4_line_map_deep_arity_bridge_reentry_no_crash",
       "bucket": "torture-differential",
@@ -127,8 +123,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave5_conditional_dead_branch_skip_reentry_no_diag",
       "bucket": "torture-differential",
@@ -148,8 +143,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave5_conditional_active_branch_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -169,8 +163,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave6_guard_namespace_collision_reentry_no_crash",
       "bucket": "torture-differential",
@@ -190,8 +183,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave6_macro_state_undef_rebind_reentry_no_crash",
       "bucket": "torture-differential",
@@ -211,8 +203,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave7_include_order_permute_a_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -232,8 +223,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave7_include_order_permute_b_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -253,8 +243,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave8_depth_conditional_dead_branch_matrix_no_diag",
       "bucket": "torture-differential",
@@ -274,8 +263,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave8_depth_conditional_active_branch_matrix_fail_no_crash",
       "bucket": "torture-differential",
@@ -295,8 +283,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave9_macro_alias_permute_a_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -316,8 +303,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave9_macro_alias_permute_b_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -337,8 +323,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave10_branch_convergence_inactive_path_no_diag",
       "bucket": "torture-differential",
@@ -358,8 +343,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave10_branch_convergence_winner_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -379,8 +363,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave11_dual_convergence_order_a_winner_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -400,8 +383,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diag__axis4_wave11_dual_convergence_order_b_winner_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -421,8 +403,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diagjson__axis4_wave2_malformed_include_guard_cycle_reentry_no_crash",
       "bucket": "torture-differential",
@@ -442,8 +423,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diagjson__axis4_wave3_malformed_include_gnu_comma_vaargs_reentry_no_crash",
       "bucket": "torture-differential",
@@ -462,9 +442,15 @@
         "axis4"
       ],
       "requires": [],
-      "status": "ok"
-    }
-,
+      "status": "ok",
+      "run": true,
+      "expect_exit": 1,
+      "differential": true,
+      "clang_args": [
+        "-std=gnu99"
+      ],
+      "allow_empty_diag_json": true
+    },
     {
       "id": "15__diagjson__axis4_wave4_line_map_deep_missing_symbol_reentry_no_crash",
       "bucket": "torture-differential",
@@ -484,8 +470,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diagjson__axis4_wave5_conditional_active_branch_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -505,8 +490,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diagjson__axis4_wave6_macro_state_undef_rebind_reentry_no_crash",
       "bucket": "torture-differential",
@@ -526,8 +510,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diagjson__axis4_wave7_include_order_permute_b_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -547,8 +530,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diagjson__axis4_wave8_depth_conditional_active_branch_matrix_fail_no_crash",
       "bucket": "torture-differential",
@@ -568,8 +550,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diagjson__axis4_wave9_macro_alias_permute_b_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -589,8 +570,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diagjson__axis4_wave10_branch_convergence_winner_arity_fail_no_crash",
       "bucket": "torture-differential",
@@ -610,8 +590,7 @@
       ],
       "requires": [],
       "status": "ok"
-    }
-,
+    },
     {
       "id": "15__diagjson__axis4_wave11_dual_convergence_order_b_winner_arity_fail_no_crash",
       "bucket": "torture-differential",

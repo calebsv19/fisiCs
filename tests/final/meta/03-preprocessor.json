@@ -1414,7 +1414,8 @@
       ],
       "requires": [],
       "capture_frontend_diag": true,
-      "status": "ok"
+      "status": "ok",
+      "allow_empty_diag": true
     },
     {
       "id": "03__unknown_directive_inactive_branch",
@@ -2066,7 +2067,8 @@
       ],
       "requires": [],
       "capture_frontend_diag": true,
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "03__issue_define_param_trailing_comma_reject",
@@ -2082,7 +2084,8 @@
       ],
       "requires": [],
       "capture_frontend_diag": true,
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "03__issue_define_param_unclosed_reject",
@@ -2098,7 +2101,8 @@
       ],
       "requires": [],
       "capture_frontend_diag": true,
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "03__include_collision_mixed_local_angle_chain",
@@ -2447,6 +2451,323 @@
       "requires": [],
       "capture_frontend_diag": true,
       "status": "ok"
+    },
+    {
+      "id": "03__runtime_gnu_named_variadic",
+      "bucket": "preprocessor",
+      "input": "cases/03__runtime_gnu_named_variadic.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "gnu-named-variadic",
+        "macro"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__gnu_named_variadic_refuse_nonfinal",
+      "bucket": "preprocessor",
+      "input": "cases/03__gnu_named_variadic_refuse_nonfinal.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "gnu-named-variadic",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__gnu_named_variadic_refuse_duplicate",
+      "bucket": "preprocessor",
+      "input": "cases/03__gnu_named_variadic_refuse_duplicate.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "gnu-named-variadic",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__gnu_named_variadic_refuse_double_ellipsis",
+      "bucket": "preprocessor",
+      "input": "cases/03__gnu_named_variadic_refuse_double_ellipsis.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "gnu-named-variadic",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__gnu_named_variadic_refuse_missing_close",
+      "bucket": "preprocessor",
+      "input": "cases/03__gnu_named_variadic_refuse_missing_close.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "gnu-named-variadic",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__gnu_named_variadic_refuse_standard_nonfinal",
+      "bucket": "preprocessor",
+      "input": "cases/03__gnu_named_variadic_refuse_standard_nonfinal.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "gnu-named-variadic",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__gnu_named_variadic_refuse_comma_swallow",
+      "bucket": "preprocessor",
+      "input": "cases/03__gnu_named_variadic_refuse_comma_swallow.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "gnu-named-variadic",
+        "comma-elision",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "03__runtime_sdk_comma_variadic",
+      "bucket": "preprocessor",
+      "input": "cases/03__runtime_sdk_comma_variadic.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "sdk-compatibility"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__runtime_sdk_availability_tokens",
+      "bucket": "preprocessor",
+      "input": "cases/03__runtime_sdk_availability_tokens.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "sdk-compatibility"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__sdk_pp_number_reject_survives",
+      "bucket": "preprocessor",
+      "input": "cases/03__sdk_pp_number_reject_survives.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "sdk-compatibility",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__sdk_pp_number_reject_expanded",
+      "bucket": "preprocessor",
+      "input": "cases/03__sdk_pp_number_reject_expanded.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "sdk-compatibility",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__sdk_pp_number_reject_pasted",
+      "bucket": "preprocessor",
+      "input": "cases/03__sdk_pp_number_reject_pasted.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "sdk-compatibility",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__sdk_pp_number_reject_condition",
+      "bucket": "preprocessor",
+      "input": "cases/03__sdk_pp_number_reject_condition.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "sdk-compatibility",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__runtime_sdk_macro_keyword_parameter",
+      "bucket": "preprocessor",
+      "input": "cases/03__runtime_sdk_macro_keyword_parameter.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "sdk-compatibility"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__runtime_sdk_null_directive",
+      "bucket": "preprocessor",
+      "input": "cases/03__runtime_sdk_null_directive.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "sdk-compatibility"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__sdk_midline_hash_reject",
+      "bucket": "preprocessor",
+      "input": "cases/03__sdk_midline_hash_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "sdk-compatibility",
+        "refusal"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "bucket": "preprocessor",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c11",
+      "tags": [
+        "builtins",
+        "compiler-identity"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "03__runtime_clang_version_default",
+      "input": "cases/03__runtime_clang_version_default.c"
+    },
+    {
+      "bucket": "preprocessor",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c11",
+      "tags": [
+        "builtins",
+        "compiler-identity"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "03__runtime_clang_version_override",
+      "input": "cases/03__runtime_clang_version_override.c",
+      "args": [
+        "-D__clang_version__=\"first supplied\"",
+        "-D__clang_version__=\"owner supplied\""
+      ],
+      "reference_args": [
+        "-D__clang_version__=\"first supplied\"",
+        "-D__clang_version__=\"owner supplied\""
+      ]
+    },
+    {
+      "bucket": "preprocessor",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c11",
+      "tags": [
+        "builtins",
+        "compiler-identity"
+      ],
+      "requires": [],
+      "status": "ok",
+      "id": "03__runtime_clang_version_undef",
+      "input": "cases/03__runtime_clang_version_undef.c"
+    },
+    {
+      "id": "03__runtime_once_identifier",
+      "bucket": "preprocessor",
+      "input": "cases/03__runtime_once_identifier.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "pragma-once",
+        "identifier",
+        "macro"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true
     }
   ]
 }

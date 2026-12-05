@@ -1,0 +1,1 @@
+extern void *memmove(void*,const void*,unsigned long);struct S{char a[4][64];unsigned long n;};int main(void){struct S s={0};s.a[0][0]=97;s.a[1][0]=98;s.n=2;unsigned long i=0;memmove(s.a+i,s.a+i+1,(--s.n-i)*64);return s.n!=1?1:s.a[0][0]!=98?2:0;}

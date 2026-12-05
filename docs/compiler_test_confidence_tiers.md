@@ -105,6 +105,27 @@ order matters. Structured expectations should retain each translation unit's
 rich payload, including include-stack and macro-trace details, after the
 individual frontend context has been destroyed.
 
+### Check both sides of a language constraint
+
+Run `FINAL_TAG=campaign-repair make final` for the C99 regression cases covering
+subscripts, pointer differences, callback calls, declarations, initializers,
+macro definitions and parser diagnostics. A valid neighbor should execute and
+check an observable value. For example, the boolean-index case uses a pointer
+into the middle of an array so offsets of minus one, zero and one produce
+distinct values. Its paired case checks explicit integer promotion.
+
+For an invalid neighbor, assert the compiler exit and the diagnostic at the
+offending construct. A macro-definition test should also try leaving the macro
+unused, so expansion cannot accidentally supply the expected error.
+
+Run `FINAL_TAG=flow-interactions make final` to exercise statement recovery,
+sequenced side effects, callback scopes, macro call sites, and units and
+physical-kind boundaries. The recovery fixtures independently toggle an invalid
+condition and an undeclared name on a later line. Their four combinations check
+that recovery preserves the later declaration and emits each error exactly once.
+The return-value fixtures check both the final value and the order of operand calls.
+Memory-check cases assert the allocation counters before and after conditional cleanup.
+
 ## Common Work Patterns
 
 ### Pattern A: Stable Bucket Fix

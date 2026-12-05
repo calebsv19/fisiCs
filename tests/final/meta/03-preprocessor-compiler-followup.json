@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "preprocessor",
+  "tests": [
+    {
+      "id": "03__followup_stringify_adjacent",
+      "bucket": "preprocessor",
+      "input": "cases/03__followup_stringify.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=1"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=1"
+      ]
+    },
+    {
+      "id": "03__followup_stringify_asymmetric",
+      "bucket": "preprocessor",
+      "input": "cases/03__followup_stringify.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=2"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=2"
+      ]
+    },
+    {
+      "id": "03__followup_stringify_comments",
+      "bucket": "preprocessor",
+      "input": "cases/03__followup_stringify.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=3"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=3"
+      ]
+    },
+    {
+      "id": "03__followup_stringify_empty_slots",
+      "bucket": "preprocessor",
+      "input": "cases/03__followup_stringify.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=4"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=4"
+      ]
+    },
+    {
+      "id": "03__followup_stringify_forwarded",
+      "bucket": "preprocessor",
+      "input": "cases/03__followup_stringify.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=5"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=5"
+      ]
+    },
+    {
+      "id": "03__followup_stringify_punctuation",
+      "bucket": "preprocessor",
+      "input": "cases/03__followup_stringify.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=6"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=6"
+      ]
+    },
+    {
+      "id": "03__followup_stringify_parameter_boundary",
+      "bucket": "preprocessor",
+      "input": "cases/03__followup_stringify.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=7"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=7"
+      ]
+    },
+    {
+      "id": "03__followup_stringify_ordinary_parameter",
+      "bucket": "preprocessor",
+      "input": "cases/03__followup_stringify.c",
+      "standard": "c99",
+      "args": [
+        "-DFORM=8"
+      ],
+      "expects": [],
+      "tags": [
+        "compiler-followup"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "clang_args": [
+        "-DFORM=8"
+      ]
+    }
+  ]
+}

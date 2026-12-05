@@ -1,6 +1,4 @@
 Diagnostics:
+Error: expected ';' after expression at virtual_probe_ir_include_parser_if_missing_lparen_diagjson.h:132053 (got ')')
 Error: expected '(' after 'if' at line 132053
-Error: expected ';' after expression at line 132053
 Error: invalid statement inside block at line 132053
-Error at (132051:5): Control reaches end of non-void function 'main'
-   Spelling: virtual_probe_ir_include_parser_if_missing_lparen_diagjson.h:132051:5

@@ -10,9 +10,17 @@
       "expects": [
         "expect/12__line_directive_if_missing_body_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["line-directive", "diagjson", "parser-recovery", "if", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "if",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__line_directive_include_if_missing_body_diagjson_current_parser_only",
@@ -21,7 +29,15 @@
       "expects": [
         "expect/12__line_directive_include_if_missing_body_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["line-directive", "diagjson", "include", "parser-recovery", "if", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "include",
+        "parser-recovery",
+        "if",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -32,9 +48,17 @@
       "expects": [
         "expect/12__line_directive_while_missing_body_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["line-directive", "diagjson", "parser-recovery", "while", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "while",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__line_directive_include_while_missing_body_diagjson_current_parser_only",
@@ -43,7 +67,15 @@
       "expects": [
         "expect/12__line_directive_include_while_missing_body_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["line-directive", "diagjson", "include", "parser-recovery", "while", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "include",
+        "parser-recovery",
+        "while",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -54,9 +86,17 @@
       "expects": [
         "expect/12__line_directive_for_missing_body_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["line-directive", "diagjson", "parser-recovery", "for", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "for",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__line_directive_include_for_missing_body_diagjson_current_parser_only",
@@ -65,7 +105,15 @@
       "expects": [
         "expect/12__line_directive_include_for_missing_body_diagjson_current_parser_only.diagjson"
       ],
-      "tags": ["line-directive", "diagjson", "include", "parser-recovery", "for", "current-threshold", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "include",
+        "parser-recovery",
+        "for",
+        "current-threshold",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -77,9 +125,16 @@
       "expects": [
         "expect/12__line_directive_if_missing_body_diag_text_parser_parity.diag"
       ],
-      "tags": ["line-directive", "diag", "parser-recovery", "if", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "parser-recovery",
+        "if",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "12__line_directive_include_if_missing_body_diag_text_parser_parity",
@@ -89,7 +144,14 @@
       "expects": [
         "expect/12__line_directive_include_if_missing_body_diag_text_parser_parity.diag"
       ],
-      "tags": ["line-directive", "diag", "include", "parser-recovery", "if", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "include",
+        "parser-recovery",
+        "if",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -101,9 +163,16 @@
       "expects": [
         "expect/12__line_directive_while_missing_body_diag_text_parser_parity.diag"
       ],
-      "tags": ["line-directive", "diag", "parser-recovery", "while", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "parser-recovery",
+        "while",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "12__line_directive_include_while_missing_body_diag_text_parser_parity",
@@ -113,7 +182,14 @@
       "expects": [
         "expect/12__line_directive_include_while_missing_body_diag_text_parser_parity.diag"
       ],
-      "tags": ["line-directive", "diag", "include", "parser-recovery", "while", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "include",
+        "parser-recovery",
+        "while",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -125,9 +201,16 @@
       "expects": [
         "expect/12__line_directive_for_missing_body_diag_text_parser_parity.diag"
       ],
-      "tags": ["line-directive", "diag", "parser-recovery", "for", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "parser-recovery",
+        "for",
+        "probe-promotion"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "12__line_directive_include_for_missing_body_diag_text_parser_parity",
@@ -137,7 +220,14 @@
       "expects": [
         "expect/12__line_directive_include_for_missing_body_diag_text_parser_parity.diag"
       ],
-      "tags": ["line-directive", "diag", "include", "parser-recovery", "for", "probe-promotion"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "include",
+        "parser-recovery",
+        "for",
+        "probe-promotion"
+      ],
       "requires": [],
       "status": "ok"
     }

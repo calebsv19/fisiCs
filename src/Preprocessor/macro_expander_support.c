@@ -181,7 +181,7 @@ void pp_argument_list_init(PPArgumentList* list) {
 void pp_argument_list_destroy(PPArgumentList* list) {
     if (!list) return;
     for (size_t i = 0; i < list->count; ++i) {
-        pp_token_buffer_release(&list->items[i]);
+        pp_token_buffer_release(&list->items[i].tokens);
     }
     free(list->items);
     list->items = NULL;
@@ -199,7 +199,7 @@ static bool pp_argument_list_reserve(PPArgumentList* list, size_t extra) {
     while (newCapacity < required) {
         newCapacity *= 2;
     }
-    PPTokenBuffer* newItems = (PPTokenBuffer*)realloc(list->items, newCapacity * sizeof(PPTokenBuffer));
+    PPRawArgument* newItems = realloc(list->items, newCapacity * sizeof(*newItems));
     if (!newItems) {
         return false;
     }
@@ -208,11 +208,11 @@ static bool pp_argument_list_reserve(PPArgumentList* list, size_t extra) {
     return true;
 }
 
-static bool pp_argument_list_append(PPArgumentList* list, PPTokenBuffer* buffer) {
+static bool pp_argument_list_append(PPArgumentList* list, PPTokenBuffer* buffer, bool spaceBeforeComma) {
     if (!pp_argument_list_reserve(list, 1)) {
         return false;
     }
-    list->items[list->count] = *buffer;
+    list->items[list->count] = (PPRawArgument){*buffer, spaceBeforeComma};
     list->count++;
     buffer->tokens = NULL;
     buffer->count = 0;
@@ -280,7 +280,7 @@ bool parse_macro_argument_tokens(const Token* input,
         }
 
         if (tok->type == TOKEN_COMMA && depth == 0) {
-            if (!pp_argument_list_append(outArgs, &current)) {
+            if (!pp_argument_list_append(outArgs, &current, tok->hasLeadingSpace)) {
                 pp_token_buffer_release(&current);
                 pp_argument_list_destroy(outArgs);
                 return false;
@@ -315,7 +315,7 @@ bool parse_macro_argument_tokens(const Token* input,
                      def->params.count > 0 ||
                      def->params.variadic;
     if (needFinal) {
-        if (!pp_argument_list_append(outArgs, &current)) {
+        if (!pp_argument_list_append(outArgs, &current, false)) {
             pp_token_buffer_release(&current);
             pp_argument_list_destroy(outArgs);
             return false;
@@ -338,7 +338,7 @@ bool build_macro_arg_pack(MacroExpander* expander,
     size_t provided = rawArgs->count;
     bool singleEmptyArg = (provided == 1 &&
                            rawArgs->items &&
-                           rawArgs->items[0].count == 0);
+                           rawArgs->items[0].tokens.count == 0);
 
     if (expected > 0 && singleEmptyArg) {
         provided = 0;
@@ -369,7 +369,7 @@ bool build_macro_arg_pack(MacroExpander* expander,
                 macro_arg_pack_destroy(pack);
                 return false;
             }
-            pp_token_buffer_move(&pack->positionals[i].raw, &rawArgs->items[i]);
+            pp_token_buffer_move(&pack->positionals[i].raw, &rawArgs->items[i].tokens);
         }
     }
 
@@ -383,7 +383,8 @@ bool build_macro_arg_pack(MacroExpander* expander,
         pack->variadicCount = extra;
         for (size_t j = 0; j < extra; ++j) {
             macro_arg_init(&pack->variadics[j]);
-            pp_token_buffer_move(&pack->variadics[j].raw, &rawArgs->items[expected + j]);
+            pp_token_buffer_move(&pack->variadics[j].raw, &rawArgs->items[expected + j].tokens);
+            pack->variadics[j].spaceBeforeComma = rawArgs->items[expected + j].spaceBeforeComma;
         }
     }
 

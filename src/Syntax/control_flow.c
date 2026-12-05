@@ -382,13 +382,13 @@ static FlowResult checkStatement(ASTNode* node, Scope* scope, FlowContext ctx) {
             (void)checkStatement(node->forLoop.condition, scope, ctx);
             (void)checkStatement(node->forLoop.increment, scope, ctx);
             FlowResult bodyFlow = checkStatement(node->forLoop.body, scope, loopCtx);
-            if (!node->forLoop.condition && !node->forLoop.increment) {
+            if (!node->forLoop.condition) {
                 if (bodyFlow.returns) {
-                    // `for (;;)` with a body that returns on every path does not fall through.
+                    // An omitted condition is true regardless of initializer/increment.
                     return makeFlow(true, true);
                 }
                 if (!conditionlessLoopMayExit(node->forLoop.body, 0, 0)) {
-                    // `for (;;)` without an escaping break/goto is non-fallthrough.
+                    // Without an escaping break/goto, the loop cannot fall through.
                     return makeFlow(true, true);
                 }
             }
@@ -440,10 +440,15 @@ static void traverse(ASTNode* node, Scope* scope) {
 
             profiler_record_value("semantic_count_type_info_site_return", 1);
             TypeInfo retInfo = typeInfoFromParsedType(&node->functionDef.returnType, scope);
-            if (retInfo.category != TYPEINFO_VOID && !flow.stops) {
-                const char* name = node->functionDef.funcName && node->functionDef.funcName->valueNode.value
-                    ? node->functionDef.funcName->valueNode.value
-                    : "<anonymous>";
+            const char* name = node->functionDef.funcName && node->functionDef.funcName->valueNode.value
+                ? node->functionDef.funcName->valueNode.value
+                : "<anonymous>";
+            /* C99 and later: reaching the end of int-compatible main returns
+             * zero. The backend already emits that implicit return value. */
+            bool implicitMainReturn = strcmp(name, "main") == 0 &&
+                retInfo.category == TYPEINFO_INTEGER && retInfo.primitive == TOKEN_INT &&
+                retInfo.isSigned && !retInfo.isComplex && !retInfo.isImaginary;
+            if (retInfo.category != TYPEINFO_VOID && !flow.stops && !implicitMainReturn) {
                 char buffer[160];
                 snprintf(buffer, sizeof(buffer), "Control reaches end of non-void function '%s'", name);
                 SourceRange loc = node->functionDef.funcName

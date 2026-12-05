@@ -39,7 +39,9 @@
         "for"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_do_while_missing_while",
@@ -96,7 +98,9 @@
         "switch"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     },
     {
       "id": "13__ir_reject_parser_recovery_while_empty_condition",
@@ -115,7 +119,9 @@
         "while"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1,
+      "capture_frontend_diag": true
     }
   ]
 }

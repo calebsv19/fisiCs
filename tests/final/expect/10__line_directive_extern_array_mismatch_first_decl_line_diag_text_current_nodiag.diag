@@ -1,2 +1,4 @@
 Diagnostics:
-Semantic analysis: no issues found.
+Error at (13101:12): Conflicting types for variable
+   Hint: arr_first_decl_diag
+   Spelling: virtual_scope_extern_array_mismatch_first_decl_line_diag_case.c:13101:12

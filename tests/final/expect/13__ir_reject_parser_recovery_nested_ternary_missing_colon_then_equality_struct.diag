@@ -1,3 +1,4 @@
 Diagnostics:
+Error: Expected ':' in ternary expression at tests/final/cases/13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_equality_struct.c:9 (got '5')
 Error at (12:12): Operator '==' requires comparable operands
    Spelling: tests/final/cases/13__ir_reject_parser_recovery_nested_ternary_missing_colon_then_equality_struct.c:12:12

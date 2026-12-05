@@ -124,6 +124,7 @@ static bool pp_include_file_get_lexed_tokens(Preprocessor* pp,
 
     Lexer lexer;
     initLexer(&lexer, file->contents, file->path, pp->enableTrigraphs);
+    lexer.preprocessingNumbers = true;
     TokenBuffer fresh;
     token_buffer_init(&fresh);
     if (!token_buffer_fill_from_lexer(&fresh, &lexer)) {

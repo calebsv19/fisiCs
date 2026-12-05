@@ -292,7 +292,8 @@ static LLVMTypeRef baseType(CodegenContext* ctx, const ParsedType* type) {
         case TYPE_PRIMITIVE:
             return primitiveType(ctx, type);
         case TYPE_ENUM:
-            return makeIntegerType(ctx, 32);
+            return makeIntegerType(ctx, type->isLong || (type->inlineEnumDef &&
+                type->inlineEnumDef->enumDef.representationBits > 32) ? 64 : 32);
         case TYPE_STRUCT:
         case TYPE_UNION:
             return structOrUnionType(ctx, type);

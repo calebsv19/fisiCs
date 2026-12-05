@@ -279,6 +279,18 @@ static TypeInfo typeInfoFromBaseKind(const ParsedType* type, Scope* scope) {
         }
         case TYPE_ENUM: {
             TypeInfo info = makeIntegerType(defaultIntBits(), true, TOKEN_INT);
+            ASTNode* definition = type->inlineEnumDef;
+            if (!definition && scope && type->userTypeName) {
+                Symbol* tag = resolveTagInScopeChain(scope, type->userTypeName);
+                definition = tag ? tag->definition : NULL;
+            }
+            if (definition && definition->type == AST_ENUM_DEFINITION) {
+                info.isSigned = !definition->enumDef.unsignedIntRepresentation;
+                if (definition->enumDef.representationBits > 32) {
+                    info.bitWidth = definition->enumDef.representationBits;
+                    info.primitive = TOKEN_LONG;
+                }
+            }
             info.category = TYPEINFO_ENUM;
             info.tag = TAG_ENUM;
             info.userTypeName = type->userTypeName;
@@ -298,11 +310,11 @@ static TypeInfo typeInfoFromBaseKind(const ParsedType* type, Scope* scope) {
                     info.recordDefinition = tagSym->definition;
                 }
             }
-            info.isComplete = (type->inlineStructOrUnionDef != NULL);
-            if (!info.isComplete && scope && scope->ctx && type->userTypeName) {
-                CCTagKind k = (type->kind == TYPE_STRUCT) ? CC_TAG_STRUCT : CC_TAG_UNION;
-                info.isComplete = cc_tag_is_defined(scope->ctx, k, type->userTypeName);
-            }
+            /* The context-wide layout cache is not a C visibility scope.
+             * A block-local definition must not complete an unrelated tag
+             * after its declaring scope has ended. */
+            info.isComplete = (info.recordDefinition != NULL &&
+                               info.recordDefinition->structDef.fieldCount > 0);
             return info;
         }
         case TYPE_NAMED: {
@@ -771,6 +783,43 @@ static bool typeInfoIsFunctionPointer(const TypeInfo* info) {
     return hasFunction;
 }
 
+/* A pointer to a function-pointer object is an object pointer, even though
+ * its declarator contains a function deeper in the type. Only the immediate
+ * pointee excludes the standard void-pointer conversion. */
+static bool typeInfoPointsDirectlyToFunction(const TypeInfo* info, Scope* scope) {
+    if (!info || !info->originalType || info->pointerDepth != 1) return false;
+    const ParsedType* type = info->originalType;
+    /* Member expressions may retain the typedef spelling after resolution. */
+    for (unsigned depth = 0; depth < 32 && type->kind == TYPE_NAMED &&
+         type->derivationCount == 0 && type->pointerDepth == 0; ++depth) {
+        const ParsedType* resolved = resolveTypedef(type, scope);
+        if (!resolved || resolved == type) break;
+        type = resolved;
+    }
+    if (type->derivationCount == 0)
+        return type->isFunctionPointer && info->pointerDepth == 1;
+    if (type->derivations && type->derivations[0].kind == TYPE_DERIVATION_FUNCTION)
+        return true; /* decayed function designator */
+    ParsedType target = parsedTypePointerTargetType(type);
+    (void)parsedTypeResolvePlainNamedTypedefInScope(&target, scope);
+    bool direct = target.derivationCount > 0 && target.derivations &&
+                  target.derivations[0].kind == TYPE_DERIVATION_FUNCTION;
+    parsedTypeFree(&target);
+    return direct;
+}
+
+/* True when the pointed-to object stores a callback. Resolve its typedef
+ * before inspecting the signature, as address-of can expose either spelling. */
+bool typeInfoPointsToCallbackObject(const TypeInfo* info, Scope* scope) {
+    if (!info || !info->originalType || info->pointerDepth < 2) return false;
+    ParsedType object = parsedTypePointerTargetType(info->originalType);
+    parsedTypeResolvePlainNamedTypedefInScope(&object, scope);
+    TypeInfo objectInfo = typeInfoFromParsedType(&object, scope);
+    bool callback = typeInfoPointsDirectlyToFunction(&objectInfo, scope);
+    parsedTypeFree(&object);
+    return callback;
+}
+
 static bool parsedTypesHaveDistinctRecordDefinitionsShallow(const ParsedType* lhs,
                                                             const ParsedType* rhs,
                                                             Scope* scope) {
@@ -936,7 +985,18 @@ static bool functionPointerTargetsCompatible(const ParsedType* destType,
     return true;
 }
 
-static bool typeInfoIsVoidPointer(const TypeInfo* info) {
+bool callbackObjectTargetsCompatible(const TypeInfo* left, const TypeInfo* right, Scope* scope) {
+    ParsedType lhs = parsedTypePointerTargetType(left->originalType);
+    ParsedType rhs = parsedTypePointerTargetType(right->originalType);
+    parsedTypeResolvePlainNamedTypedefInScope(&lhs, scope);
+    parsedTypeResolvePlainNamedTypedefInScope(&rhs, scope);
+    bool compatible = functionPointerTargetsCompatible(&lhs, &rhs, scope);
+    parsedTypeFree(&lhs);
+    parsedTypeFree(&rhs);
+    return compatible;
+}
+
+bool typeInfoIsVoidPointer(const TypeInfo* info) {
     if (!info || info->category != TYPEINFO_POINTER) return false;
     if (info->pointerDepth != 1) return false;
     if (info->originalType) {
@@ -1022,6 +1082,49 @@ static bool enumPointerTargetsShareDefinitionInScope(const TypeInfo* lhs,
     return sameDefinition;
 }
 
+/* Compare the array layers that the scalar TypeInfo summary cannot represent. */
+static bool pointerArrayShapesAgree(const TypeInfo* lhs, const TypeInfo* rhs, Scope* scope) {
+    if (!lhs->originalType || !rhs->originalType) return true;
+    ParsedType a = parsedTypePointerTargetType(lhs->originalType);
+    ParsedType b = parsedTypePointerTargetType(rhs->originalType);
+    parsedTypeResolvePlainNamedTypedefInScope(&a, scope);
+    parsedTypeResolvePlainNamedTypedefInScope(&b, scope);
+    bool compatible = true;
+    while (parsedTypeIsDirectArray(&a) || parsedTypeIsDirectArray(&b)) {
+        if (!parsedTypeIsDirectArray(&a) || !parsedTypeIsDirectArray(&b)) {
+            compatible = false;
+            break;
+        }
+        const ParsedArrayInfo* x = &a.derivations[0].as.array;
+        const ParsedArrayInfo* y = &b.derivations[0].as.array;
+        if (x->hasConstantSize && y->hasConstantSize && x->constantSize != y->constantSize) {
+            compatible = false;
+            break;
+        }
+        ParsedType nextA = parsedTypeArrayElementType(&a);
+        ParsedType nextB = parsedTypeArrayElementType(&b);
+        parsedTypeFree(&a);
+        parsedTypeFree(&b);
+        a = nextA;
+        b = nextB;
+        parsedTypeResolvePlainNamedTypedefInScope(&a, scope);
+        parsedTypeResolvePlainNamedTypedefInScope(&b, scope);
+    }
+    parsedTypeFree(&a);
+    parsedTypeFree(&b);
+    return compatible;
+}
+
+bool pointerDifferenceTypesCompatible(const TypeInfo* lhs, const TypeInfo* rhs, Scope* scope) {
+    if (lhs->isSigned != rhs->isSigned || lhs->isComplex != rhs->isComplex ||
+        lhs->isImaginary != rhs->isImaginary) {
+        return false;
+    }
+    return !typeInfoPointsDirectlyToFunction(lhs, scope) &&
+           !typeInfoPointsDirectlyToFunction(rhs, scope) &&
+           pointerArrayShapesAgree(lhs, rhs, scope) && typesAreEqual(lhs, rhs);
+}
+
 static bool functionPointerQualifierLoss(const ParsedType* destType, const ParsedType* srcType) {
     if (!destType || !srcType) return false;
     const TypeDerivation* destPtrs[TYPEINFO_MAX_POINTER_DEPTH] = {0};
@@ -1090,8 +1193,8 @@ AssignmentCheckResult canAssignTypesInScope(const TypeInfo* dest,
     if (typeInfoIsPointerLike(dest) && typeInfoIsPointerLike(src)) {
         bool destVoidPtr = typeInfoIsVoidPointer(dest);
         bool srcVoidPtr = typeInfoIsVoidPointer(src);
-        if ((destVoidPtr && !typeInfoIsFunctionPointer(src)) ||
-            (srcVoidPtr && !typeInfoIsFunctionPointer(dest))) {
+        if ((destVoidPtr && !typeInfoPointsDirectlyToFunction(src, scope)) ||
+            (srcVoidPtr && !typeInfoPointsDirectlyToFunction(dest, scope))) {
             PointerQualifier s = { 0 };
             PointerQualifier d = { 0 };
             if (src->pointerDepth > 0) s = src->pointerLevels[0];
@@ -1110,8 +1213,19 @@ AssignmentCheckResult canAssignTypesInScope(const TypeInfo* dest,
             }
             return ASSIGN_OK;
         }
+        /* A function's return type does not make its pointer compatible
+         * with a pointer to an object of that type. Null constants are
+         * handled by the expression-aware caller. */
+        if (typeInfoPointsDirectlyToFunction(dest, scope) !=
+            typeInfoPointsDirectlyToFunction(src, scope)) {
+            debugAssignmentMismatch(dest, src, "object/function pointer mismatch");
+            return ASSIGN_INCOMPATIBLE;
+        }
         if (dest->pointerDepth != src->pointerDepth) {
             debugAssignmentMismatch(dest, src, "pointer depth mismatch");
+            return ASSIGN_INCOMPATIBLE;
+        }
+        if (!pointerArrayShapesAgree(dest, src, scope)) {
             return ASSIGN_INCOMPATIBLE;
         }
         if (functionPointerQualifierLoss(dest->originalType, src->originalType)) {

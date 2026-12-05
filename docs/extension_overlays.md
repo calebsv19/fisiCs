@@ -730,8 +730,16 @@ These are static declared-type checks. A cast to an annotated record type assert
 that interface; the compiler does not prove the pointer's runtime target, bounds,
 active union member or physical interpretation. A record-pointer alias retains
 its declared field contracts. General scalar-pointer dataflow and storage-unit
-inference through an unannotated alias are not guaranteed. Existing narrow legacy
-address/alias assignment checks are not a complete alias analysis.
+inference through an unannotated alias are not guaranteed. For a local pointer with a known concrete-unit target,
+both `*p = value` and `p[0] = value` check that target. A direct reassignment
+updates the pointer, and a saved copy retains its own target. Reads through
+`*p` and literal-zero `p[0]` carry the unit of a directly addressed, named
+scalar through plain pointer copies when the loaded scalar type matches.
+At an if/else join, arms that reach the following statement must agree.
+A trailing return, including one inside a block, ends that arm. An alias
+carried around a loop or backward jump can change pointer storage on a later
+iteration. An indirect write or call that may change that storage discards
+the inferred target.
 
 An annotated array is homogeneous: its element dimension applies to all indices.
 The compiler does not infer per-slot dimensions for an unannotated heterogeneous

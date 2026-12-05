@@ -1,3 +1,4 @@
 Diagnostics:
-Error at (132251:5): Control reaches end of non-void function 'main'
-   Spelling: virtual_ir_include_parser_recovery_if_missing_lparen_diag_text_current_semantic_only.h:132251:5
+Error: expected ';' after expression at virtual_ir_include_parser_recovery_if_missing_lparen_diag_text_current_semantic_only.h:132253 (got ')')
+Error: expected '(' after 'if' at line 132253
+Error: invalid statement inside block at line 132253

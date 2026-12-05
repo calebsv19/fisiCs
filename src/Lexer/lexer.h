@@ -23,6 +23,7 @@ typedef struct {
     int* rawColumnMap;      // translated position -> original physical column
     char* ownedSource;   // translated buffer (trigraph/digraph), owned if non-NULL
     bool enableTrigraphs;
+    bool preprocessingNumbers; // Defer underscored pp-numbers until after expansion.
 } Lexer;
 
 // Function declarations

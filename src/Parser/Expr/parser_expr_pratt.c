@@ -672,7 +672,27 @@ ASTNode* parseFunctionCallPratt(Parser* parser, ASTNode* callee) {
                 }
             } else if (isBuiltinVaArg && argCount == 1 &&
                        parserLooksLikeTypeDeclarationAt(parser, PARSER_TYPE_DECL_SITE_BUILTIN_VA_ARG)) {
-                ParsedType ty = parseType(parser);
+                /* va_arg takes a complete type-name, including an abstract
+                 * pointer/array/function declarator, not just specifiers. */
+                ParsedType ty = parseTypeCtx(parser, TYPECTX_TypeNameSpecifiers);
+                ParsedDeclarator decl;
+                if (ty.kind == TYPE_INVALID ||
+                    !parserParseDeclarator(parser, &ty, false, false, false, &decl)) {
+                    parsedTypeFree(&ty);
+                    printParseError("Invalid type-name in va_arg", parser);
+                    free(argList);
+                    return NULL;
+                }
+                parsedTypeFree(&ty);
+                if (decl.identifier) {
+                    parserDeclaratorDestroy(&decl);
+                    printParseError("va_arg requires an abstract type-name", parser);
+                    free(argList);
+                    return NULL;
+                }
+                ty = decl.type;
+                memset(&decl.type, 0, sizeof(decl.type));
+                parserDeclaratorDestroy(&decl);
                 arg = createParsedTypeNode(ty);
             } else {
                 arg = parseExpressionPratt(parser, 0);
@@ -696,7 +716,10 @@ ASTNode* parseFunctionCallPratt(Parser* parser, ASTNode* callee) {
 
             if (parser->currentToken.type == TOKEN_COMMA) {
                 advance(parser);
-                if (parser->currentToken.type == TOKEN_RPAREN) break;
+                if (parser->currentToken.type == TOKEN_RPAREN) {
+                    printParseError("Expected argument after ',' in function call", parser);
+                    break;
+                }
             } else {
                 break;
             }

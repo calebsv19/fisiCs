@@ -17,9 +17,21 @@
         "define i32 @wave63_initializer_tail_function"
       ],
       "standard": "c99",
-      "tags": ["codegen-ir", "negative", "parser-recovery", "for-header", "initializer", "incomplete-binary", "semantic-hard-error", "no-tail-lowering", "compile-only", "wave63"],
+      "tags": [
+        "codegen-ir",
+        "negative",
+        "parser-recovery",
+        "for-header",
+        "initializer",
+        "incomplete-binary",
+        "semantic-hard-error",
+        "no-tail-lowering",
+        "compile-only",
+        "wave63"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "13__probe_wave63_for_condition_incomplete_binary_no_tail_lowering",
@@ -35,9 +47,21 @@
         "define i32 @wave63_condition_tail_function"
       ],
       "standard": "c99",
-      "tags": ["codegen-ir", "negative", "parser-recovery", "for-header", "condition", "incomplete-binary", "semantic-hard-error", "no-tail-lowering", "compile-only", "wave63"],
+      "tags": [
+        "codegen-ir",
+        "negative",
+        "parser-recovery",
+        "for-header",
+        "condition",
+        "incomplete-binary",
+        "semantic-hard-error",
+        "no-tail-lowering",
+        "compile-only",
+        "wave63"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "13__probe_wave63_for_increment_incomplete_binary_no_tail_lowering",
@@ -65,7 +89,8 @@
         "wave63"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "capture_frontend_diag": true
     },
     {
       "id": "13__probe_wave63_for_header_clean_tail_lowering_companion",
@@ -78,7 +103,14 @@
         "define i32 @wave63_clean_tail_function"
       ],
       "standard": "c99",
-      "tags": ["codegen-ir", "for-header", "no-tail-lowering", "non-vacuous-control", "compile-only", "wave63"],
+      "tags": [
+        "codegen-ir",
+        "for-header",
+        "no-tail-lowering",
+        "non-vacuous-control",
+        "compile-only",
+        "wave63"
+      ],
       "requires": [],
       "status": "ok"
     }

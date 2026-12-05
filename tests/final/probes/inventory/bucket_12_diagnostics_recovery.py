@@ -890,17 +890,21 @@ DIAG_JSON_PROBES = [
         probe_id='12__probe_diagjson_line_directive_mixed_ternary_missing_colon_parser_presence_followup',
         source=PROBE_DIR.parent / 'cases/12__line_directive_mixed_ternary_missing_colon_then_type_mismatch_diag_text_semantic_followup.c',
         note='line-remapped mixed ternary recovery should preserve parser diagnostics JSON presence under remapped line',
-        expected_codes=[1000, 1001],
-        expected_line=9402,
-        expected_has_file=True,
+        allowed_exit_codes=(1,),
+        expected_diagnostics=[
+            DiagnosticExpectation(code=1000, line=9402, column=19, has_file=True, stage='parse'),
+            DiagnosticExpectation(code=2000, line=9405, column=5, has_file=True, stage='semantic'),
+        ],
     ),
     DiagnosticJsonProbe(
         probe_id='12__probe_diagjson_line_directive_include_mixed_ternary_missing_colon_parser_presence_followup',
         source=PROBE_DIR.parent / 'cases/12__line_directive_include_mixed_ternary_missing_colon_then_type_mismatch_diag_text_semantic_followup.c',
         note='include #line mixed ternary recovery should preserve parser diagnostics JSON presence under remapped line',
-        expected_codes=[1000, 1001],
-        expected_line=9412,
-        expected_has_file=True,
+        allowed_exit_codes=(1,),
+        expected_diagnostics=[
+            DiagnosticExpectation(code=1000, line=9412, column=19, has_file=True, stage='parse'),
+            DiagnosticExpectation(code=2000, line=9415, column=5, has_file=True, stage='semantic'),
+        ],
     ),
     DiagnosticJsonProbe(
         probe_id='12__probe_diagjson_line_directive_mixed_while_missing_lparen_parser_presence_followup',

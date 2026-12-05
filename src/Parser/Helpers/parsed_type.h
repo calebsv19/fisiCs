@@ -62,7 +62,8 @@ typedef enum {
 } TypeKind;
 
 typedef enum {
-    TYPECTX_Strict,          // casts, sizeof(type), compound literals
+    TYPECTX_Strict,          // casts, sizeof(type)
+    TYPECTX_TypeNameSpecifiers, // strict base; abstract declarator owns pointers
     TYPECTX_Declaration      // variable/parameter/field declarations
 } TypeContext;
 

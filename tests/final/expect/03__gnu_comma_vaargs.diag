@@ -1,5 +1,2 @@
 Diagnostics:
-tests/final/cases/03__gnu_comma_vaargs.c:3:9: error: GNU ', ##__VA_ARGS__' extension is not supported
-Error: preprocessing failed
-tests/final/cases/03__gnu_comma_vaargs.c:3:9: error: GNU ', ##__VA_ARGS__' extension is not supported
-tests/final/cases/03__gnu_comma_vaargs.c:3:9: error: GNU ', ##__VA_ARGS__' extension is not supported
+Semantic analysis: no issues found.

@@ -46,7 +46,6 @@
       "expects": [
         "expect/15__diagjson__corpus_external_macro_chain_reject.diagjson"
       ],
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -55,7 +54,8 @@
         "diagjson"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "15__diagjson__corpus_external_macro_guard_reject",
@@ -64,7 +64,6 @@
       "expects": [
         "expect/15__diagjson__corpus_external_macro_guard_reject.diagjson"
       ],
-      "allow_nonzero_exit": true,
       "tags": [
         "torture",
         "negative",
@@ -73,7 +72,8 @@
         "diagjson"
       ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     }
   ]
 }

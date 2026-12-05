@@ -12,7 +12,15 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "diag", "parser-recovery", "declarator", "semantic-followup", "wave35", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "parser-recovery",
+        "declarator",
+        "semantic-followup",
+        "wave35",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -24,7 +32,15 @@
         "expect/12__diagjson__wave35_nested_declarator_then_undeclared_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "diagjson", "parser-recovery", "declarator", "semantic-followup", "wave35", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "parser-recovery",
+        "declarator",
+        "semantic-followup",
+        "wave35",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -37,9 +53,19 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "macro", "diag", "parser-recovery", "statement", "semantic-followup", "wave35", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "macro",
+        "diag",
+        "parser-recovery",
+        "statement",
+        "semantic-followup",
+        "wave35",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__diagjson__wave35_macro_bad_statement_then_undeclared_followup_current",
@@ -49,9 +75,19 @@
         "expect/12__diagjson__wave35_macro_bad_statement_then_undeclared_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "macro", "diagjson", "parser-recovery", "statement", "semantic-followup", "wave35", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "macro",
+        "diagjson",
+        "parser-recovery",
+        "statement",
+        "semantic-followup",
+        "wave35",
+        "current-threshold"
+      ],
       "requires": [],
-      "status": "ok"
+      "status": "ok",
+      "expect_compile_exit": 1
     },
     {
       "id": "12__diag__wave35_multi_error_order_then_type_followup_current",
@@ -62,7 +98,15 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "diag", "multi-error", "ordering", "semantic-followup", "wave35", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diag",
+        "multi-error",
+        "ordering",
+        "semantic-followup",
+        "wave35",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -74,7 +118,15 @@
         "expect/12__diagjson__wave35_multi_error_order_then_type_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "diagjson", "multi-error", "ordering", "semantic-followup", "wave35", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "diagjson",
+        "multi-error",
+        "ordering",
+        "semantic-followup",
+        "wave35",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -87,7 +139,16 @@
       ],
       "capture_frontend_diag": true,
       "standard": "c99",
-      "tags": ["line-directive", "include", "diag", "parser-recovery", "declarator", "semantic-followup", "wave35", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "include",
+        "diag",
+        "parser-recovery",
+        "declarator",
+        "semantic-followup",
+        "wave35",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     },
@@ -99,7 +160,16 @@
         "expect/12__diagjson__wave35_include_line_declarator_then_followup_current.diagjson"
       ],
       "standard": "c99",
-      "tags": ["line-directive", "include", "diagjson", "parser-recovery", "declarator", "semantic-followup", "wave35", "current-threshold"],
+      "tags": [
+        "line-directive",
+        "include",
+        "diagjson",
+        "parser-recovery",
+        "declarator",
+        "semantic-followup",
+        "wave35",
+        "current-threshold"
+      ],
       "requires": [],
       "status": "ok"
     }

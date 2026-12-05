@@ -313,7 +313,9 @@ LLVMValueRef buildArrayElementPointer(CodegenContext* ctx,
     LLVMTypeRef i64Type = LLVMInt64TypeInContext(ctx->llvmContext);
     LLVMValueRef idx64 = index;
     LLVMTypeRef idxType = LLVMTypeOf(idx64);
-    if (!idxType || LLVMGetTypeKind(idxType) != LLVMIntegerTypeKind || LLVMGetIntTypeWidth(idxType) < 64) {
+    if (idxType == LLVMInt1TypeInContext(ctx->llvmContext)) {
+        idx64 = LLVMBuildZExt(ctx->builder, idx64, i64Type, "array.bool.idx64");
+    } else if (!idxType || LLVMGetTypeKind(idxType) != LLVMIntegerTypeKind || LLVMGetIntTypeWidth(idxType) < 64) {
         idx64 = LLVMBuildSExt(ctx->builder, idx64, i64Type, "array.idx64");
     }
 

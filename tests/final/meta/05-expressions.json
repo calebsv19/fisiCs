@@ -295,6 +295,302 @@
         "unsupported"
       ],
       "requires": [],
+      "status": "ok",
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "05__runtime_cast_function_pointer_return",
+      "bucket": "expressions",
+      "input": "cases/05__runtime_cast_function_pointer_return.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c99",
+      "tags": [
+        "runtime",
+        "cast",
+        "function-pointer",
+        "pointer-return"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__runtime_object_size_unevaluated",
+      "bucket": "expressions",
+      "input": "cases/05__runtime_object_size_unevaluated.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "consumer-regression",
+        "pointer-array",
+        "builtin"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "05__runtime_array_offset_unsigned_chain",
+      "bucket": "expressions",
+      "input": "cases/05__runtime_array_offset_unsigned_chain.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "consumer-regression",
+        "pointer-array",
+        "builtin"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "05__runtime_fortified_array_remove_append",
+      "bucket": "expressions",
+      "input": "cases/05__runtime_fortified_array_remove_append.c",
+      "expects": [],
+      "standard": "c11",
+      "tags": [
+        "consumer-regression",
+        "pointer-array",
+        "builtin"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc"
+    },
+    {
+      "id": "05__runtime_nested_unsigned_cast",
+      "bucket": "expressions",
+      "input": "cases/05__runtime_nested_unsigned_cast.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c99",
+      "tags": [
+        "runtime",
+        "consumer-regression",
+        "cast",
+        "typedef",
+        "signedness"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__runtime_unsigned_simple_assignment",
+      "bucket": "expressions",
+      "input": "cases/05__runtime_unsigned_simple_assignment.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "cc",
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "unsigned",
+        "assignment",
+        "conversion"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__runtime_nested_mixed_integer",
+      "bucket": "expressions",
+      "input": "cases/05__runtime_nested_mixed_integer.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c11",
+      "tags": [
+        "runtime",
+        "integer-conversion"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__runtime_function_null_assignment",
+      "bucket": "expressions",
+      "input": "cases/05__runtime_function_null_assignment.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "function-pointer"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_nonzero_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_nonzero_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_stored_void_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_stored_void_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_object_zero_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_object_zero_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_qualified_void_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_qualified_void_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_incompatible_function_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_incompatible_function_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_runtime_integer_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_runtime_integer_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_void_double_pointer_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_void_double_pointer_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_nested_void_cast_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_nested_void_cast_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_comma_void_cast_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_comma_void_cast_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "null-pointer",
+        "reject"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "05__function_null_reverse_object_reject",
+      "bucket": "expressions",
+      "input": "cases/05__function_null_reverse_object_reject.c",
+      "expects": [],
+      "expect_compile_exit": 1,
+      "standard": "c11",
+      "tags": [
+        "assignment",
+        "function-pointer",
+        "reject"
+      ],
+      "requires": [],
       "status": "ok"
     }
   ]

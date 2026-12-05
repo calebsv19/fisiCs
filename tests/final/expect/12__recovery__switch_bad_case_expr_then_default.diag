@@ -1,5 +1,2 @@
 Diagnostics:
-Error at (4:15): Operator '+' requires arithmetic operands
-   Spelling: tests/final/cases/12__recovery__switch_bad_case_expr_then_default.c:4:15
-Error at (4:15): Case label is not an integer constant expression
-   Spelling: tests/final/cases/12__recovery__switch_bad_case_expr_then_default.c:4:15
+Error: Unexpected token at start of expression at tests/final/cases/12__recovery__switch_bad_case_expr_then_default.c:4 (got ')')
