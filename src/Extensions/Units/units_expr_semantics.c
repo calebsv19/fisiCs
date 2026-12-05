@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #include "Extensions/Units/units_expr_semantics.h"
+#include "Extensions/Units/units_store_flow.h"
 
 #include "AST/ast_node.h"
 #include "Compiler/compiler_context.h"
@@ -736,6 +737,36 @@ static bool fill_units_from_lvalue_annotation(CompilerContext* ctx,
     return true;
 }
 
+/* Recover a unit for a direct scalar store only when every incoming path
+ * agrees and the pointer object's address has never been taken. */
+static const FisicsUnitsAnnotation* joined_store_target(CompilerContext* ctx, ASTNode* store) {
+    ASTNode* lhs = store->assignment.target;
+    if (!lhs || !s_units_current_function) return NULL;
+    ASTNode* pointer = NULL;
+    if (lhs->type == AST_ARRAY_ACCESS) {
+        long long index;
+        if (!lhs->arrayAccess.index || lhs->arrayAccess.index->type != AST_NUMBER_LITERAL ||
+            !constEvalInteger(lhs->arrayAccess.index,s_units_root_scope,&index,false) || index != 0) return NULL;
+        pointer = lhs->arrayAccess.array;
+    } else if (lhs->type == AST_POINTER_DEREFERENCE) pointer = lhs->pointerDeref.pointer;
+    else if (lhs->type == AST_UNARY_EXPRESSION && lhs->expr.op && !strcmp(lhs->expr.op,"*"))
+        pointer = lhs->expr.left;
+    if (!pointer || pointer->type != AST_IDENTIFIER) return NULL;
+    UnitsPointerAlias* alias = find_units_pointer_alias(fisics_units_lookup_origin(ctx,pointer));
+    if (!alias || !alias->mayChange || alias->escaped || alias->addressTaken) return NULL;
+    const FisicsUnitsAnnotation* ann = fisics_units_store_flow(ctx,s_units_root_scope,
+        s_units_current_function->functionDef.body,store,alias->declaration);
+    if (!units_annotation_is_concrete(ann)) return NULL;
+    const ParsedType* original = astVarDeclTypeAt(ann->node,ann->declaratorIndex);
+    const ParsedType* access = lookup_bound_units_parsed_type(ctx,lhs);
+    if (!access || !original) return NULL;
+    TypeInfo a = typeInfoFromParsedType(original,s_units_root_scope);
+    TypeInfo b = typeInfoFromParsedType(access,s_units_root_scope);
+    return (a.category == TYPEINFO_INTEGER || a.category == TYPEINFO_FLOAT) &&
+           a.category == b.category && a.primitive == b.primitive && a.bitWidth == b.bitWidth &&
+           a.isSigned == b.isSigned && a.isComplex == b.isComplex && a.isImaginary == b.isImaginary ? ann : NULL;
+}
+
 static void maybe_record_assignment_result(CompilerContext* ctx, ASTNode* node) {
     if (!ctx || !node || node->type != AST_ASSIGNMENT) return;
     if (!node->assignment.op) return;
@@ -756,6 +787,14 @@ static void maybe_record_assignment_result(CompilerContext* ctx, ASTNode* node) 
                                                        &targetDim,
                                                        &targetUnit,
                                                        &targetUnitResolved);
+    }
+    if (!haveTarget) {
+        const FisicsUnitsAnnotation* joined = joined_store_target(ctx,node);
+        if (joined) {
+            haveTarget = targetUnitResolved = true;
+            targetDim = joined->dim;
+            targetUnit = joined->unitDef;
+        }
     }
     if (!haveTarget ||
         !lookup_resolved_expr_metadata(ctx, node->assignment.value, &valueDim, &valueUnit, &valueUnitResolved)) {

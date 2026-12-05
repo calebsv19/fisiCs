@@ -1,0 +1,583 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "torture-differential",
+  "tests": [
+    {
+      "id": "15__units_join_break_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [
+        "expect/15__units_join_store.diagjson"
+      ],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__units_join_break_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_twice.stdout"
+    },
+    {
+      "id": "15__units_join_continue_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [
+        "expect/15__units_join_store.diagjson"
+      ],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__units_join_continue_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_twice.stdout"
+    },
+    {
+      "id": "15__units_join_do_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [
+        "expect/15__units_join_store.diagjson"
+      ],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__units_join_do_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_twice.stdout"
+    },
+    {
+      "id": "15__units_join_switch_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [
+        "expect/15__units_join_store.diagjson"
+      ],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__units_join_switch_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_twice.stdout"
+    },
+    {
+      "id": "15__units_join_fallthrough_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [
+        "expect/15__units_join_fallthrough.diagjson"
+      ],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__units_join_fallthrough_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_twice.stdout"
+    },
+    {
+      "id": "15__units_join_goto_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=6",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [
+        "expect/15__units_join_store.diagjson"
+      ],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__units_join_goto_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=6",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=6",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__pointer_investigation_foot_twice.stdout"
+    },
+    {
+      "id": "15__units_join_zero_trip_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_metre.stdout"
+    },
+    {
+      "id": "15__units_join_zero_trip_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_foot.stdout"
+    },
+    {
+      "id": "15__units_join_no_default_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=8",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=8",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_metre.stdout"
+    },
+    {
+      "id": "15__units_join_no_default_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=8",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=8",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_foot.stdout"
+    },
+    {
+      "id": "15__units_join_goto_split_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=9",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=9",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_metre.stdout"
+    },
+    {
+      "id": "15__units_join_goto_split_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=9",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=9",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_foot.stdout"
+    },
+    {
+      "id": "15__units_join_early_break_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=10",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=10",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_metre.stdout"
+    },
+    {
+      "id": "15__units_join_early_break_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=10",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=10",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_foot.stdout"
+    },
+    {
+      "id": "15__units_join_skipped_iteration_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=11",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=11",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_metre.stdout"
+    },
+    {
+      "id": "15__units_join_skipped_iteration_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=11",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=11",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_foot.stdout"
+    },
+    {
+      "id": "15__units_join_switch_split_metre",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=12",
+        "-DWANT_FOOT=0"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=12",
+        "-DWANT_FOOT=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_metre.stdout"
+    },
+    {
+      "id": "15__units_join_switch_split_foot",
+      "bucket": "torture-differential",
+      "input": "cases/15__units_store_flow.c",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=12",
+        "-DWANT_FOOT=1"
+      ],
+      "expects": [],
+      "tags": [
+        "units-join"
+      ],
+      "requires": [],
+      "status": "ok",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=12",
+        "-DWANT_FOOT=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__units_join_split_foot.stdout"
+    }
+  ]
+}

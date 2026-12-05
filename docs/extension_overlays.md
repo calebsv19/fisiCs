@@ -739,7 +739,10 @@ At an if/else join, arms that reach the following statement must agree.
 A trailing return, including one inside a block, ends that arm. An alias
 carried around a loop or backward jump can change pointer storage on a later
 iteration. An indirect write or call that may change that storage discards
-the inferred target.
+the inferred target. For a direct scalar store after a loop, switch or label,
+the compiler can also recover a target when every reachable path assigns the
+same unescaped pointer to the same annotated scalar. Mixed targets, unsupported
+control expressions and paths beyond the analysis budget stay unknown.
 
 An annotated array is homogeneous: its element dimension applies to all indices.
 The compiler does not infer per-slot dimensions for an unannotated heterogeneous
