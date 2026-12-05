@@ -1,12 +1,12 @@
 {
   "summary": {
-    "total_probes": 3617,
-    "total_final_tests": 5023,
-    "promoted": 3595,
+    "total_probes": 3672,
+    "total_final_tests": 5685,
+    "promoted": 3650,
     "probe_only": 22,
     "missing_promotion_candidate": 0,
     "promoted_match_kinds": {
-      "explicit-id": 512,
+      "explicit-id": 567,
       "id": 1508,
       "path": 1573,
       "stem": 2
@@ -88,7 +88,7 @@
       },
       {
         "bucket": "12",
-        "promoted": 247,
+        "promoted": 293,
         "probe_only": 0,
         "missing_promotion_candidate": 0
       },
@@ -106,7 +106,7 @@
       },
       {
         "bucket": "15",
-        "promoted": 644,
+        "promoted": 653,
         "probe_only": 21,
         "missing_promotion_candidate": 0
       }
@@ -120,13 +120,13 @@
       },
       {
         "family": "diagnostic-json",
-        "promoted": 906,
+        "promoted": 935,
         "probe_only": 0,
         "missing_promotion_candidate": 0
       },
       {
         "family": "runtime",
-        "promoted": 1896,
+        "promoted": 1922,
         "probe_only": 8,
         "missing_promotion_candidate": 0
       }
@@ -28095,6 +28095,14 @@
         "classification": "inventory-only"
       },
       {
+        "path": "probes/diagnostics/15__storage_units_caller.c",
+        "classification": "stable-only"
+      },
+      {
+        "path": "probes/diagnostics/15__storage_units_provider.c",
+        "classification": "stable-only"
+      },
+      {
         "path": "probes/runtime/03__probe_wave42_has_include_defined_runtime.c",
         "classification": "stable-only"
       },
@@ -30814,7 +30822,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "diagnostics JSON should preserve #line remapped location for macro-formed semantic diagnostics",
+      "note": "The malformed macro expression is diagnosed at its remapped invocation.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via id",
@@ -37109,7 +37117,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "strict macro provenance: GNU comma vaargs rejection should report the #line-remapped macro call site",
+      "note": "GNU comma elision is accepted with remapped source provenance and no diagnostic",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via id",
@@ -37873,7 +37881,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "strict macro provenance: diagnostics JSON should preserve #line-remapped GNU comma vaargs call-site location",
+      "note": "GNU comma elision emits an empty diagnostic JSON after line remapping",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via path",
@@ -107923,6 +107931,664 @@
     },
     {
       "family": "diagnostic-json",
+      "probe_id": "12__paired_callback_declarator_argument_delimiter_primary_record",
+      "bucket": "12",
+      "source": "cases/12__paired_callback_declarator.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Required atomic diagnostic for the paired stable rejection.",
+      "promoted_test_id": "12__paired_callback_declarator_argument_delimiter",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__paired_callback_declarator_argument_delimiter",
+          "manifest": "12-diagnostics-recovery-paired-boundaries.json",
+          "input": "cases/12__paired_callback_declarator.c",
+          "inputs": [],
+          "tags": [
+            "paired-boundaries",
+            "_callback_declarator"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_callback_declarator_initializer_separator_primary_record",
+      "bucket": "12",
+      "source": "cases/12__paired_callback_declarator.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Required atomic diagnostic for the paired stable rejection.",
+      "promoted_test_id": "12__paired_callback_declarator_initializer_separator",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__paired_callback_declarator_initializer_separator",
+          "manifest": "12-diagnostics-recovery-paired-boundaries.json",
+          "input": "cases/12__paired_callback_declarator.c",
+          "inputs": [],
+          "tags": [
+            "paired-boundaries",
+            "_callback_declarator"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_control_grammar_case_delimiter_primary_record",
+      "bucket": "12",
+      "source": "cases/12__paired_control_grammar.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Required atomic diagnostic for the paired stable rejection.",
+      "promoted_test_id": "12__paired_control_grammar_case_delimiter",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__paired_control_grammar_case_delimiter",
+          "manifest": "12-diagnostics-recovery-paired-boundaries.json",
+          "input": "cases/12__paired_control_grammar.c",
+          "inputs": [],
+          "tags": [
+            "paired-boundaries",
+            "_control_grammar"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_control_grammar_duplicate_case_primary_record",
+      "bucket": "12",
+      "source": "cases/12__paired_control_grammar.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Required atomic diagnostic for the paired stable rejection.",
+      "promoted_test_id": "12__paired_control_grammar_duplicate_case",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__paired_control_grammar_duplicate_case",
+          "manifest": "12-diagnostics-recovery-paired-boundaries.json",
+          "input": "cases/12__paired_control_grammar.c",
+          "inputs": [],
+          "tags": [
+            "paired-boundaries",
+            "_control_grammar"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_callback_row_decay",
+      "bucket": "12",
+      "source": "cases/12__paired_callback_declarator.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Invalid branch adjacent to a stable executable control.",
+      "promoted_test_id": "11__reject_callback_row_decay",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "11__reject_callback_row_decay",
+          "manifest": "11-functions-calls-campaign-repairs.json",
+          "input": "cases/12__paired_callback_declarator.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_callback_subscript",
+      "bucket": "12",
+      "source": "cases/12__paired_callback_declarator.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Invalid branch adjacent to a stable executable control.",
+      "promoted_test_id": "11__reject_callback_subscript",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "11__reject_callback_subscript",
+          "manifest": "11-functions-calls-campaign-repairs.json",
+          "input": "cases/12__paired_callback_declarator.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_do_while",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_do_while.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "12__reject_do_while_delimiter",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__reject_do_while_delimiter",
+          "manifest": "12-diagnostics-recovery-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_do_while.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_duplicate_macro_parameter",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_duplicate_macro_parameter.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "03__reject_duplicate_macro_formal",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "03__reject_duplicate_macro_formal",
+          "manifest": "03-preprocessor-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_duplicate_macro_parameter.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_duplicated_member_location",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_duplicated_member_location.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "04__reject_duplicate_member_location",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "04__reject_duplicate_member_location",
+          "manifest": "04-declarations-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_duplicated_member_location.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_invalid_paste",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_invalid_paste.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "03__reject_invalid_paste",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "03__reject_invalid_paste",
+          "manifest": "03-preprocessor-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_invalid_paste.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_invalid_stringize",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_invalid_stringize.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "03__reject_invalid_stringize",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "03__reject_invalid_stringize",
+          "manifest": "03-preprocessor-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_invalid_stringize.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_member_selector",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_member_selector.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "12__reject_numeric_member",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__reject_numeric_member",
+          "manifest": "12-diagnostics-recovery-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_member_selector.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_negative_extent",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_negative_extent.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "08__reject_constant_negative_bound",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "08__reject_constant_negative_bound",
+          "manifest": "08-initializers-layout-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_negative_extent.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_nested_array_bound",
+      "bucket": "12",
+      "source": "cases/12__paired_typedef_initializers.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Invalid branch adjacent to a stable executable control.",
+      "promoted_test_id": "08__reject_nested_designator_index_bound",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "08__reject_nested_designator_index_bound",
+          "manifest": "08-initializers-layout-campaign-repairs.json",
+          "input": "cases/12__paired_typedef_initializers.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_nested_designator",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_nested_designator.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "08__reject_nested_designator",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "08__reject_nested_designator",
+          "manifest": "08-initializers-layout-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_nested_designator.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_pointer_difference",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_pointer_difference.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "07__reject_pointer_difference_base",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__reject_pointer_difference_base",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_pointer_difference.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_row_extent",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_row_extent.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "07__reject_row_extent",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__reject_row_extent",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_row_extent.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_row_parameter",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_row_parameter.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "07__reject_row_parameter",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__reject_row_parameter",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_row_parameter.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_subscript",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_subscript.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "07__reject_pointer_subscript_double",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__reject_pointer_subscript_double",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_subscript.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_trailing_call_comma",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_trailing_call_comma.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "11__reject_trailing_call_comma",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "11__reject_trailing_call_comma",
+          "manifest": "11-functions-calls-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_trailing_call_comma.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_frontier_void_object",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_void_object.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Strict constraint and location witness with a separately executable repaired neighbor.",
+      "promoted_test_id": "04__reject_void_object",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "04__reject_void_object",
+          "manifest": "04-declarations-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_void_object.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_typedef_initializers_address_bitfield_primary_record",
+      "bucket": "12",
+      "source": "cases/12__paired_typedef_initializers.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Required atomic diagnostic for the paired stable rejection.",
+      "promoted_test_id": "12__paired_typedef_initializers_address_bitfield",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__paired_typedef_initializers_address_bitfield",
+          "manifest": "12-diagnostics-recovery-paired-boundaries.json",
+          "input": "cases/12__paired_typedef_initializers.c",
+          "inputs": [],
+          "tags": [
+            "paired-boundaries",
+            "_typedef_initializers"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_typedef_initializers_assign_array_primary_record",
+      "bucket": "12",
+      "source": "cases/12__paired_typedef_initializers.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Required atomic diagnostic for the paired stable rejection.",
+      "promoted_test_id": "12__paired_typedef_initializers_assign_array",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__paired_typedef_initializers_assign_array",
+          "manifest": "12-diagnostics-recovery-paired-boundaries.json",
+          "input": "cases/12__paired_typedef_initializers.c",
+          "inputs": [],
+          "tags": [
+            "paired-boundaries",
+            "_typedef_initializers"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_typedef_initializers_designator_delimiter_primary_record",
+      "bucket": "12",
+      "source": "cases/12__paired_typedef_initializers.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Required atomic diagnostic for the paired stable rejection.",
+      "promoted_test_id": "12__paired_typedef_initializers_designator_delimiter",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__paired_typedef_initializers_designator_delimiter",
+          "manifest": "12-diagnostics-recovery-paired-boundaries.json",
+          "input": "cases/12__paired_typedef_initializers.c",
+          "inputs": [],
+          "tags": [
+            "paired-boundaries",
+            "_typedef_initializers"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "12__paired_typedef_initializers_sizeof_bitfield_primary_record",
+      "bucket": "12",
+      "source": "cases/12__paired_typedef_initializers.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Required atomic diagnostic for the paired stable rejection.",
+      "promoted_test_id": "12__paired_typedef_initializers_sizeof_bitfield",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__paired_typedef_initializers_sizeof_bitfield",
+          "manifest": "12-diagnostics-recovery-paired-boundaries.json",
+          "input": "cases/12__paired_typedef_initializers.c",
+          "inputs": [],
+          "tags": [
+            "paired-boundaries",
+            "_typedef_initializers"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
       "probe_id": "12__probe_diagjson_bad_array_declarator_then_undeclared_followup",
       "bucket": "12",
       "source": "probes/diagnostics/12__probe_bad_array_declarator_then_undeclared_followup.c",
@@ -113398,6 +114064,552 @@
     },
     {
       "family": "runtime",
+      "probe_id": "12__paired_bool_index_direct",
+      "bucket": "12",
+      "source": "probes/runtime/12__paired_bool_index.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "A _Bool index selects offset zero or one.",
+      "promoted_test_id": "07__runtime_bool_index_direct",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__runtime_bool_index_direct",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/runtime/12__paired_bool_index.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_bool_index_promoted",
+      "bucket": "12",
+      "source": "probes/runtime/12__paired_bool_index.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Explicit integer promotion of the same index.",
+      "promoted_test_id": "07__runtime_bool_index_promoted",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__runtime_bool_index_promoted",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/runtime/12__paired_bool_index.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_do_while",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_do_while.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "12__runtime_do_while_delimiter",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__runtime_do_while_delimiter",
+          "manifest": "12-diagnostics-recovery-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_do_while.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_duplicate_macro_parameter",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_duplicate_macro_parameter.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "03__runtime_distinct_macro_formals",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "03__runtime_distinct_macro_formals",
+          "manifest": "03-preprocessor-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_duplicate_macro_parameter.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_duplicated_member_location",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_duplicated_member_location.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "04__runtime_distinct_member",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "04__runtime_distinct_member",
+          "manifest": "04-declarations-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_duplicated_member_location.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_invalid_paste",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_invalid_paste.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "03__runtime_valid_paste",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "03__runtime_valid_paste",
+          "manifest": "03-preprocessor-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_invalid_paste.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_invalid_stringize",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_invalid_stringize.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "03__runtime_valid_stringize",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "03__runtime_valid_stringize",
+          "manifest": "03-preprocessor-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_invalid_stringize.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_member_selector",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_member_selector.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "12__runtime_named_member",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "12__runtime_named_member",
+          "manifest": "12-diagnostics-recovery-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_member_selector.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_negative_extent",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_negative_extent.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "08__runtime_constant_positive_bound",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "08__runtime_constant_positive_bound",
+          "manifest": "08-initializers-layout-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_negative_extent.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_nested_designator",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_nested_designator.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "08__runtime_nested_designator_checked",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "08__runtime_nested_designator_checked",
+          "manifest": "08-initializers-layout-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_nested_designator.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_pointer_difference",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_pointer_difference.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "07__runtime_compatible_pointer_difference",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__runtime_compatible_pointer_difference",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_pointer_difference.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_row_extent",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_row_extent.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "07__runtime_row_extent",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__runtime_row_extent",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_row_extent.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_row_parameter",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_row_parameter.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "07__runtime_row_parameter",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__runtime_row_parameter",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_row_parameter.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_subscript",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_subscript.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "07__runtime_pointer_subscript",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__runtime_pointer_subscript",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_subscript.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_trailing_call_comma",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_trailing_call_comma.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "11__runtime_initializer_trailing_comma",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "11__runtime_initializer_trailing_comma",
+          "manifest": "11-functions-calls-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_trailing_call_comma.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_frontier_control_void_object",
+      "bucket": "12",
+      "source": "probes/diagnostics/12__paired_frontier_void_object.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Passing threshold for the corresponding strict frontier.",
+      "promoted_test_id": "04__runtime_valid_object",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "04__runtime_valid_object",
+          "manifest": "04-declarations-campaign-repairs.json",
+          "input": "probes/diagnostics/12__paired_frontier_void_object.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_reversed_subscript_conventional",
+      "bucket": "12",
+      "source": "probes/runtime/12__paired_reversed_subscript.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "The same row in conventional operand order.",
+      "promoted_test_id": "07__runtime_conventional_row",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__runtime_conventional_row",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/runtime/12__paired_reversed_subscript.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_reversed_subscript_reversed",
+      "bucket": "12",
+      "source": "probes/runtime/12__paired_reversed_subscript.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "An integer can be the first operand of subscripting.",
+      "promoted_test_id": "07__runtime_reversed_row",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "07__runtime_reversed_row",
+          "manifest": "07-types-conversions-campaign-repairs.json",
+          "input": "probes/runtime/12__paired_reversed_subscript.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_static_address_offset_base",
+      "bucket": "12",
+      "source": "probes/runtime/12__paired_static_address_offset.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Initialize the same pointer with its array base.",
+      "promoted_test_id": "08__runtime_static_address_base",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "08__runtime_static_address_base",
+          "manifest": "08-initializers-layout-campaign-repairs.json",
+          "input": "probes/runtime/12__paired_static_address_offset.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_static_address_offset_element",
+      "bucket": "12",
+      "source": "probes/runtime/12__paired_static_address_offset.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Take the address of the first array element.",
+      "promoted_test_id": "08__runtime_static_address_element",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "08__runtime_static_address_element",
+          "manifest": "08-initializers-layout-campaign-repairs.json",
+          "input": "probes/runtime/12__paired_static_address_offset.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "12__paired_static_address_offset_offset",
+      "bucket": "12",
+      "source": "probes/runtime/12__paired_static_address_offset.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "An address constant may include an integer offset.",
+      "promoted_test_id": "08__runtime_static_address_offset",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "08__runtime_static_address_offset",
+          "manifest": "08-initializers-layout-campaign-repairs.json",
+          "input": "probes/runtime/12__paired_static_address_offset.c",
+          "inputs": [],
+          "tags": [
+            "campaign-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
       "probe_id": "12__probe_wave41_multitu_repaired_control",
       "bucket": "12",
       "source": "probes/runtime/12__probe_wave41_multitu_repaired_main.c",
@@ -115580,7 +116792,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "wave63 strict: an incomplete binary expression in the for condition must become a semantic hard error and suppress all LLVM tail lowering",
+      "note": "wave63 strict: an incomplete binary expression in the for condition must become a parser hard error and suppress all LLVM tail lowering",
       "promoted_test_id": "13__probe_wave63_for_condition_incomplete_binary_no_tail_lowering",
       "classification": "promoted",
       "reason": "stable final inventory match via explicit-id",
@@ -115615,7 +116827,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "wave63 strict: an incomplete binary expression in the for increment must become a semantic hard error and suppress all LLVM tail lowering",
+      "note": "wave63 strict: an incomplete binary expression in the for increment must become a parser hard error and suppress all LLVM tail lowering",
       "promoted_test_id": "13__probe_wave63_for_increment_incomplete_binary_no_tail_lowering",
       "classification": "promoted",
       "reason": "stable final inventory match via explicit-id",
@@ -115649,7 +116861,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "wave63 strict: an incomplete binary expression in the for initializer must become a semantic hard error and suppress all LLVM tail lowering",
+      "note": "wave63 strict: an incomplete binary expression in the for initializer must become a parser hard error and suppress all LLVM tail lowering",
       "promoted_test_id": "13__probe_wave63_for_initializer_incomplete_binary_no_tail_lowering",
       "classification": "promoted",
       "reason": "stable final inventory match via explicit-id",
@@ -115718,7 +116930,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "wave64 strict: an incomplete binary condition in an else-if arm must remain a parser and semantic hard error and suppress all LLVM tail lowering",
+      "note": "wave64 strict: an incomplete binary condition in an else-if arm must remain a parser hard error and suppress all LLVM tail lowering",
       "promoted_test_id": "13__probe_wave64_else_if_incomplete_binary_no_tail_lowering",
       "classification": "promoted",
       "reason": "stable final inventory match via explicit-id",
@@ -116106,7 +117318,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "reduced threshold: #line if-missing-'(' currently emits semantic-only diagjson payload at remapped function location",
+      "note": "Locate the missing opening parenthesis on the remapped if statement.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via path",
@@ -116249,7 +117461,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "reduced threshold: include #line if-missing-'(' currently emits semantic-only diagjson payload at remapped function location",
+      "note": "Locate the missing opening parenthesis on the remapped if statement.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via path",
@@ -141766,7 +142978,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "axis4 wave3: include-graph variadic macro reentry should fail closed on GNU comma-paste extension usage",
+      "note": "Omitting the variadic argument elides the GNU comma and compiles cleanly.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via path",
@@ -142804,7 +144016,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "GNU comma-vaargs nested chain should fail closed with preprocessing diagnostics",
+      "note": "Omitting the variadic argument elides the GNU comma and compiles cleanly.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via path",
@@ -142902,7 +144114,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "malformed macro-paste fragments should fail closed without crashing",
+      "note": "Omitting the variadic argument elides the GNU comma and compiles cleanly.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via path",
@@ -143297,7 +144509,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "GNU-style ', ##__VA_ARGS__' macro-paste extension should fail closed with preprocessing diagnostics",
+      "note": "Omitting the variadic argument elides the GNU comma and compiles cleanly.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via path",
@@ -145949,6 +147161,33 @@
     },
     {
       "family": "diagnostic-json",
+      "probe_id": "15__paired_units_callback_comparison_primary_record",
+      "bucket": "15",
+      "source": "cases/15__paired_units_callback.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "Required atomic diagnostic for the paired stable rejection.",
+      "promoted_test_id": "15__paired_units_callback_comparison",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "15__paired_units_callback_comparison",
+          "manifest": "15-torture-differential-paired-boundaries.json",
+          "input": "cases/15__paired_units_callback.c",
+          "inputs": [],
+          "tags": [
+            "paired-boundaries",
+            "_units_callback"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
       "probe_id": "15__probe_diagjson_axis1_wave10_multitu_function_object_alias_checkpoint_conflict_reject",
       "bucket": "15",
       "source": "probes/diagnostics/15__probe_diag_axis1_wave10_multitu_function_object_alias_checkpoint_conflict_reject_main.c",
@@ -146896,7 +148135,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "axis4 wave3: diagnostics JSON should preserve file-presence fields for include-graph GNU comma-paste rejection",
+      "note": "Omitting the variadic argument elides the GNU comma and compiles cleanly.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via id",
@@ -147551,7 +148790,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "GNU comma-vaargs nested chain should export preprocessing diagnostics JSON",
+      "note": "Omitting the variadic argument elides the GNU comma and compiles cleanly.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via id",
@@ -147617,7 +148856,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "diagnostics JSON should be exported for malformed macro-paste fragment lane",
+      "note": "Omitting the variadic argument elides the GNU comma and compiles cleanly.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via id",
@@ -147869,7 +149108,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "diagnostics JSON should be emitted for malformed unbalanced-block torture lane",
+      "note": "Locate the unmatched opening brace and reject the incomplete block.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via id",
@@ -148131,7 +149370,7 @@
       "inputs": [],
       "mixed_inputs": [],
       "missing_inputs": [],
-      "note": "GNU-style ', ##__VA_ARGS__' extension lane should export preprocessing diagnostics JSON",
+      "note": "Omitting the variadic argument elides the GNU comma and compiles cleanly.",
       "promoted_test_id": null,
       "classification": "promoted",
       "reason": "stable final inventory match via id",
@@ -148859,6 +150098,84 @@
             "code-4107",
             "indirect-callee",
             "ternary-callee"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "15__probe_storage_wave_indexed_wrong",
+      "bucket": "15",
+      "source": "probes/diagnostics/15__storage_subscript_unit.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "The implicit metre/foot conversion must be rejected at the write.",
+      "promoted_test_id": "15__storage_alias_indexed_wrong",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "15__storage_alias_indexed_wrong",
+          "manifest": "15-torture-differential-storage-alias-repairs.json",
+          "input": "probes/diagnostics/15__storage_subscript_unit.c",
+          "inputs": [],
+          "tags": [
+            "storage-alias-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "15__probe_storage_wave_rebind_wrong",
+      "bucket": "15",
+      "source": "probes/diagnostics/15__storage_alias_binding.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "The implicit metre/foot conversion must be rejected at the write.",
+      "promoted_test_id": "15__storage_alias_rebind_wrong",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "15__storage_alias_rebind_wrong",
+          "manifest": "15-torture-differential-storage-alias-repairs.json",
+          "input": "probes/diagnostics/15__storage_alias_binding.c",
+          "inputs": [],
+          "tags": [
+            "storage-alias-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "diagnostic-json",
+      "probe_id": "15__probe_storage_wave_shadow_wrong",
+      "bucket": "15",
+      "source": "probes/diagnostics/15__storage_alias_binding.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "The implicit metre/foot conversion must be rejected at the write.",
+      "promoted_test_id": "15__storage_alias_shadow_wrong",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "15__storage_alias_shadow_wrong",
+          "manifest": "15-torture-differential-storage-alias-repairs.json",
+          "input": "probes/diagnostics/15__storage_alias_binding.c",
+          "inputs": [],
+          "tags": [
+            "storage-alias-repair"
           ],
           "status": "ok"
         }
@@ -163108,6 +164425,58 @@
     },
     {
       "family": "runtime",
+      "probe_id": "15__probe_pointer_backedge_escape_deref",
+      "bucket": "15",
+      "source": "probes/diagnostics/15__pointer_backedge_escape.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "A valid foot store through a pointer retargeted via a loop-carried alias must execute.",
+      "promoted_test_id": "15__units_flow_repair_escape_deref",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "15__units_flow_repair_escape_deref",
+          "manifest": "15-torture-differential-units-flow-repairs.json",
+          "input": "probes/diagnostics/15__pointer_backedge_escape.c",
+          "inputs": [],
+          "tags": [
+            "units-flow-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "15__probe_pointer_backedge_escape_index",
+      "bucket": "15",
+      "source": "probes/diagnostics/15__pointer_backedge_escape.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "A valid foot store through a pointer retargeted via a loop-carried alias must execute.",
+      "promoted_test_id": "15__units_flow_repair_escape_index",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "15__units_flow_repair_escape_index",
+          "manifest": "15-torture-differential-units-flow-repairs.json",
+          "input": "probes/diagnostics/15__pointer_backedge_escape.c",
+          "inputs": [],
+          "tags": [
+            "units-flow-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
       "probe_id": "15__probe_policy_alias_ub_tagged",
       "bucket": "15",
       "source": "probes/runtime/15__probe_policy_alias_ub_tagged.c",
@@ -164088,6 +165457,84 @@
             "seeded",
             "statements",
             "control-flow"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "15__probe_storage_wave_function_scope",
+      "bucket": "15",
+      "source": "probes/diagnostics/15__storage_scope_leak.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "A valid write must use the concrete unit of its current C object.",
+      "promoted_test_id": "15__storage_alias_function_scope",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "15__storage_alias_function_scope",
+          "manifest": "15-torture-differential-storage-alias-repairs.json",
+          "input": "probes/diagnostics/15__storage_scope_leak.c",
+          "inputs": [],
+          "tags": [
+            "storage-alias-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "15__probe_storage_wave_rebind_valid",
+      "bucket": "15",
+      "source": "probes/diagnostics/15__storage_alias_binding.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "A valid write must use the concrete unit of its current C object.",
+      "promoted_test_id": "15__storage_alias_rebind_valid",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "15__storage_alias_rebind_valid",
+          "manifest": "15-torture-differential-storage-alias-repairs.json",
+          "input": "probes/diagnostics/15__storage_alias_binding.c",
+          "inputs": [],
+          "tags": [
+            "storage-alias-repair"
+          ],
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "family": "runtime",
+      "probe_id": "15__probe_storage_wave_shadow_valid",
+      "bucket": "15",
+      "source": "probes/diagnostics/15__storage_alias_binding.c",
+      "inputs": [],
+      "mixed_inputs": [],
+      "missing_inputs": [],
+      "note": "A valid write must use the concrete unit of its current C object.",
+      "promoted_test_id": "15__storage_alias_shadow_valid",
+      "classification": "promoted",
+      "reason": "stable final inventory match via explicit-id",
+      "match_kind": "explicit-id",
+      "matched_final_tests": [
+        {
+          "id": "15__storage_alias_shadow_valid",
+          "manifest": "15-torture-differential-storage-alias-repairs.json",
+          "input": "probes/diagnostics/15__storage_alias_binding.c",
+          "inputs": [],
+          "tags": [
+            "storage-alias-repair"
           ],
           "status": "ok"
         }
