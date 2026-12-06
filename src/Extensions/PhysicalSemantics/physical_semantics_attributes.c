@@ -334,8 +334,8 @@ static void redeclare_types(CompilerContext *ctx, const ASTNode *n,
     if(old&&now&&strcmp(old,now))physical_error(ctx,n,4315,"conflicting energy qualifier redeclaration");
     free(old);free(now);
   }
-  fisics_units_inherit_return_attributes(current, previous);
-  fisics_units_inherit_return_attributes(previous, current);
+  fisics_units_inherit_type_attributes(current, previous);
+  fisics_units_inherit_type_attributes(previous, current);
   char *old_helper=physical_shape_attribute(previous,"fisics::physical_operation"),
        *new_helper=physical_shape_attribute(current,"fisics::physical_operation");
   if(old_helper&&new_helper&&strcmp(old_helper,new_helper))

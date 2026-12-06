@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #include "analyze_decls_internal.h"
+#include "Extensions/extension_units_call_contracts.h"
 #include "Utils/profiler.h"
 
 #include <ctype.h>
@@ -166,7 +167,7 @@ void mergeCompatibleParsedTypeDetailsInScope(ParsedType* accumulated,
 }
 
 void mergeCompatibleFunctionSignatures(FunctionSignature* accumulated,
-                                       FunctionSignature* incoming) {
+                                       FunctionSignature* incoming, bool inheritUnits) {
     if (!accumulated || !incoming) return;
 
     if (!accumulated->hasPrototype && incoming->hasPrototype) {
@@ -182,6 +183,8 @@ void mergeCompatibleFunctionSignatures(FunctionSignature* accumulated,
         return;
     }
     for (size_t i = 0; i < accumulated->paramCount; ++i) {
+        if (inheritUnits && fisics_units_scalar_parameter(&accumulated->params[i]))
+            fisics_units_inherit_type_attributes(&accumulated->params[i], &incoming->params[i]);
         mergeCompatibleParsedTypeDetails(&accumulated->params[i],
                                          &incoming->params[i],
                                          0);
@@ -268,11 +271,16 @@ static void normalizeFunctionSignatureParameter(ParsedType* type,
                                                 bool canonicalizeAliases) {
     if (!type) return;
 
+    ParsedType authored = {0};
+    if (type->kind == TYPE_NAMED && type->attributeCount)
+        fisics_units_inherit_type_attributes(&authored, type);
     if (canonicalizeAliases) {
         canonicalizeParsedTypeInScope(type, scope);
     } else {
         parsedTypeResolvePlainNamedTypedefInScope(type, scope);
     }
+    if (authored.attributeCount) fisics_units_inherit_type_attributes(type, &authored);
+    parsedTypeFree(&authored);
     evaluateArrayDerivations(type, scope);
     parsedTypeAdjustFunctionParameter(type);
     stripTopLevelParameterQualifiers(type);
@@ -690,6 +698,9 @@ bool functionSignaturesCompatible(const FunctionSignature* lhs,
     if (lhs->paramCount != rhs->paramCount) return false;
     if (lhs->isVariadic != rhs->isVariadic) return false;
     for (size_t i = 0; i < lhs->paramCount; ++i) {
+        if (scopeIsFileScope(scope) && cc_overlay_physics_units_enabled(scope->ctx) &&
+            fisics_units_scalar_parameter(&lhs->params[i]) &&
+            !fisics_units_type_contracts_compatible(&lhs->params[i], &rhs->params[i])) return false;
         if (prototypeParameterAggregateIdentityConflicts(
                 &lhs->params[i], &rhs->params[i], scope, 0)) {
             return false;

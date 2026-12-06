@@ -44,6 +44,8 @@ static const Case cases[] = {
     {"unannotated_parameter", "void take(double value);", TIME "take(dt);", 0, 0},
     {"shadowed_unannotated_pointer", DIRECT "double plain(double value){return value;}", TIME "double (*take)(double)=plain; (void)take(dt);", 0, 0},
     {"block_scope_prototype", DIRECT, TIME "double take(double value" D("time") "); (void)take(dt);", 0, 0},
+    {"block_prototype_mismatch", DIRECT, LENGTH "double take(double value" D("time") "); (void)take(x);", 4112, 1},
+    {"block_prototype_leaves_outer_unannotated", "double take(double value);", TIME "{double take(double value" D("length") ");} (void)take(dt);", 0, 0},
     {"unknown_argument", DIRECT "double external(void);", "(void)take(external());", 0, 0},
 };
 

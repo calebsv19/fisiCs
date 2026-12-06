@@ -1,0 +1,5429 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "torture-differential",
+  "tests": [
+    {
+      "id": "15__row_array_unit_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_read_match.stdout"
+    },
+    {
+      "id": "15__row_array_unit_read_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_array_unit_read_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_array_unit_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_write_match.stdout"
+    },
+    {
+      "id": "15__row_array_unit_write_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_array_unit_write_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_array_kind_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_read_match.stdout"
+    },
+    {
+      "id": "15__row_array_kind_read_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_array_kind_read_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_array_kind_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_write_match.stdout"
+    },
+    {
+      "id": "15__row_array_kind_write_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_array_kind_read_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_deref_unit_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_read_match.stdout"
+    },
+    {
+      "id": "15__row_deref_unit_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_write_match.stdout"
+    },
+    {
+      "id": "15__row_deref_unit_write_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_array_unit_write_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_deref_kind_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_read_match.stdout"
+    },
+    {
+      "id": "15__row_deref_kind_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_write_match.stdout"
+    },
+    {
+      "id": "15__row_zero_row_unit_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_read_match.stdout"
+    },
+    {
+      "id": "15__row_zero_row_unit_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_write_match.stdout"
+    },
+    {
+      "id": "15__row_zero_row_unit_write_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_array_unit_write_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_zero_row_kind_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_read_match.stdout"
+    },
+    {
+      "id": "15__row_zero_row_kind_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_write_match.stdout"
+    },
+    {
+      "id": "15__row_copy_unit_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_read_match.stdout"
+    },
+    {
+      "id": "15__row_copy_unit_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_write_match.stdout"
+    },
+    {
+      "id": "15__row_copy_unit_write_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_array_unit_write_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_copy_kind_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_read_match.stdout"
+    },
+    {
+      "id": "15__row_copy_kind_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_write_match.stdout"
+    },
+    {
+      "id": "15__row_rebind_unit_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_rebind_unit_read_match.stdout"
+    },
+    {
+      "id": "15__row_rebind_unit_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_rebind_unit_write_match.stdout"
+    },
+    {
+      "id": "15__row_rebind_unit_write_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [
+        "expect/15__row_rebind_unit_write_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_rebind_kind_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=5",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_rebind_kind_read_match.stdout"
+    },
+    {
+      "id": "15__row_rebind_kind_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=5",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_rebind_kind_write_match.stdout"
+    },
+    {
+      "id": "15__row_member_unit_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_member_unit_read_match.stdout"
+    },
+    {
+      "id": "15__row_member_unit_read_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_member_unit_read_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_member_unit_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_member_unit_write_match.stdout"
+    },
+    {
+      "id": "15__row_member_unit_write_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_array_unit_write_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_member_kind_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_member_kind_read_match.stdout"
+    },
+    {
+      "id": "15__row_member_kind_read_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_member_kind_read_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_member_kind_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_member_kind_write_match.stdout"
+    },
+    {
+      "id": "15__row_member_kind_write_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_member_kind_read_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_member_alias_unit_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=8",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=8",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_member_kind_read_match.stdout"
+    },
+    {
+      "id": "15__row_member_alias_unit_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=8",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=8",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_member_kind_write_match.stdout"
+    },
+    {
+      "id": "15__row_member_alias_kind_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=8",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=8",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_member_unit_read_match.stdout"
+    },
+    {
+      "id": "15__row_member_alias_kind_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=8",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=8",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_member_unit_write_match.stdout"
+    },
+    {
+      "id": "15__row_const_copy_unit_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=9",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=9",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_read_match.stdout"
+    },
+    {
+      "id": "15__row_const_copy_unit_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=9",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=9",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_unit_write_match.stdout"
+    },
+    {
+      "id": "15__row_const_copy_unit_write_mismatch",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=9",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=0",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_array_unit_write_mismatch.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_const_copy_kind_read_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=9",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=9",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=0",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_read_match.stdout"
+    },
+    {
+      "id": "15__row_const_copy_kind_write_match",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=9",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "input": "cases/15__row_origin.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=9",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__row_array_kind_write_match.stdout"
+    },
+    {
+      "id": "15__tu_result_agree_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_result_agree_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_result_def_absent_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_result_def_absent_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_result_dim_agree_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=LENGTH",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=LENGTH",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_result_dim_agree_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=LENGTH",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=LENGTH",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_first_decl_absent_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=ABSENT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=ABSENT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_first_decl_absent_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=ABSENT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=ABSENT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_second_def_absent_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=ABSENT",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=ABSENT",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_second_def_absent_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=ABSENT",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=ABSENT",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_first_dim_agree_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_first_dim_agree_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_result_absent_bridge_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=FOOT",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_result_absent_bridge_pwc",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=FOOT",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_result_absent_bridge_cpw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=FOOT",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_caller.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_result_absent_bridge_cwp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=FOOT",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_caller.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_result_absent_bridge_wpc",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=FOOT",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_result_absent_bridge_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=FOOT",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_result_dim_bridge_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=LENGTH",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=FOOT",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_result_dim_bridge_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=LENGTH",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=FOOT",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_result_absent_dim_conflict_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=TIME",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_result_absent_dim_conflict_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=ABSENT",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=TIME",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "input": "cases/15__three_unit_witness.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_local_first_direct_time",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_FIRST=TIME",
+        "-DVIA_CALLBACK=0"
+      ],
+      "expects": [
+        "expect/15__tu_local_first_direct_time.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_local_first_direct_foot",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_FIRST=FOOT",
+        "-DVIA_CALLBACK=0"
+      ],
+      "expects": [
+        "expect/15__tu_local_first_direct_foot.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_local_first_direct_metre",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_FIRST=METRE",
+        "-DVIA_CALLBACK=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_FIRST=METRE",
+        "-DVIA_CALLBACK=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_local_first_callback_time",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_FIRST=TIME",
+        "-DVIA_CALLBACK=1"
+      ],
+      "expects": [
+        "expect/15__tu_local_first_callback_time.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_local_first_callback_foot",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_FIRST=FOOT",
+        "-DVIA_CALLBACK=1"
+      ],
+      "expects": [
+        "expect/15__tu_local_first_callback_foot.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_local_first_callback_metre",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_FIRST=METRE",
+        "-DVIA_CALLBACK=1"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_FIRST=METRE",
+        "-DVIA_CALLBACK=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_local_second_direct_time",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_SECOND=TIME",
+        "-DVIA_CALLBACK=0"
+      ],
+      "expects": [
+        "expect/15__tu_local_second_direct_time.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_local_second_direct_foot",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_SECOND=FOOT",
+        "-DVIA_CALLBACK=0"
+      ],
+      "expects": [
+        "expect/15__tu_local_second_direct_foot.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_local_second_direct_metre",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_SECOND=METRE",
+        "-DVIA_CALLBACK=0"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_SECOND=METRE",
+        "-DVIA_CALLBACK=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__tu_local_second_callback_time",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_SECOND=TIME",
+        "-DVIA_CALLBACK=1"
+      ],
+      "expects": [
+        "expect/15__tu_local_second_callback_time.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_local_second_callback_foot",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_SECOND=FOOT",
+        "-DVIA_CALLBACK=1"
+      ],
+      "expects": [
+        "expect/15__tu_local_second_callback_foot.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_local_second_callback_metre",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_SECOND=METRE",
+        "-DVIA_CALLBACK=1"
+      ],
+      "expects": [],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "requires": [],
+      "status": "ok",
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "input": "cases/15__three_unit_provider.c",
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE",
+        "-DACTUAL_SECOND=METRE",
+        "-DVIA_CALLBACK=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__tu_result_agree_pcw.stdout"
+    },
+    {
+      "id": "15__typedef_parameter_direct_builtin_unit",
+      "input": "probes/diagnostics/15__typedef_unit_boundary.c",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPARAM=double",
+        "-DVALUE=FOOT",
+        "-DCALLBACK=0"
+      ],
+      "link": true,
+      "expect_compile_exit": 1,
+      "expects": [
+        "expect/15__typedef_parameter_direct_builtin_unit.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "status": "ok",
+      "requires": []
+    },
+    {
+      "id": "15__typedef_parameter_direct_builtin_dimension",
+      "input": "probes/diagnostics/15__typedef_unit_boundary.c",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPARAM=double",
+        "-DVALUE=TIME",
+        "-DCALLBACK=0"
+      ],
+      "link": true,
+      "expect_compile_exit": 1,
+      "expects": [
+        "expect/15__typedef_parameter_direct_builtin_dimension.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "status": "ok",
+      "requires": []
+    },
+    {
+      "id": "15__typedef_parameter_typed_callback_unit",
+      "input": "probes/diagnostics/15__typedef_unit_boundary.c",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPARAM=Scalar",
+        "-DVALUE=FOOT",
+        "-DCALLBACK=1"
+      ],
+      "link": true,
+      "expect_compile_exit": 1,
+      "expects": [
+        "expect/15__typedef_parameter_typed_callback_unit.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "status": "ok",
+      "requires": []
+    },
+    {
+      "id": "15__typedef_parameter_typed_callback_dimension",
+      "input": "probes/diagnostics/15__typedef_unit_boundary.c",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPARAM=Scalar",
+        "-DVALUE=TIME",
+        "-DCALLBACK=1"
+      ],
+      "link": true,
+      "expect_compile_exit": 1,
+      "expects": [
+        "expect/15__typedef_parameter_typed_callback_dimension.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "status": "ok",
+      "requires": []
+    },
+    {
+      "id": "15__typedef_parameter_direct_alias_unit",
+      "input": "probes/diagnostics/15__typedef_unit_boundary.c",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPARAM=Scalar",
+        "-DVALUE=FOOT",
+        "-DCALLBACK=0"
+      ],
+      "link": true,
+      "expect_compile_exit": 1,
+      "expects": [
+        "expect/15__typedef_parameter_direct_builtin_unit.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "status": "ok",
+      "requires": []
+    },
+    {
+      "id": "15__typedef_parameter_direct_alias_dimension",
+      "input": "probes/diagnostics/15__typedef_unit_boundary.c",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "args": [
+        "--overlay=physics-units",
+        "-DPARAM=Scalar",
+        "-DVALUE=TIME",
+        "-DCALLBACK=0"
+      ],
+      "link": true,
+      "expect_compile_exit": 1,
+      "expects": [
+        "expect/15__typedef_parameter_direct_builtin_dimension.diagjson"
+      ],
+      "tags": [
+        "row-tu-investigation"
+      ],
+      "status": "ok",
+      "requires": []
+    },
+    {
+      "id": "15__param_redecl_double_alias_metre",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__typedef_parameter_redecl.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DFIRST=double",
+        "-DSECOND=Alias",
+        "-DVALUE=METRE"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DFIRST=double",
+        "-DSECOND=Alias",
+        "-DVALUE=METRE"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__param_redecl_double_alias_foot",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__typedef_parameter_redecl.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DFIRST=double",
+        "-DSECOND=Alias",
+        "-DVALUE=FOOT"
+      ],
+      "expects": [
+        "expect/15__param_redecl_double_alias_foot.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__param_redecl_double_alias_time",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__typedef_parameter_redecl.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DFIRST=double",
+        "-DSECOND=Alias",
+        "-DVALUE=TIME"
+      ],
+      "expects": [
+        "expect/15__param_redecl_double_alias_time.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__param_redecl_alias_double_metre",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__typedef_parameter_redecl.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DFIRST=Alias",
+        "-DSECOND=double",
+        "-DVALUE=METRE"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DFIRST=Alias",
+        "-DSECOND=double",
+        "-DVALUE=METRE"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__param_redecl_alias_double_foot",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__typedef_parameter_redecl.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DFIRST=Alias",
+        "-DSECOND=double",
+        "-DVALUE=FOOT"
+      ],
+      "expects": [
+        "expect/15__param_redecl_double_alias_foot.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__param_redecl_alias_double_time",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__typedef_parameter_redecl.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DFIRST=Alias",
+        "-DSECOND=double",
+        "-DVALUE=TIME"
+      ],
+      "expects": [
+        "expect/15__param_redecl_double_alias_time.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__param_redecl_scalar_alias_metre",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__typedef_parameter_redecl.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DFIRST=Scalar",
+        "-DSECOND=Alias",
+        "-DVALUE=METRE"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DFIRST=Scalar",
+        "-DSECOND=Alias",
+        "-DVALUE=METRE"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__param_redecl_scalar_alias_foot",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__typedef_parameter_redecl.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DFIRST=Scalar",
+        "-DSECOND=Alias",
+        "-DVALUE=FOOT"
+      ],
+      "expects": [
+        "expect/15__param_redecl_double_alias_foot.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__param_redecl_scalar_alias_time",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__typedef_parameter_redecl.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DFIRST=Scalar",
+        "-DSECOND=Alias",
+        "-DVALUE=TIME"
+      ],
+      "expects": [
+        "expect/15__param_redecl_double_alias_time.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_address_dimension_read_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_address_dimension_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_address_dimension_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_address_dimension_write_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_address_dimension_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=1",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_address_dimension_write_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_address_kind_read_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_address_kind_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_address_kind_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_address_kind_write_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_address_kind_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=1",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_address_kind_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_offset_dimension_read_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_offset_dimension_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_offset_dimension_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_offset_dimension_write_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_offset_dimension_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_offset_dimension_write_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_offset_kind_read_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_offset_kind_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_offset_kind_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_offset_kind_write_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_offset_kind_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_offset_kind_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_vla_dimension_read_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_vla_dimension_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_vla_dimension_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_vla_dimension_write_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_vla_dimension_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_vla_dimension_write_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_vla_kind_read_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_vla_kind_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_vla_kind_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_vla_kind_write_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_vla_kind_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_vla_kind_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_decay_dimension_read_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_decay_dimension_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_decay_dimension_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_decay_dimension_write_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_decay_dimension_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_decay_dimension_write_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_decay_kind_read_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_decay_kind_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_decay_kind_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_decay_kind_write_same",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=0"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_decay_kind_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [
+        "expect/15__grid_decay_kind_read_different.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__grid_void_dimension_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_void_dimension_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_void_kind_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=5",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_void_kind_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=5",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=5",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_index_dimension_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=6",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=6",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_index_dimension_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=6",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=6",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_difference_dimension_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_difference_dimension_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DPHYSICAL=0",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__grid_difference_kind_read_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DWRITE=0",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_read.stdout"
+    },
+    {
+      "id": "15__grid_difference_kind_write_different",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_grid_contract.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DROUTE=7",
+        "-DPHYSICAL=1",
+        "-DWRITE=1",
+        "-DMISMATCH=1"
+      ],
+      "expect_exit": 0,
+      "expected_stdout": "expect/15__grid_write.stdout"
+    },
+    {
+      "id": "15__tu_param_first_unit_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=FOOT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_param_first_unit_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_first_unit_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_witness.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=FOOT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_first_dimension_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=TIME",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=ABSENT",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_param_first_unit_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_first_dimension_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_witness.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=TIME",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=ABSENT",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_param_first_dimension_wcp.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_first_bridge_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=FOOT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_first_bridge_pwc",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=FOOT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_first_bridge_cpw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_caller.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=FOOT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_first_bridge_cwp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_caller.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=FOOT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_first_bridge_wpc",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_witness.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=FOOT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_first_bridge_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_witness.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=LENGTH",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=FOOT",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_unit_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=FOOT",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_param_first_unit_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_unit_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_witness.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=METRE",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=FOOT",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_dimension_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=TIME",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=ABSENT"
+      ],
+      "expects": [
+        "expect/15__tu_param_first_unit_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_dimension_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_witness.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=TIME",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=METRE",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=ABSENT"
+      ],
+      "expects": [
+        "expect/15__tu_param_first_dimension_wcp.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_bridge_pcw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=LENGTH",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=FOOT",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_bridge_pwc",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=LENGTH",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=FOOT",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_bridge_cpw",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_caller.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=LENGTH",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=FOOT",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_witness.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_bridge_cwp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_caller.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=LENGTH",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=FOOT",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pcw.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_bridge_wpc",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_witness.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=LENGTH",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=FOOT",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_provider.c",
+        "cases/15__three_unit_caller.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__tu_param_second_bridge_wcp",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__three_unit_witness.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DPROVIDER_RESULT=METRE",
+        "-DPROVIDER_FIRST=METRE",
+        "-DPROVIDER_SECOND=LENGTH",
+        "-DCALLER_RESULT=METRE",
+        "-DCALLER_FIRST=METRE",
+        "-DCALLER_SECOND=FOOT",
+        "-DWITNESS_RESULT=METRE",
+        "-DWITNESS_FIRST=METRE",
+        "-DWITNESS_SECOND=METRE"
+      ],
+      "expects": [
+        "expect/15__tu_result_absent_bridge_pwc.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__three_unit_witness.c",
+        "cases/15__three_unit_caller.c",
+        "cases/15__three_unit_provider.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_deref_unit_load",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=2",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_deref_unit_load.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_deref_kind_load",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=2",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_deref_kind_load.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_index_unit_load",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=3",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_index_unit_load.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_index_kind_store",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=3",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_index_kind_store.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_copy_unit_load",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=4",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_copy_unit_load.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_copy_kind_load",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=4",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_copy_kind_load.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_rebind_unit_load",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=5",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=0"
+      ],
+      "expects": [
+        "expect/15__row_contract_rebind_unit_load.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_rebind_kind_store",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=5",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=0"
+      ],
+      "expects": [
+        "expect/15__row_contract_rebind_kind_store.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_field_address_unit_load",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=8",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_field_address_unit_load.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_field_address_kind_store",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=8",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=1",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_field_address_kind_store.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_const_unit_load",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DROUTE=9",
+        "-DPHYSICAL=0",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_const_unit_load.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__row_contract_const_kind_load",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__row_origin.c",
+      "args": [
+        "--overlay=physics-semantics",
+        "--physical-semantics-policy",
+        "tests/fixtures/physical_semantics/mutable_storage/policy.json",
+        "-DROUTE=9",
+        "-DPHYSICAL=1",
+        "-DDYNAMIC=1",
+        "-DWRITE=0",
+        "-DUSE_B=1"
+      ],
+      "expects": [
+        "expect/15__row_contract_const_kind_load.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__param_prior_0_absent_time_0",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=TIME"
+      ],
+      "expects": [
+        "expect/15__param_prior_0_absent_time_0.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__param_prior_provider.c",
+        "cases/15__param_prior_caller.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__param_prior_0_absent_time_1",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_caller.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=TIME"
+      ],
+      "expects": [
+        "expect/15__param_prior_0_absent_time_1.diagjson"
+      ],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__param_prior_caller.c",
+        "cases/15__param_prior_provider.c"
+      ],
+      "link": true,
+      "expect_compile_exit": 1
+    },
+    {
+      "id": "15__param_prior_0_absent_length_0",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=LENGTH"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__param_prior_provider.c",
+        "cases/15__param_prior_caller.c"
+      ],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=LENGTH"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__param_prior_0_absent_length_1",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_caller.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=LENGTH"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__param_prior_caller.c",
+        "cases/15__param_prior_provider.c"
+      ],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=LENGTH"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__param_prior_0_absent_absent_0",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=ABSENT"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__param_prior_provider.c",
+        "cases/15__param_prior_caller.c"
+      ],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=ABSENT"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__param_prior_0_absent_absent_1",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_caller.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=ABSENT"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__param_prior_caller.c",
+        "cases/15__param_prior_provider.c"
+      ],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DLOCAL=0",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=ABSENT"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__param_prior_1_absent_time_0",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_provider.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=1",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=TIME"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__param_prior_provider.c",
+        "cases/15__param_prior_caller.c"
+      ],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DLOCAL=1",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=TIME"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__param_prior_1_absent_time_1",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_caller.c",
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=1",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=TIME"
+      ],
+      "expects": [],
+      "status": "ok",
+      "tags": [
+        "row-tu-repair"
+      ],
+      "requires": [],
+      "inputs": [
+        "cases/15__param_prior_caller.c",
+        "cases/15__param_prior_provider.c"
+      ],
+      "run": true,
+      "differential": true,
+      "clang_args": [
+        "-DLOCAL=1",
+        "-DDEFINITION=ABSENT",
+        "-DCALLER=TIME"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "id": "15__param_prior_0_time_length_0",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_provider.c",
+      "inputs": [
+        "cases/15__param_prior_provider.c",
+        "cases/15__param_prior_caller.c"
+      ],
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=0",
+        "-DDEFINITION=TIME",
+        "-DCALLER=LENGTH"
+      ],
+      "expects": [
+        "expect/15__param_prior_same_scope.diagjson"
+      ],
+      "link": true,
+      "expect_compile_exit": 1,
+      "status": "ok",
+      "requires": [],
+      "tags": [
+        "row-tu-repair"
+      ]
+    },
+    {
+      "id": "15__param_prior_0_time_length_1",
+      "bucket": "torture-differential",
+      "standard": "c99",
+      "input": "cases/15__param_prior_caller.c",
+      "inputs": [
+        "cases/15__param_prior_caller.c",
+        "cases/15__param_prior_provider.c"
+      ],
+      "args": [
+        "--overlay=physics-units",
+        "-DLOCAL=0",
+        "-DDEFINITION=TIME",
+        "-DCALLER=LENGTH"
+      ],
+      "expects": [
+        "expect/15__param_prior_same_scope.diagjson"
+      ],
+      "link": true,
+      "expect_compile_exit": 1,
+      "status": "ok",
+      "requires": [],
+      "tags": [
+        "row-tu-repair"
+      ]
+    }
+  ]
+}

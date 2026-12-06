@@ -68,7 +68,7 @@ bool functionSignaturesCompatible(const FunctionSignature* lhs,
                                   const FunctionSignature* rhs,
                                   Scope* scope);
 void mergeCompatibleFunctionSignatures(FunctionSignature* accumulated,
-                                       FunctionSignature* incoming);
+                                       FunctionSignature* incoming, bool inheritUnits);
 void mergeCompatibleParsedTypeDetailsInScope(ParsedType* accumulated,
                                              const ParsedType* incoming,
                                              Scope* scope);

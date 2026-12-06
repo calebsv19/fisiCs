@@ -32,7 +32,7 @@ static void copy_attribute(ParsedType* type, ASTAttribute* attr) {
     (void)astAttributeListAppend(&type->attributes,&type->attributeCount,extras,1);
 }
 
-void fisics_units_inherit_return_attributes(ParsedType* current, const ParsedType* previous) {
+void fisics_units_inherit_type_attributes(ParsedType* current, const ParsedType* previous) {
     bool dim=has_kind(current,1), unit=has_kind(current,2);
     if (previous) for (size_t i=0;i<previous->attributeCount;++i) {
         int k=units_attribute_kind(previous->attributes[i]);
@@ -62,7 +62,7 @@ void fisics_units_note_function_return_contract(CompilerContext* ctx, ASTNode* n
         fisics_extension_diag_units_implicit_unit_conversion(ctx,node,"return contract",cv,pv);
     /* An omitted annotation cannot erase a preceding header contract. Copy
      * only absent attribute families; unrelated C attributes remain intact. */
-    fisics_units_inherit_return_attributes(current,previous);
+    fisics_units_inherit_type_attributes(current,previous);
     fisics_extension_note_units_call_arg_contract_from_param_type(ctx,node,
         FISICS_UNITS_RETURN_CONTRACT_INDEX,current);
 }

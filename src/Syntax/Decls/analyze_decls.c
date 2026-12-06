@@ -274,7 +274,7 @@ static bool analyzeFunctionTypedefDeclarator(ASTNode* node,
                                          scope);
         bool allowExternAfterStatic =
             scopeIsFileScope(scope) &&
-            storage == STORAGE_EXTERN &&
+            (storage == STORAGE_EXTERN || storage == STORAGE_NONE) &&
             existing->linkage == LINKAGE_INTERNAL &&
             linkage == LINKAGE_EXTERNAL;
         bool linkageConflict =
@@ -290,7 +290,7 @@ static bool analyzeFunctionTypedefDeclarator(ASTNode* node,
                                ident->valueNode.value);
         } else {
             mergeCompatibleFunctionSignatures(&existing->signature,
-                                              &candidate.signature);
+                                              &candidate.signature, scopeIsFileScope(scope));
             applyInteropAttributes(existing, node, scope, true);
         }
         freeFunctionSignatureParameters(&candidate.signature);
@@ -777,7 +777,7 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                 if (existing->linkage != linkage) {
                     bool allowExternAfterStatic =
                         fileScope &&
-                        storage == STORAGE_EXTERN &&
+                        (storage == STORAGE_EXTERN || storage == STORAGE_NONE) &&
                         existing->linkage == LINKAGE_INTERNAL &&
                         linkage == LINKAGE_EXTERNAL;
                     bool conflict =
@@ -840,15 +840,22 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                         freeFunctionSignatureParameters(&tmp.signature);
                         break;
                     }
-                    fisics_units_inherit_return_attributes(&existing->type,returnType);
+                    fisics_units_inherit_type_attributes(&existing->type,returnType);
                     mergeCompatibleParsedTypeDetailsInScope(
                         &existing->type,
                         node->type == AST_FUNCTION_DEFINITION
                             ? &node->functionDef.returnType
                             : &node->functionDecl.returnType,
                         scope);
-                    mergeCompatibleFunctionSignatures(&existing->signature,
-                                                      &tmp.signature);
+                    if (isDefinition && (tmp.signature.hasPrototype || !existing->signature.hasPrototype)) {
+                        /* Keep the definition's adjusted C types and inherit the prototype's contracts. */
+                        mergeCompatibleFunctionSignatures(&tmp.signature, &existing->signature, fileScope);
+                        freeFunctionSignatureParameters(&existing->signature);
+                        existing->signature = tmp.signature;
+                        tmp.signature.params = NULL;
+                    } else {
+                        mergeCompatibleFunctionSignatures(&existing->signature, &tmp.signature, fileScope);
+                    }
                     freeFunctionSignatureParameters(&tmp.signature);
                 }
 
@@ -869,16 +876,6 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                        still consults it. */
                     invalidateSymbolTypeInfoCache(existing);
                     existing->definition = node;
-                    if (node->functionDef.hasPrototype ||
-                        !existing->signature.hasPrototype) {
-                        resetFunctionSignature(existing);
-                        assignFunctionSignature(existing,
-                                                node->functionDef.parameters,
-                                                node->functionDef.paramCount,
-                                                node->functionDef.isVariadic,
-                                                node->functionDef.hasPrototype,
-                                                scope);
-                    }
                     existing->hasDefinition = true;
                 }
                 primeSymbolTypeInfoCache(existing, scope);
@@ -964,7 +961,7 @@ void analyzeDeclaration(ASTNode* node, Scope* scope) {
                         break;
                     }
                     mergeCompatibleFunctionSignatures(&linkedFunction->signature,
-                                                      &tmp.signature);
+                                                      &tmp.signature, false);
                     freeFunctionSignatureParameters(&tmp.signature);
                     linkage = linkedFunction->linkage;
                 }

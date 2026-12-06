@@ -97,6 +97,7 @@ struct ASTNode {
             ASTNode *left;
             ASTNode *right;
 	    bool isPostfix;
+            unsigned char pointerOperand; /* For pointer +/- integer: 1 = left, 2 = right. */
         } expr;
 
         struct {

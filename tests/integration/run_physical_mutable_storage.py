@@ -55,6 +55,15 @@ def main():
   elif x['id'] == 'trusted-producer':
    check_producer(source, d, declared=True, literal=True)
   rows.append(dict(id=x['id'],classification=x['classification'],selection=sel))
+ row_source=ROOT/'tests/final/cases/15__row_origin.c'
+ for route,first in [(2,'first'),(5,'other'),(8,'struct Owner')]:
+  flags=[f'-DROUTE={route}','-DPHYSICAL=1',f'-DUSE_B={int(route!=5)}']
+  label=f'row-origin-{route}'
+  run(label,[compiler,'--overlay=physics-semantics','--physical-semantics-policy',fixture/'policy.json',*flags,'-c',row_source,'-o',out/(label+'.o')],1)
+  marker='struct Owner {' if route==8 else 'double '+first+'[2]'
+  line=next(i for i,text in enumerate(row_source.read_text().splitlines(),1) if marker in text)
+  diagnostic=(out/(label+'.log')).read_text().splitlines()[0]
+  assert 'physical argument mismatch' in diagnostic and diagnostic.endswith(f'{row_source}:{line}'),diagnostic
  run_slot_witnesses(run, compiler, ROOT/'include', fixture, out)
  # A portable runtime storage example must preserve normal C and ABI behavior.
  src=out/'ordinary.c';src.write_text('double pick(double x,double y){double m[2][2];m[0][0]=x;m[1][1]=y;m[0][0]+=y;return m[0][0];} int main(void){return pick(3,4)!=7;}\n')

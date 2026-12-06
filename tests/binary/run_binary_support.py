@@ -155,6 +155,12 @@ def _preexec_limits(profile_name):
     return _runner
 
 
+def _timeout_text(stream):
+    if isinstance(stream, bytes):
+        return stream.decode("utf-8", errors="replace")
+    return stream or ""
+
+
 def run_compile(cmd, cwd, env, timeout_sec, profile_name):
     try:
         proc = subprocess.run(
@@ -178,7 +184,7 @@ def run_compile(cmd, cwd, env, timeout_sec, profile_name):
         return {
             "timed_out": True,
             "exit_code": None,
-            "output": (exc.stdout or "") + (exc.stderr or ""),
+            "output": _timeout_text(exc.stdout) + _timeout_text(exc.stderr),
         }
 
 
@@ -207,8 +213,8 @@ def run_program(cmd, cwd, env, stdin_text, timeout_sec, profile_name):
         return {
             "timed_out": True,
             "exit_code": None,
-            "stdout": exc.stdout or "",
-            "stderr": exc.stderr or "",
+            "stdout": _timeout_text(exc.stdout),
+            "stderr": _timeout_text(exc.stderr),
         }
 
 

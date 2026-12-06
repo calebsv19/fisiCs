@@ -495,6 +495,7 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
         }
 
         case AST_BINARY_EXPRESSION: {
+            node->expr.pointerOperand = 0;
             size_t errorsBeforeOperands = getErrorCount();
             TypeInfo left = analyzeExpression(node->expr.left, scope);
             TypeInfo right = analyzeExpression(node->expr.right, scope);
@@ -542,6 +543,7 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                         left.isArray = false;
                         left.category = TYPEINFO_POINTER;
                         if (left.pointerDepth == 0) left.pointerDepth = 1;
+                        node->expr.pointerOperand = 1;
                         return left;
                     }
                     if (rightPtr && typeInfoIsInteger(&left)) {
@@ -553,6 +555,7 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                         right.isArray = false;
                         right.category = TYPEINFO_POINTER;
                         if (right.pointerDepth == 0) right.pointerDepth = 1;
+                        node->expr.pointerOperand = 2;
                         return right;
                     }
                     if (leftPtr || rightPtr) {
@@ -569,6 +572,7 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                         left.isArray = false;
                         left.category = TYPEINFO_POINTER;
                         if (left.pointerDepth == 0) left.pointerDepth = 1;
+                        node->expr.pointerOperand = 1;
                         return left;
                     }
                     if (leftPtr && rightPtr) {

@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Total resolved probe inventory audited: `3672`
-- Promoted stable coverage: `3650`
+- Total resolved probe inventory audited: `3678`
+- Promoted stable coverage: `3656`
 - Intentional probe-only coverage: `22`
 - Missing promotion candidates: `0`
-- Stable final tests scanned: `5685`
+- Stable final tests scanned: `5863`
 - Critical integrity errors: `0`
 - Ambiguous stem matches: `0`
 - Multi-owner best-rank matches: `568`
@@ -30,7 +30,7 @@
 
 ### Promoted Match Evidence
 
-- `explicit-id`: `567`
+- `explicit-id`: `573`
 - `id`: `1508`
 - `path`: `1573`
 - `stem`: `2`
@@ -60,7 +60,7 @@
 - Bucket `12`: promoted `293`, probe-only `0`, missing `0`
 - Bucket `13`: promoted `184`, probe-only `0`, missing `0`
 - Bucket `14`: promoted `587`, probe-only `1`, missing `0`
-- Bucket `15`: promoted `653`, probe-only `21`, missing `0`
+- Bucket `15`: promoted `659`, probe-only `21`, missing `0`
 
 ## Missing Promotion Candidates
 

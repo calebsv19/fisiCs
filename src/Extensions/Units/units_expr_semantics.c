@@ -42,6 +42,8 @@ typedef struct UnitsPointerAlias {
     const ASTNode* declaration;
     bool mayChange;
     bool scalarReadKnown;
+    bool rowOriginKnown;
+    bool erasesPointeeType;
     bool addressTaken;
     bool mayHaveEscapedOnBackedge;
     bool escaped;
@@ -482,6 +484,60 @@ static const FisicsUnitsAnnotation* lookup_address_target_units_annotation(Compi
     return NULL;
 }
 
+/* Follow only C operations that select storage within a homogeneous array.
+ * Pointer variables use the current flow fact, never their original initializer. */
+static const FisicsUnitsAnnotation* row_origin(CompilerContext* ctx, ASTNode* node, unsigned depth) {
+    if (!node || depth > 32) return NULL;
+    const FisicsUnitsAnnotation* ann = NULL;
+    switch (node->type) {
+        case AST_IDENTIFIER: {
+            UnitsPointerAlias* alias = find_units_pointer_alias(fisics_units_lookup_origin(ctx, node));
+            if (alias) return alias->rowOriginKnown ? alias->annotation : NULL;
+            ann = fisics_extension_lookup_units_annotation_binding(ctx, node);
+            break;
+        }
+        case AST_DOT_ACCESS: {
+            if (node->memberAccess.base->type != AST_IDENTIFIER) return NULL;
+            const ParsedType* base = lookup_bound_units_parsed_type(ctx, node->memberAccess.base);
+            if (!base) return NULL;
+            TypeInfo info = typeInfoFromParsedType(base, s_units_root_scope);
+            if (info.category != TYPEINFO_STRUCT) return NULL;
+            ASTNode* def = resolve_units_record_definition(base, &info, ctx);
+            ASTNode* field = NULL;
+            const ParsedType* slot = NULL;
+            if (!lookup_units_record_field(def, node->memberAccess.field, 0, &field, &slot)) return NULL;
+            for (size_t i = 0; i < field->varDecl.varCount; ++i)
+                if (astVarDeclTypeAt(field, i) == slot) {
+                    ann = fisics_extension_lookup_units_declarator_annotation(ctx, field, i);
+                    break;
+                }
+            break;
+        }
+        case AST_ARRAY_ACCESS:
+            /* C semantic analysis has already normalized the pointer operand. */
+            return row_origin(ctx, node->arrayAccess.array, depth + 1);
+        case AST_POINTER_DEREFERENCE:
+            return row_origin(ctx, node->pointerDeref.pointer, depth + 1);
+        case AST_UNARY_EXPRESSION:
+            if (node->expr.op && (!strcmp(node->expr.op, "&") || !strcmp(node->expr.op, "*")))
+                return row_origin(ctx, node->expr.left, depth + 1);
+            return NULL;
+        case AST_BINARY_EXPRESSION:
+            if (node->expr.pointerOperand == 1) return row_origin(ctx, node->expr.left, depth + 1);
+            if (node->expr.pointerOperand == 2) return row_origin(ctx, node->expr.right, depth + 1);
+            return NULL;
+        default:
+            return NULL;
+    }
+    if (!ann || !ann->resolved || ann->dimDuplicateCount > 1) return NULL;
+    const ParsedType* original = astVarDeclTypeAt(ann->node, ann->declaratorIndex);
+    if (!original || original->kind != TYPE_PRIMITIVE || !parsedTypeIsDirectArray(original) ||
+        original->pointerDepth || original->isComplex || original->isImaginary) return NULL;
+    for (size_t i = 0; i < original->derivationCount; ++i)
+        if (original->derivations[i].kind != TYPE_DERIVATION_ARRAY) return NULL;
+    return ann;
+}
+
 // Read inference starts at a named scalar and follows plain pointer copies.
 static bool known_scalar_read_source(CompilerContext* ctx, ASTNode* value,
                                      const FisicsUnitsAnnotation* ann) {
@@ -517,8 +573,11 @@ static void maybe_remember_units_pointer_alias(CompilerContext* ctx,
     }
     const FisicsUnitsAnnotation* ann =
         lookup_address_target_units_annotation(ctx, init ? init->expression : NULL, 0);
+    bool erasesType = typeInfoIsVoidPointer(&info);
+    const FisicsUnitsAnnotation* row = erasesType ? NULL : row_origin(ctx, init ? init->expression : NULL, 0);
     UnitsPointerAlias alias = {
-        .declaration = nameNode, .mayChange = mayChange, .addressTaken = addressTaken, .annotation = ann,
+        .declaration = nameNode, .mayChange = mayChange, .addressTaken = addressTaken,
+        .annotation = row ? row : ann, .rowOriginKnown = row != NULL, .erasesPointeeType = erasesType,
         .scalarReadKnown = known_scalar_read_source(ctx, init ? init->expression : NULL, ann)
     };
     s_units_pointer_aliases[s_units_pointer_alias_count++] = alias;
@@ -598,10 +657,11 @@ static void walk_alias_branches(CompilerContext* ctx, ASTNode* left, ASTNode* ri
     }
     for (size_t i = 0; i < count; ++i) {
         UnitsPointerAlias* alias = &s_units_pointer_aliases[i];
+        alias->rowOriginKnown &= saved[i].rowOriginKnown && alias->annotation == saved[i].annotation;
         alias->scalarReadKnown &= saved[i].scalarReadKnown && saved[i].annotation == alias->annotation;
         alias->escaped |= saved[i].escaped;
         alias->mayHaveEscapedOnBackedge |= saved[i].mayHaveEscapedOnBackedge;
-        if (alias->escaped || !units_annotations_same_concrete(saved[i].annotation, alias->annotation))
+        if (alias->escaped || (!alias->rowOriginKnown && !units_annotations_same_concrete(saved[i].annotation, alias->annotation)))
             alias->annotation = NULL;
     }
     free(saved);
@@ -1097,6 +1157,20 @@ static void validate_units_aggregate_initializer(CompilerContext* ctx,
 
 static void record_scalar_access(CompilerContext* ctx, ASTNode* access, ASTNode* pointer) {
     fisics_units_record_access_result(ctx, access);
+    if (fisics_extension_lookup_units_expr_result(ctx, access)) return;
+    const ParsedType* element = lookup_bound_units_parsed_type(ctx, access);
+    const FisicsUnitsAnnotation* row = row_origin(ctx, access, 0);
+    if (row && element) {
+        const ParsedType* original = astVarDeclTypeAt(row->node, row->declaratorIndex);
+        TypeInfo loaded = typeInfoFromParsedType(element, s_units_root_scope);
+        if ((loaded.category == TYPEINFO_FLOAT || loaded.category == TYPEINFO_INTEGER) &&
+            loaded.primitive == original->primitiveType && !loaded.isComplex && !loaded.isImaginary) {
+            fisics_extension_note_units_annotation_binding(ctx, access, row);
+            fisics_extension_set_units_expr_result_with_unit(ctx, access, row->dim, true,
+                                                              row->unitDef, row->unitResolved);
+            return;
+        }
+    }
     if (!pointer || pointer->type != AST_IDENTIFIER ||
         fisics_extension_lookup_units_expr_result(ctx, access)) return;
     UnitsPointerAlias* alias = find_units_pointer_alias(fisics_units_lookup_origin(ctx, pointer));
@@ -1301,8 +1375,11 @@ static void walk_expr_results(ASTNode* node, CompilerContext* ctx) {
                 UnitsPointerAlias* alias = find_units_pointer_alias(
                     fisics_units_lookup_origin(ctx, node->assignment.target));
                 if (alias) {
-                    alias->annotation = !alias->escaped && node->assignment.op && !strcmp(node->assignment.op, "=")
-                        ? lookup_address_target_units_annotation(ctx, node->assignment.value, 0) : NULL;
+                    ASTNode* value = !alias->escaped && node->assignment.op && !strcmp(node->assignment.op, "=")
+                        ? node->assignment.value : NULL;
+                    const FisicsUnitsAnnotation* row = alias->erasesPointeeType ? NULL : row_origin(ctx, value, 0);
+                    alias->rowOriginKnown = row != NULL;
+                    alias->annotation = row ? row : lookup_address_target_units_annotation(ctx, value, 0);
                     alias->scalarReadKnown = known_scalar_read_source(ctx, node->assignment.value, alias->annotation);
                 }
             } else {

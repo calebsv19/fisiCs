@@ -992,3 +992,23 @@ for spelling, indexed in [('deref', 0), ('index', 1)]:
         fisics_args=['--overlay=physics-units', *flags],
         clang_args=flags, expected_exit_code=0, expected_stdout='2 17\n',
     ))
+
+# Direct and indirect calls preserve the parameter contract through scalar typedefs.
+for mismatch, value, code in [('unit', 'FOOT', 4107), ('dimension', 'TIME', 4112)]:
+    for route, param, callback, line, column in [
+        ('direct_alias', 'Scalar', 0, 29, 13),
+        ('direct_builtin', 'double', 0, 29, 13),
+        ('typed_callback', 'Scalar', 1, 27, 7),
+    ]:
+        case_id = 'typedef_parameter_' + route + '_' + mismatch
+        DIAG_JSON_PROBES.append(DiagnosticJsonProbe(
+            probe_id='15__probe_' + case_id,
+            source=PROBE_DIR / 'diagnostics/15__typedef_unit_boundary.c',
+            note='The annotated parameter must reject the incompatible value at the call operand.',
+            fisics_args=['--overlay=physics-units', '-DPARAM=' + param, '-DVALUE=' + value,
+                         '-DCALLBACK=' + str(callback), '-c'],
+            allowed_exit_codes=(1,),
+            expected_diagnostics=[DiagnosticExpectation(code=code, line=line, column=column,
+                                                       severity='error', stage='extension')],
+            promoted_test_id='15__' + case_id,
+        ))

@@ -27,9 +27,10 @@ const FisicsUnitsCallArgContract* fisics_extension_lookup_units_call_arg_contrac
 #define FISICS_UNITS_RETURN_CONTRACT_INDEX ((size_t)-1)
 bool fisics_units_parse_type_contract(const struct ParsedType* type,
     FisicsDim8* dim, bool* resolved, const FisicsUnitDef** unit, bool* unitResolved);
-bool fisics_units_return_contracts_compatible(const struct ParsedType* a,
+bool fisics_units_scalar_parameter(const struct ParsedType* type);
+bool fisics_units_type_contracts_compatible(const struct ParsedType* a,
                                               const struct ParsedType* b);
 void fisics_units_note_function_return_contract(struct CompilerContext* ctx,
     struct ASTNode* node, const struct ParsedType* previous, struct ParsedType* current);
 
-void fisics_units_inherit_return_attributes(struct ParsedType* current,const struct ParsedType* previous);
+void fisics_units_inherit_type_attributes(struct ParsedType* current,const struct ParsedType* previous);

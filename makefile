@@ -1341,7 +1341,11 @@ test-binary-wave: $(BIN)
 		BINARY_MANIFEST="wave$(WAVE).json" python3 tests/binary/run_binary.py ./$(BIN); \
 	fi
 
-test-binary: test-binary-smoke test-binary-io test-binary-link test-binary-sdl test-binary-stdio test-binary-math test-binary-fortify test-binary-abi test-binary-corpus test-binary-header test-binary-diff
+.PHONY: test-binary-timeout-output
+test-binary-timeout-output:
+	@python3 tests/binary/test_timeout_output.py
+
+test-binary: test-binary-timeout-output test-binary-smoke test-binary-io test-binary-link test-binary-sdl test-binary-stdio test-binary-math test-binary-fortify test-binary-abi test-binary-corpus test-binary-header test-binary-diff
 
 test-binary-id: $(BIN)
 	@if [ -z "$(ID)" ]; then echo "ERROR: provide ID=<test_id>"; exit 2; fi

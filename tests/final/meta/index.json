@@ -1313,6 +1313,7 @@
     "15-torture-differential-storage-alias-repairs.json",
     "15-torture-differential-pointer-read-flow.json",
     "15-torture-differential-units-flow-repairs.json",
-    "15-torture-differential-units-join.json"
+    "15-torture-differential-units-join.json",
+    "15-torture-differential-row-tu-contracts.json"
   ]
 }

@@ -461,7 +461,8 @@ static bool cross_tu_clone_function_signature_from_ast(const Symbol* sym,
 
 static bool cross_tu_function_signatures_match(const FunctionSignature* lhs,
                                                const FunctionSignature* rhs,
-                                               Scope* scope) {
+                                               Scope* scope,
+                                               bool compareUnits) {
     if (!lhs || !rhs) return true;
     if (!lhs->hasPrototype || !rhs->hasPrototype) {
         if (!lhs->hasPrototype && !rhs->hasPrototype) {
@@ -489,6 +490,8 @@ static bool cross_tu_function_signatures_match(const FunctionSignature* lhs,
                                                       scope)) {
             return false;
         }
+        if (compareUnits && fisics_units_scalar_parameter(&lhs->params[i]) &&
+            !fisics_units_type_contracts_compatible(&lhs->params[i], &rhs->params[i])) return false;
     }
     return true;
 }
@@ -748,9 +751,10 @@ static void cross_tu_collect_symbol_cb(const Symbol* sym, void* userData) {
             bool sigCompat =
                 cross_tu_function_signatures_match(&prior->signature,
                                                    &currentSignature,
-                                                   ctx->globalScope);
+                                                   ctx->globalScope,
+                                                   cc_overlay_physics_units_enabled(ctx->compilerCtx));
             if (cc_overlay_physics_units_enabled(ctx->compilerCtx))
-                returnCompat = returnCompat && fisics_units_return_contracts_compatible(&prior->type,&currentType);
+                returnCompat = returnCompat && fisics_units_type_contracts_compatible(&prior->type,&currentType);
             if (returnCompat && sigCompat) continue;
             if (!cross_tu_set_type_conflict(ctx->conflict,
                                             SYMBOL_FUNCTION,

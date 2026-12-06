@@ -51,7 +51,9 @@ static const Case cases[]={
     {"record_pointer_alias", BODY, "Body *p;Body *alias=p;" TIME "alias->a[0]=dt;",4103},
     {"pointer_to_record_pointer", BODY, "Body **p;" TIME "(*p)->a[0]=dt;",4103},
     {"address_element_deref", BODY, "Body b;" TIME "*(&b.a[0])=dt;",4103},
-    {"raw_element_alias_unknown", BODY, "Body b;double *p=b.a;double q" D("time") "=*p;",0},
+    {"fixed_element_alias_mismatch", BODY, "Body b;double *p=b.a;double q" D("time") "=*p;",4103},
+    {"fixed_element_alias_match", BODY, "Body b;double *p=b.a;double q" D("acceleration") "=*p;",0},
+    {"erased_element_alias_unknown", BODY, "Body b;void *erased=b.a;double *p=erased;double q" D("time") "=*p;",0},
     {"record_parameter", BODY "void update(Body *b,double dt" D("time") "){b->a[0]=dt;}", "",4103},
     {"mixed_checksum", "struct S{double e" D("energy") ";double x" D("length") ";};", "struct S b;(void)(b.e+b.x);",4101},
 };

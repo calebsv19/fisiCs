@@ -147,6 +147,18 @@ static PhysicalFact access(CompilerContext *c, ASTNode *n) {
     storage = n->expr.left;
   if (raw_pointer(c, storage, 0))
     return physical_unknown(n, "raw pointer/cast storage is unverified");
+  const FisicsUnitsAnnotation *row = fisics_extension_lookup_units_annotation_binding(c, n);
+  if (n->type != AST_IDENTIFIER && row && row->node) {
+    const ParsedType *array = astVarDeclTypeAt(row->node, row->declaratorIndex);
+    if (array && parsedTypeIsDirectArray(array)) {
+      const ASTNode *declaration = row->node->varDecl.varNames[row->declaratorIndex];
+      PhysicalFact element = physical_type(c, array, declaration, false, true);
+      if (element.carrier && !element.type.representation) {
+        element.carrier = false;
+        f = element;
+      }
+    }
+  }
   if (base && union_access(c, base))
     return physical_unknown(n, "union/type-punning storage is unverified");
   PhysicalFact component;

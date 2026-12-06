@@ -64,6 +64,18 @@ def check(compiler,out):
     matrix=report('raw-matrix','main',ROOT/'tests/fixtures/solver_physics/structure.c',flags=[declared,literal],code=1)
     assert not matrix['scope']['enumeration_complete'] and matrix['strict_policy']['blocked']>0
 
+    row_source = ROOT/'tests/final/cases/15__row_origin.c'
+    for route, write, different, expected in [
+        (2, 1, 0, 'checked'), (2, 1, 1, 'contradictory'),
+        (4, 0, 1, 'contradictory'), (5, 0, 1, 'checked'),
+        (6, 1, 1, 'unchecked'), (8, 1, 1, 'contradictory'),
+    ]:
+        case = report(f'row-{route}-{write}-{different}', 'check', row_source,
+                      flags=[f'-DROUTE={route}', f'-DWRITE={write}', f'-DUSE_B={different}'], code=1)
+        sites = [o for o in case['obligations'] if o['operation'] == ('=' if write else 'argument')
+                 and o['site']['line'] == ({2:30, 6:42, 8:48}[route] if write else 63)]
+        assert len(sites) == 1 and sites[0]['state'] == expected, (route, sites)
+
     repeated=report('repeat','branch_scope');assert repeated==loop
     assert (out/'repeat.txt').read_bytes()==(out/'loop.txt').read_bytes()
     # Trust permissions require strict mode; invalid invocations preserve destinations.

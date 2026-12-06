@@ -145,11 +145,16 @@ const FisicsUnitsCallArgContract* fisics_extension_lookup_units_call_arg_contrac
 
 /* Unknown declarations do not assert a dimension. Contradictions are checked
  * only when both sides carry a resolved declaration. */
-bool fisics_units_return_contracts_compatible(const ParsedType* a, const ParsedType* b) {
+bool fisics_units_type_contracts_compatible(const ParsedType* a, const ParsedType* b) {
     FisicsDim8 ad, bd;
     bool ar=false, br=false, au=false, bu=false;
     const FisicsUnitDef *av=NULL, *bv=NULL;
     fisics_units_parse_type_contract(a,&ad,&ar,&av,&au);
     fisics_units_parse_type_contract(b,&bd,&br,&bv,&bu);
     return !ar || !br || (fisics_dim_equal(ad,bd) && (!au || !bu || av==bv));
+}
+
+bool fisics_units_scalar_parameter(const ParsedType* type) {
+    return type && type->kind == TYPE_PRIMITIVE && type->primitiveType != TOKEN_VOID &&
+           !type->pointerDepth && !type->derivationCount && !type->isFunctionPointer;
 }

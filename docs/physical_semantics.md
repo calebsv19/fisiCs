@@ -125,7 +125,9 @@ signature slots; matching callback signatures are not proofs of their bodies.
 
 Scalar field accesses and homogeneous array elements retain their declared kinds
 through the captured C access type. Direct dereference of an authored address is
-admitted. Untracked scalar-pointer aliases, void/record casts, union type punning,
+admitted. A fixed-origin row pointer can recover the authored homogeneous scalar
+element kind for reads and writes. Untracked scalar-pointer aliases, void/record
+casts, union type punning,
 and cast callable signatures remain unverified. Unsupported expression boundaries
 do not recover a kind by matching dimensions or by the destination's expected type.
 There is no general pointer/data-flow or whole-record provenance proof.

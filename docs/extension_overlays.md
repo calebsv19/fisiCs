@@ -749,6 +749,13 @@ The compiler does not infer per-slot dimensions for an unannotated heterogeneous
 matrix. Runtime values, layout and C ABI remain unchanged. Ordinary C and the
 opt-in overlay remain independent.
 
+A pointer to a row of an annotated homogeneous scalar array carries the element
+contract through decay, address-of, copies, reassignment and integer offsets.
+Reads and writes use the declaration reached on that path. This includes the
+address of a named struct object's annotated row. A join of different origins
+can leave the element contract unknown. The strict units report records the
+specific assignment or argument obligation.
+
 Use `make integration-units-access-contracts` for the focused driver checks.
 
 ## Declared function results
@@ -778,6 +785,16 @@ Known same-dimension concrete-unit differences require explicit conversion
 known external result-contract contradictions in either input order, using the
 existing cross-TU type-conflict diagnostic (`2000`). Its normal link path (`-o`)
 must analyze all translation units; a frontend-only inspection is not that gate.
+
+The normal multi-source link also compares each corresponding fixed scalar
+parameter of external prototypes. Known dimensions must agree. Two explicit
+concrete units must agree when the dimension matches. Missing annotations
+supply no claim and cannot mask a conflict between two other files. A conflict
+reports 2000 in any file order. Direct calls enforce the locally declared
+parameter contract when the scalar type is spelled through a typedef. A
+compatible definition inherits omitted fixed-parameter metadata from a prior
+file-scope prototype for subsequent calls and external signature comparison.
+A prototype inside a block supplies the local call contract in that block.
 
 Typed callbacks preserve declared result metadata through their C signature.
 Lexical binding controls legacy body inference, so a shadowing local callable
