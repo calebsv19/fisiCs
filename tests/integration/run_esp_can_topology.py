@@ -8,6 +8,7 @@ import copy
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
 import subprocess
 import tempfile
@@ -15,6 +16,8 @@ from typing import Any, Callable
 
 
 FISICS_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(FISICS_ROOT / "tools"))
+from graph_predecessor import pin
 DEFAULT_FIXTURE_ROOT = FISICS_ROOT / "tests/fixtures/esp_can_topology_v1"
 DEFAULT_BUILD_ROOT = FISICS_ROOT / "build/integration-esp-can-topology"
 
@@ -201,6 +204,8 @@ def validate_topology_intent(
 
 def emit_graphs(compiler: Path, fixture_root: Path, build_root: Path) -> dict[str, str]:
     build_root.mkdir(parents=True, exist_ok=True)
+    trust = build_root / "producer-pins"
+    os.environ["FISICS_GRAPH_TRUST_DIR"] = str(trust)
     for stem in ("signals", "supervisor"):
         run([
             str(compiler), "--overlay=physics-units,semantic-metadata",
@@ -209,6 +214,8 @@ def emit_graphs(compiler: Path, fixture_root: Path, build_root: Path) -> dict[st
             "--emit-units-metadata-json", str(build_root / f"{stem}.units.json"),
             "-c", str(fixture_root / f"{stem}.c"), "-o", str(build_root / f"{stem}.o"),
         ], label=f"compile {stem} metadata carrier")
+        units = build_root / f"{stem}.units.json"
+        pin(trust, units, sha256_path(units))
 
     canonical_write(build_root / "semantic.manifest.json", {
         "schema": "fisiCs.semantic_project_manifest", "schema_version": 1,
@@ -254,6 +261,8 @@ def emit_graphs(compiler: Path, fixture_root: Path, build_root: Path) -> dict[st
         run([str(compiler), *arguments, str(second)], label=f"repeat {kind} graph")
         require(first.read_bytes() == second.read_bytes(), f"{kind} graph is not byte deterministic")
         hashes[kind] = sha256_path(first)
+        if kind in ("semantic", "physical"):
+            pin(trust, first, hashes[kind])
     return hashes
 
 

@@ -14,14 +14,20 @@ EXAMPLES_BUILD = Path(os.environ.get('FISICS_EXAMPLES_BUILD_DIR', ROOT / 'build/
 sys.path.insert(0, str(ROOT / 'tools'))
 import attachment_handoff as api
 from physical_graph_provenance import produce
+from graph_predecessor import pin
 
 BUILD = EXAMPLES_BUILD / 'semantic_metadata/hardware_project'
 with tempfile.TemporaryDirectory(prefix='fisics-parent-proof-') as temp:
     root = Path(temp)
+    import shutil
+    trust = root / "producer-pins"
+    shutil.copytree(BUILD / "producer-pins", trust)
+    os.environ["FISICS_GRAPH_TRUST_DIR"] = str(trust)
     first = produce(COMPILER, BUILD / 'physical.manifest.json', root / 'first')
     second = produce(COMPILER, BUILD / 'physical.manifest.json', root / 'second')
     assert api.encoded(first) == api.encoded(second)
     bundle = root / 'first'
+    pin(trust, bundle / 'physical.graph.json', first['physical']['sha256'])
     hardware = json.loads((BUILD / 'hardware.manifest.json').read_text())
     hardware['physical_project_graph_path'] = str(bundle / 'physical.graph.json')
     manifest_path = bundle / 'hardware.manifest.json'

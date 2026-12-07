@@ -17,6 +17,8 @@ import run_esp_portable_c as intake
 
 
 FISICS_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(FISICS_ROOT / "tools"))
+from graph_predecessor import pin
 DEFAULT_CONTRACT = FISICS_ROOT / "tests/fixtures/esp_portable_c/e016_composition_v1.json"
 DEFAULT_BUILD_ROOT = FISICS_ROOT / "build/integration-esp-portable-c"
 FIXTURE_ROOT = FISICS_ROOT / "tests/fixtures/esp_portable_c"
@@ -334,6 +336,8 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="fisics-e016-composition-") as temporary_name:
         temporary = Path(temporary_name)
+        trust = temporary / "producer-pins"
+        os.environ["FISICS_GRAPH_TRUST_DIR"] = str(trust)
         combined_semantic = temporary / "combined.semantic.json"
         units_path = temporary / "normalized_signal_policy.units.json"
         object_path = temporary / "normalized_signal_policy.o"
@@ -346,6 +350,7 @@ def main() -> int:
         units_receipt = verify_units(units_path, source)
         intake.atomic_write(semantic_path, combined_semantic.read_bytes())
         intake.atomic_write(build_root / "normalized_signal_policy.units.json", units_path.read_bytes())
+        pin(trust, build_root / "normalized_signal_policy.units.json", intake.sha256_path(units_path))
 
         semantic_one = temporary / "semantic.one.json"
         semantic_two = temporary / "semantic.two.json"
@@ -355,6 +360,7 @@ def main() -> int:
         intake.require(semantic_one.read_bytes() == semantic_two.read_bytes(), "semantic project graph is not byte deterministic")
         semantic_receipt = verify_semantic_graph(semantic_one, contract)
         intake.atomic_write(build_root / "e016.semantic-project.graph.json", semantic_one.read_bytes())
+        pin(trust, build_root / "e016.semantic-project.graph.json", intake.sha256_path(semantic_one))
 
         unapproved_manifest = temporary / "unapproved.semantic-project.json"
         unapproved = intake.load_json(authored["semantic_project_manifest"])

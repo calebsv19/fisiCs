@@ -24,6 +24,13 @@ sm7_tmp="$(sed -n 's/^kept //p' "$tmpdir/sm7.stderr" | tail -1)"
 test -n "$sm7_tmp"
 test -f "$sm7_tmp/one.json"
 
+export FISICS_GRAPH_TRUST_DIR="$tmpdir/producer-pins"
+for artifact in "$sm7_tmp/one.json"; do
+  digest="$(shasum -a 256 <"$artifact")"
+  python3 "$ROOT/tools/graph_predecessor.py" "$FISICS_GRAPH_TRUST_DIR" "$artifact" "${digest%% *}"
+done
+
+
 cp tests/fixtures/semantic_metadata_sm8/project.hardware.json "$tmpdir/project.hardware.json"
 cp tests/fixtures/semantic_metadata_sm8/vendor.hardware.json "$tmpdir/vendor.hardware.json"
 cp tests/fixtures/semantic_metadata_sm8/hardware.topology.json "$tmpdir/hardware.topology.json"
@@ -386,5 +393,7 @@ if find "$tmpdir" -name '*.tmp.*' -print -quit | grep -q .; then
   echo "ERROR: hardware graph left temporary output files" >&2
   exit 1
 fi
+
+python3 tests/integration/test_graph_predecessors.py "$BIN" "$tmpdir/hardware.manifest.json" "$tmpdir"
 
 echo "hardware project graph integration passed"

@@ -2,6 +2,8 @@
 
 #include "Compiler/physical_project_graph.h"
 #include "Compiler/graph_source_snapshot.h"
+#include "Compiler/graph_predecessor.h"
+#include "Compiler/graph_work.h"
 
 #include <errno.h>
 #include <math.h>
@@ -79,7 +81,7 @@ static bool canonical_name(const char* text) {
     return text && fisics_semantic_metadata_is_canonical_name(text, &detail);
 }
 
-static bool read_json_file(const char* path, FisicsJsonValue** out,
+static bool read_json_file(const char* path, FisicsJsonValue** out, bool* verified,
                            FisicsSemanticProjectDiagnostic* d) {
     struct stat st;
     if (!path || stat(path, &st) != 0 || !S_ISREG(st.st_mode)) {
@@ -96,6 +98,7 @@ static bool read_json_file(const char* path, FisicsJsonValue** out,
     if (fclose(f) != 0) ok = false;
     if (!ok) { free(bytes); diag(d, "failed to read complete physical project input: %s", path); return false; }
     bytes[n] = '\0'; FisicsJsonDiagnostic jd = {0};
+    if (!fisics_graph_predecessor(path, bytes, n, verified, d)) { free(bytes); return false; }
     ok = fisics_json_parse(bytes, n, out, &jd);
     free(bytes);
     if (!ok) diag(d, "invalid physical project JSON %s: %s", path, jd.message);
@@ -182,10 +185,10 @@ static void free_semantic_input(SemanticInput* in) {
     free(in->edges); memset(in, 0, sizeof(*in));
 }
 
-static bool parse_semantic_graph(const char* path, SemanticInput* out,
+static bool parse_semantic_graph(const char* path, SemanticInput* out, bool* verified,
                                  FisicsSemanticProjectDiagnostic* d) {
     memset(out, 0, sizeof(*out)); FisicsJsonValue* root = NULL;
-    if (!read_json_file(path, &root, d)) return false;
+    if (!read_json_file(path, &root, verified, d)) return false;
     static const char* const root_fields[] = {"schema","schema_version","producer","project","complete",
         "translation_units","allowed_external_targets","records","edges"};
     uint64_t version = 0;
@@ -312,7 +315,8 @@ static bool parse_units_artifact(const char* path, FisicsPhysicalSourceReceipt* 
                                  FisicsPhysicalUnitsBinding** bindings, size_t* binding_count,
                                  FisicsSemanticProjectDiagnostic* d) {
     FisicsJsonValue* root = NULL;
-    if (!read_json_file(path, &root, d)) return false;
+    bool verified = false;
+    if (!read_json_file(path, &root, &verified, d)) return false;
     static const char* const fields[] = {"schema","schema_version","producer","analysis_contract","source",
         "dimension_system","unit_registry","overlay_enabled","complete","attachments"};
     uint64_t version = 0;
@@ -369,6 +373,7 @@ static bool parse_units_artifact(const char* path, FisicsPhysicalSourceReceipt* 
             !parse_dimension(fisics_json_object_get(value,"dimension"),&b->dimension_text,b->dimension)) {
             diag(d,"units metadata attachment %zu is invalid: %s",i,path); goto attachment_fail;
         }
+        b->predecessor_verified = verified;
         b->binding_id=dup_text(id->as.text); b->symbol_name=dup_text(name->as.text);
         if (stable->type==FISICS_JSON_STRING) b->symbol_stable_id=dup_text(stable->as.text);
         if (!b->binding_id||!b->symbol_name||(stable->type==FISICS_JSON_STRING&&!b->symbol_stable_id)) goto attachment_oom;
@@ -478,7 +483,17 @@ static bool validate_contracts(FisicsPhysicalProjectGraph* g,const SemanticInput
 }
 
 static size_t contract_for_target(const FisicsPhysicalProjectGraph* g,const char* target){
-    for(size_t i=0;i<g->contract_count;++i)if(g->contracts[i].subject_kind==FISICS_PHYSICAL_SUBJECT_SEMANTIC_ID&&strcmp(g->contracts[i].subject_id,target)==0)return i;return SIZE_MAX;
+    size_t lo = 0, hi = g->contract_count;
+    while (lo < hi) {
+        size_t mid = lo + (hi - lo) / 2;
+        const FisicsPhysicalContract* c = &g->contracts[mid];
+        int order = (int)c->subject_kind - (int)FISICS_PHYSICAL_SUBJECT_SEMANTIC_ID;
+        if (!order) order = strcmp(c->subject_id, target);
+        if (!order) return mid;
+        if (order < 0) lo = mid + 1;
+        else hi = mid;
+    }
+    return SIZE_MAX;
 }
 
 static bool apply_coverage(FisicsPhysicalProjectGraph* g,const FisicsPhysicalProjectManifest* manifest,FisicsSemanticProjectDiagnostic* d){
@@ -510,7 +525,8 @@ bool fisics_physical_project_graph_build(const FisicsPhysicalProjectManifest* ma
         if (!add_input_size(manifest->units_metadata_paths[i], &total_input_bytes, d)) return false;
     for (size_t i = 0; i < manifest->catalog_path_count; ++i)
         if (!add_input_size(manifest->catalog_paths[i], &total_input_bytes, d)) return false;
-    if(!parse_semantic_graph(manifest->semantic_graph_path,&in,d))return false;
+    bool semantic_verified = false;
+    if(!parse_semantic_graph(manifest->semantic_graph_path,&in,&semantic_verified,d))return false;
     if(strcmp(in.project_id,manifest->project_id)!=0){diag(d,"physical project_id %s does not match semantic project %s",manifest->project_id,in.project_id);goto fail;}
     if(manifest->units_metadata_path_count!=in.source_count){diag(d,"physical project requires exactly one units receipt for every semantic translation unit");goto fail;}
     out->project_id=dup_text(manifest->project_id);out->manifest_path=dup_text(manifest->manifest_path);out->semantic_graph_path=dup_text(manifest->semantic_graph_path);out->semantic_project_id=dup_text(in.project_id);
@@ -521,6 +537,9 @@ bool fisics_physical_project_graph_build(const FisicsPhysicalProjectManifest* ma
         if(count){FisicsPhysicalUnitsBinding* grown=(FisicsPhysicalUnitsBinding*)realloc(out->bindings,(out->binding_count+count)*sizeof(*out->bindings));if(!grown){for(size_t j=0;j<count;++j)free_binding(&local[j]);free(local);diag(d,"out of memory merging units bindings");goto fail;}out->bindings=grown;memcpy(out->bindings+out->binding_count,local,count*sizeof(*local));out->binding_count+=count;}free(local);
     }
     qsort(out->receipts,out->receipt_count,sizeof(*out->receipts),compare_receipts);qsort(out->bindings,out->binding_count,sizeof(*out->bindings),compare_bindings);
+    size_t work;
+    if (!graph_work_limit(&work, d)) goto fail;
+    if (!graph_charge_join(&work, out->receipt_count, in.source_count, d)) goto fail;
     out->registry_fingerprint=fisics_unit_registry_fingerprint();
     for(size_t i=0;i<out->receipt_count;++i){if(out->receipts[i].registry_fingerprint!=out->registry_fingerprint){diag(d,"units registry fingerprint mismatch: %s",out->receipts[i].artifact_path);goto fail;}bool found=false;for(size_t j=0;j<in.source_count;++j)if(strcmp(out->receipts[i].source_path,in.source_paths[j])==0&&out->receipts[i].source_hash==in.source_hashes[j]&&out->receipts[i].source_length==in.source_lengths[j]){found=true;break;}if(!found){diag(d,"units receipt does not match a semantic translation unit: %s",out->receipts[i].source_path);goto fail;}if(i&&strcmp(out->receipts[i-1u].source_path,out->receipts[i].source_path)==0){diag(d,"duplicate units source receipt: %s",out->receipts[i].source_path);goto fail;}}
     for(size_t i=1;i<out->binding_count;++i)if(strcmp(out->bindings[i-1u].binding_id,out->bindings[i].binding_id)==0){diag(d,"duplicate units binding_id: %s",out->bindings[i].binding_id);goto fail;}
@@ -531,8 +550,24 @@ bool fisics_physical_project_graph_build(const FisicsPhysicalProjectManifest* ma
     out->semantic_edges=in.edges;out->semantic_edge_count=in.edge_count;in.edges=NULL;in.edge_count=0;
     lookup.records=out->semantic_records;lookup.record_count=out->semantic_record_count;
     lookup.edges=out->semantic_edges;lookup.edge_count=out->semantic_edge_count;
+    /* Each contract can resolve a subject, frame and reference identity. */
+    if (!graph_charge_join(&work, out->binding_count, lookup.record_count, d) ||
+        !graph_charge_join(&work, out->contract_count, out->binding_count, d) ||
+        !graph_charge_join(&work, out->contract_count, 3 * (lookup.record_count + lookup.external_count), d))
+        goto fail;
     join_bindings(out);
     if(!validate_contracts(out,&lookup,manifest,d)||!apply_coverage(out,manifest,d))goto fail;
+    for (size_t i = 0; i < out->contract_count; ++i) {
+        FisicsPhysicalContract* c = &out->contracts[i];
+        if (c->state != FISICS_PHYSICAL_STATE_SOURCE_COMPATIBLE) continue;
+        if (semantic_verified && out->bindings[c->binding_index].predecessor_verified) continue;
+        if (manifest->evidence_policy == FISICS_PHYSICAL_EVIDENCE_REQUIRE_SOURCE) {
+            diag(d, "physical contract %s lacks independent predecessor evidence", c->contract_id);
+            goto fail;
+        }
+        c->state = FISICS_PHYSICAL_STATE_SOURCE_UNVERIFIED;
+        ++out->unverified_contract_count;
+    }
     free_semantic_input(&in);return true;
 fail:
     free_semantic_input(&in);fisics_physical_project_graph_free(out);return false;

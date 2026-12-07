@@ -752,3 +752,7 @@ device/port instance and carry time, uncertainty, calibration identity, health,
 and provenance. A simulation consumer may bind the same physical composition graph contract and hardware compatibility graph
 device model to geometry and dynamics. Neither later layer may rewrite physical composition graph
 physical meaning or promote hardware compatibility graph declaration state without new evidence.
+
+## Trusted physical predecessor
+
+Supply the independently retained SHA-256 of the compiler-produced physical graph in the caller's receipt directory. The hardware reader checks the digest over the bytes it consumes, compares the unit registry fingerprint with its own, and checks the selected attachment's record index and dimension. An unpinned physical input carries at most `source_unverified` for a source claim. The strict hardware policy rejects that claim. The permissive policy can still compare declarations and retains their evidence state on the signal binding. These results describe static compatibility. See [physical predecessor verification](semantic_metadata_physical_composition_contract.md#independent-predecessor-verification) for receipt installation and the work allowance.

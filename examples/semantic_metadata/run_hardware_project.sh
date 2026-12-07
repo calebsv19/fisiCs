@@ -65,9 +65,21 @@ FISICS_MAX_PROCS=0 "$BIN" \
   --semantic-project-manifest "$OUT/semantic.manifest.json" \
   --emit-semantic-project-graph-json "$OUT/semantic.graph.json"
 
+export FISICS_GRAPH_TRUST_DIR="$OUT/producer-pins"
+for artifact in "$OUT/semantic.graph.json" "$OUT/controller.units.json" "$OUT/signals.units.json"; do
+  digest="$(shasum -a 256 <"$artifact")"
+  python3 "$ROOT/tools/graph_predecessor.py" "$FISICS_GRAPH_TRUST_DIR" "$artifact" "${digest%% *}"
+done
+
+
 FISICS_MAX_PROCS=0 "$BIN" \
   --physical-project-manifest "$OUT/physical.manifest.json" \
   --emit-physical-project-graph-json "$OUT/physical.graph.json"
+for artifact in "$OUT/physical.graph.json"; do
+  digest="$(shasum -a 256 <"$artifact")"
+  python3 "$ROOT/tools/graph_predecessor.py" "$FISICS_GRAPH_TRUST_DIR" "$artifact" "${digest%% *}"
+done
+
 
 FISICS_MAX_PROCS=0 "$BIN" \
   --hardware-project-manifest "$OUT/hardware.manifest.json" \

@@ -697,3 +697,17 @@ external-declaration consistency checker. Existing physical/semantic/hardware gr
 v1 readers do not import that receipt. Graph consumption needs an explicit future
 adapter; a source strict verdict or matching cross-TU signature is not a static
 project-graph or runtime physical acceptance verdict.
+
+## Independent predecessor verification
+
+A physical contract can report `source_compatible` when both its semantic graph and its units metadata match SHA-256 digests supplied by the caller and its local record, attachment, source and unit joins succeed. Obtain the expected digests from a trusted producer that built the artifacts with known source and inputs. Keep the receipt directory under that caller's control, separate from imported bundles. Install each producer digest against the artifact's current canonical path before invoking the compiler.
+
+```sh
+export FISICS_GRAPH_TRUST_DIR="$(mktemp -d)"
+python3 tools/graph_predecessor.py "$FISICS_GRAPH_TRUST_DIR" "$semantic_graph" "$producer_semantic_sha256"
+python3 tools/graph_predecessor.py "$FISICS_GRAPH_TRUST_DIR" "$units_metadata" "$producer_units_sha256"
+```
+
+Repeat the last command for each compiler-emitted units artifact. Use a fresh directory for a new build. The compiler hashes the buffer it parses. A stale or malformed pin fails assembly before publication. A missing pin produces `source_unverified` under `report_unverified` and rejects a source contract under `require_for_source_contracts`. External declarations retain their catalog origin. After relocation, reinstall the independently retained digest against the new path. Frozen builds use the caller's verified closure digest to bind staged units.
+
+The offline physical and hardware readers each reserve up to 67,108,864 estimated join comparisons per graph. Set `FISICS_GRAPH_JOIN_LIMIT` to a positive decimal integer up to that ceiling to impose a smaller allowance. The estimate accounts for combinations of inputs before scanning and can exceed the actual number of comparisons. Reducing the allowance preserves the output of admitted graphs.

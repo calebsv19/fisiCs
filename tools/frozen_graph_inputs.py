@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 import attachment_handoff as api
+from graph_predecessor import pin
 
 SCHEMA = 'fisiCs.frozen_graph_inputs'
 ROOTS = ('semantic', 'physical', 'hardware', 'attachments')
@@ -229,6 +230,12 @@ def build(compiler, snapshot, expected_sha256, output):
     env = {'PATH': os.defpath, 'FISICS_MAX_PROCS': '0',
            'FISICS_GRAPH_SOURCE_SNAPSHOT': str(output / 'snapshot/sources')}
 
+    trust = output / 'producer-pins'
+    env['FISICS_GRAPH_TRUST_DIR'] = str(trust)
+    for entry in receipt['inputs']:
+        if entry['role'] == 'units_metadata':
+            pin(trust, output / 'snapshot' / entry['path'], entry['sha256'])
+
     def staged(owner, value):
         return str(output / 'snapshot' / captured[resolve(owner, value)][2])
 
@@ -258,6 +265,8 @@ def build(compiler, snapshot, expected_sha256, output):
             data = api.read(output / (kind + '.graph.json'))
             api.need(first is None or data == first, 'nondeterministic frozen graph')
             first = data
+        if kind in ('semantic', 'physical'):
+            pin(trust, output / (kind + '.graph.json'), api.sha(first))
         api.need(manifest_path.read_bytes() == api.encoded(effective), 'effective manifest changed')
     verify(output / 'snapshot', expected_sha256)
     api.need(binary_sha(compiler) == receipt['compiler_sha256'], 'compiler changed during replay')

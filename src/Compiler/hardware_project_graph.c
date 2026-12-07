@@ -2,6 +2,9 @@
 
 #include "Compiler/hardware_project_graph.h"
 #include "Compiler/graph_source_snapshot.h"
+#include "Compiler/graph_predecessor.h"
+#include "Compiler/graph_work.h"
+#include "Extensions/Units/units_registry.h"
 
 #include <errno.h>
 #include <stdarg.h>
@@ -22,6 +25,7 @@
 #define HARDWARE_MAX_STRING 4096u
 
 typedef struct PhysicalContractInput {
+  size_t source_index;
   char *id;
   char *quantity_kind;
   char *value_form;
@@ -36,6 +40,7 @@ typedef struct PhysicalInput {
   FisicsHardwareStringList source_paths;
   PhysicalContractInput *contracts;
   size_t contract_count;
+  size_t work_remaining;
 } PhysicalInput;
 
 static void diag(FisicsSemanticProjectDiagnostic *d, const char *fmt, ...) {
@@ -137,7 +142,7 @@ static bool parse_hex64(const char *text, uint64_t *out) {
 
 static bool read_json_file(const char *path, uint64_t *aggregate,
                            FisicsJsonValue **out, uint64_t *out_hash,
-                           size_t *out_length,
+                           size_t *out_length, bool *verified,
                            FisicsSemanticProjectDiagnostic *d) {
   struct stat st;
   if (!path || stat(path, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size < 0) {
@@ -169,6 +174,10 @@ static bool read_json_file(const char *path, uint64_t *aggregate,
   }
   bytes[length] = '\0';
   FisicsJsonDiagnostic jd = {0};
+  if (verified && !fisics_graph_predecessor(path, bytes, length, verified, d)) {
+    free(bytes);
+    return false;
+  }
   ok = fisics_json_parse((const char *)bytes, length, out, &jd);
   if (!ok)
     diag(d, "invalid hardware project JSON %s: %s", path, jd.message);
@@ -356,7 +365,7 @@ static void free_physical_input(PhysicalInput *input) {
   free(input->project_id);
   free(input->registry_fingerprint);
   free_string_list(&input->source_paths);
-  for (size_t i = 0; i < input->contract_count; ++i) {
+  for (size_t i = 0; input->contracts && i < input->contract_count; ++i) {
     free(input->contracts[i].id);
     free(input->contracts[i].quantity_kind);
     free(input->contracts[i].value_form);
@@ -381,12 +390,47 @@ static bool parse_dim8(const FisicsJsonValue *value, int8_t out[8]) {
   return true;
 }
 
+static int compare_contract_ids(const void *left, const void *right) {
+  const PhysicalContractInput *a = left, *b = right;
+  return strcmp(a->id, b->id);
+}
+
+static bool contract_evidence_matches(const FisicsJsonValue *root,
+                                      const FisicsJsonValue *contract,
+                                      const char *state, const int8_t dimension[8],
+                                      const FisicsHardwareStringList *sources) {
+  const char *origin = string_value(contract, "evidence_origin");
+  const FisicsJsonValue *binding = fisics_json_object_get(contract, "binding_index");
+  const FisicsJsonValue *record = fisics_json_object_get(contract, "record_index");
+  if (!origin || !binding || !record) return false;
+  if (!strcmp(state, "external_declared"))
+    return !strcmp(origin, "catalog_declaration") && binding->type == FISICS_JSON_NULL &&
+           record->type == FISICS_JSON_NULL;
+  size_t ri, bi, binding_record;
+  if (!fisics_json_integer_size(record, &ri)) return false;
+  if (!strcmp(state, "source_unverified")) return !strcmp(origin, "none");
+  const FisicsJsonValue *bindings = fisics_json_object_get(root, "units_bindings");
+  if (strcmp(origin, "compiler_units_attachment") || !bindings ||
+      bindings->type != FISICS_JSON_ARRAY || !fisics_json_integer_size(binding, &bi) ||
+      bi >= bindings->as.array.count) return false;
+  const FisicsJsonValue *item = bindings->as.array.items[bi];
+  const FisicsJsonValue *dim = fisics_json_object_get(item, "dimension");
+  const char *file = string_value(fisics_json_object_get(item, "source"), "file");
+  if (!file || !sources->count ||
+      !bsearch(&file, sources->items, sources->count, sizeof(*sources->items), compare_text_ptrs)) return false;
+  int8_t vector[8];
+  return fisics_json_integer_size(fisics_json_object_get(item, "record_index"), &binding_record) &&
+         ri == binding_record && parse_dim8(fisics_json_object_get(dim, "vector"), vector) &&
+         memcmp(vector, dimension, sizeof(vector)) == 0;
+}
+
 static bool parse_physical_graph(const char *path, const char *expected_project,
                                  uint64_t *aggregate, PhysicalInput *out,
                                  uint64_t *out_hash, size_t *out_length,
                                  FisicsSemanticProjectDiagnostic *d) {
   FisicsJsonValue *root = NULL;
-  if (!read_json_file(path, aggregate, &root, out_hash, out_length, d))
+  bool verified = false;
+  if (!read_json_file(path, aggregate, &root, out_hash, out_length, &verified, d))
     return false;
   static const char *const fields[] = {
       "schema",           "schema_version",
@@ -431,7 +475,10 @@ static bool parse_physical_graph(const char *path, const char *expected_project,
     diag(d, "invalid hardware input unit registry fingerprint");
     goto fail;
   }
-  (void)fingerprint;
+  if (fingerprint != fisics_unit_registry_fingerprint()) {
+    diag(d, "hardware predecessor unit registry fingerprint mismatch");
+    goto fail;
+  }
   out->project_id = dup_text(expected_project);
   out->registry_fingerprint = dup_text(fp);
   if (!out->project_id || !out->registry_fingerprint)
@@ -470,6 +517,8 @@ static bool parse_physical_graph(const char *path, const char *expected_project,
       goto oom;
   }
 
+  if (out->source_paths.count > 1)
+    qsort(out->source_paths.items, out->source_paths.count, sizeof(char *), compare_text_ptrs);
   const FisicsJsonValue *quantities =
       fisics_json_object_get(root, "quantity_kinds");
   const FisicsJsonValue *contracts =
@@ -519,6 +568,12 @@ static bool parse_physical_graph(const char *path, const char *expected_project,
       goto oom;
     }
   }
+  if (!graph_charge_join(&out->work_remaining, contracts->as.array.count, quantities->as.array.count, d)) {
+    for (size_t j = 0; j < quantities->as.array.count; ++j) free(quantity_ids[j]);
+    free(quantity_ids);
+    free(quantity_dims);
+    goto fail;
+  }
   out->contract_count = contracts->as.array.count;
   out->contracts = (PhysicalContractInput *)calloc(out->contract_count,
                                                    sizeof(*out->contracts));
@@ -565,11 +620,12 @@ static bool parse_physical_graph(const char *path, const char *expected_project,
       goto fail;
     }
     PhysicalContractInput *target = &out->contracts[i];
+    target->source_index = i;
     target->id = dup_text(id);
     target->quantity_kind = dup_text(quantity);
     target->value_form = dup_text(form_kind);
     target->reference_kind = dup_text(reference_kind);
-    target->state = dup_text(state);
+    target->state = dup_text(!verified && !strcmp(state, "source_compatible") ? "source_unverified" : state);
     bool found = false;
     for (size_t j = 0; j < quantities->as.array.count; ++j) {
       if (strcmp(quantity_ids[j], quantity) == 0) {
@@ -579,8 +635,9 @@ static bool parse_physical_graph(const char *path, const char *expected_project,
       }
     }
     if (!target->id || !target->quantity_kind || !target->value_form ||
-        !target->reference_kind || !target->state || !found) {
-      diag(d, "hardware input physical contract has unresolved quantity: %s",
+        !target->reference_kind || !target->state || !found ||
+        !contract_evidence_matches(root, c, state, target->dimension, &out->source_paths)) {
+      diag(d, "hardware input physical contract has inconsistent quantity or evidence: %s",
            quantity);
       for (size_t j = 0; j < quantities->as.array.count; ++j)
         free(quantity_ids[j]);
@@ -593,6 +650,15 @@ static bool parse_physical_graph(const char *path, const char *expected_project,
     free(quantity_ids[i]);
   free(quantity_ids);
   free(quantity_dims);
+  if (out->contract_count > 1) {
+    qsort(out->contracts, out->contract_count, sizeof(*out->contracts), compare_contract_ids);
+    for (size_t i = 1; i < out->contract_count; ++i) {
+      if (!strcmp(out->contracts[i-1].id, out->contracts[i].id)) {
+        diag(d, "duplicate hardware predecessor physical contract ID");
+        goto fail;
+      }
+    }
+  }
   fisics_json_free(root);
   return true;
 
@@ -1359,7 +1425,7 @@ static bool parse_catalog(const char *path, uint64_t *aggregate,
   FisicsJsonValue *root = NULL;
   uint64_t hash = 0;
   size_t length = 0;
-  if (!read_json_file(path, aggregate, &root, &hash, &length, d))
+  if (!read_json_file(path, aggregate, &root, &hash, &length, NULL, d))
     return false;
   static const char *const fields[] = {
       "schema",       "schema_version", "catalog_id",    "authority",
@@ -1511,7 +1577,7 @@ static bool parse_topology(const char *path, const char *project_id,
   FisicsJsonValue *root = NULL;
   uint64_t hash = 0;
   size_t length = 0;
-  if (!read_json_file(path, aggregate, &root, &hash, &length, d))
+  if (!read_json_file(path, aggregate, &root, &hash, &length, NULL, d))
     return false;
   static const char *const fields[] = {
       "schema", "schema_version", "project_id",  "nodes",
@@ -1777,9 +1843,14 @@ fail:
 }
 
 static size_t find_node(const FisicsHardwareProjectGraph *g, const char *id) {
-  for (size_t i = 0; i < g->node_count; ++i)
-    if (!strcmp(g->nodes[i].id, id))
-      return i;
+  size_t lo = 0, hi = g->node_count;
+  while (lo < hi) {
+    size_t mid = lo + (hi - lo) / 2;
+    int order = strcmp(g->nodes[mid].id, id);
+    if (!order) return mid;
+    if (order < 0) lo = mid + 1;
+    else hi = mid;
+  }
   return SIZE_MAX;
 }
 static size_t find_bus_profile(const FisicsHardwareProjectGraph *g,
@@ -1815,15 +1886,25 @@ static size_t find_driver(const FisicsHardwareProjectGraph *g,
   return SIZE_MAX;
 }
 static size_t find_bus(const FisicsHardwareProjectGraph *g, const char *id) {
-  for (size_t i = 0; i < g->bus_count; ++i)
-    if (!strcmp(g->buses[i].id, id))
-      return i;
+  size_t lo = 0, hi = g->bus_count;
+  while (lo < hi) {
+    size_t mid = lo + (hi - lo) / 2;
+    int order = strcmp(g->buses[mid].id, id);
+    if (!order) return mid;
+    if (order < 0) lo = mid + 1;
+    else hi = mid;
+  }
   return SIZE_MAX;
 }
 static size_t find_device(const FisicsHardwareProjectGraph *g, const char *id) {
-  for (size_t i = 0; i < g->device_count; ++i)
-    if (!strcmp(g->devices[i].id, id))
-      return i;
+  size_t lo = 0, hi = g->device_count;
+  while (lo < hi) {
+    size_t mid = lo + (hi - lo) / 2;
+    int order = strcmp(g->devices[mid].id, id);
+    if (!order) return mid;
+    if (order < 0) lo = mid + 1;
+    else hi = mid;
+  }
   return SIZE_MAX;
 }
 
@@ -1848,6 +1929,21 @@ static bool resolve_graph(const FisicsHardwareProjectManifest *manifest,
                           const PhysicalInput *physical,
                           FisicsHardwareProjectGraph *g,
                           FisicsSemanticProjectDiagnostic *d) {
+  size_t work = physical->work_remaining;
+  size_t claims = 0, model_ports = 0, endpoints = 0, spaces = 0;
+  for (size_t i = 0; i < g->connection_count; ++i) claims += g->connections[i].claim_count;
+  for (size_t i = 0; i < g->board_profile_count; ++i) endpoints += g->board_profiles[i].endpoint_count;
+  for (size_t i = 0; i < g->bus_profile_count; ++i) spaces += g->bus_profiles[i].space_count;
+  for (size_t i = 0; i < g->device_model_count; ++i)
+    model_ports += g->device_models[i].attachment_port_count + g->device_models[i].physical_port_count;
+  size_t connections = g->connection_count + claims;
+  size_t bindings = g->signal_binding_count;
+  if (!graph_charge_join(&work, connections, connections + endpoints + spaces + g->bus_count, d) ||
+      !graph_charge_join(&work, bindings, bindings + physical->contract_count + model_ports, d) ||
+      !graph_charge_join(&work, g->node_count, g->board_profile_count, d) ||
+      !graph_charge_join(&work, g->bus_count, g->bus_profile_count + endpoints + g->bus_count, d) ||
+      !graph_charge_join(&work, g->device_count, g->device_model_count + g->driver_contract_count, d) ||
+      !graph_charge_join(&work, g->device_count, model_ports, d)) return false;
   for (size_t i = 0; i < g->node_count; ++i) {
     size_t profile = find_board_profile(g, &g->nodes[i].board_profile);
     if (profile == SIZE_MAX) {
@@ -2108,6 +2204,11 @@ static bool resolve_graph(const FisicsHardwareProjectManifest *manifest,
     }
   }
   for (size_t i = 0; i < g->device_count; ++i) {
+    const FisicsHardwareDeviceModel *model = &g->device_models[g->devices[i].model_index];
+    if (!graph_charge_join(&work, model->attachment_port_count, g->connection_count, d) ||
+        !graph_charge_join(&work, model->physical_port_count, bindings, d)) return false;
+  }
+  for (size_t i = 0; i < g->device_count; ++i) {
     FisicsHardwareDevice *device = &g->devices[i];
     FisicsHardwareDeviceModel *model = &g->device_models[device->model_index];
     for (size_t p = 0; p < model->attachment_port_count; ++p)
@@ -2183,19 +2284,15 @@ static bool resolve_graph(const FisicsHardwareProjectManifest *manifest,
              device->id, b->physical_port_id);
         return false;
       }
-    size_t contract = SIZE_MAX;
-    for (size_t c = 0; c < physical->contract_count; ++c)
-      if (!strcmp(physical->contracts[c].id, b->physical_contract_id)) {
-        contract = c;
-        break;
-      }
-    if (contract == SIZE_MAX) {
+    PhysicalContractInput key = {.id = b->physical_contract_id};
+    const PhysicalContractInput *pc = physical->contract_count ?
+        bsearch(&key, physical->contracts, physical->contract_count, sizeof(key), compare_contract_ids) : NULL;
+    if (!pc) {
       diag(d, "signal binding %s references missing physical contract %s",
            b->id, b->physical_contract_id);
       return false;
     }
-    b->physical_contract_index = contract;
-    const PhysicalContractInput *pc = &physical->contracts[contract];
+    b->physical_contract_index = pc->source_index;
     if (manifest->evidence_policy == FISICS_HARDWARE_EVIDENCE_REQUIRE_SOURCE &&
         strcmp(pc->state, "source_compatible")) {
       diag(d, "signal binding %s requires source_compatible physical evidence",
@@ -2276,6 +2373,7 @@ bool fisics_hardware_project_graph_build(
   }
   uint64_t aggregate = 0;
   PhysicalInput physical = {0};
+  if (!graph_work_limit(&physical.work_remaining, d)) goto fail;
   if (!parse_physical_graph(manifest->physical_graph_path, manifest->project_id,
                             &aggregate, &physical, &out->physical_graph_hash,
                             &out->physical_graph_length, d))

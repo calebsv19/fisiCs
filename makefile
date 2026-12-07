@@ -43,6 +43,9 @@ endif
 FISICS_MEMCHECK_RUNTIME_RELPATH ?= build/$(BUILD_PROFILE)/libfisics_memcheck_runtime.a
 BASE_CFLAGS = -Wall -Wextra -Wpedantic $(LLVM_CFLAGS) $(CODEGEN_DEFS) $(PARSER_DEFS) -DDEFAULT_INCLUDE_PATHS=\"$(DEFAULT_INCLUDE_PATHS)\" -DFISICS_VERSION=\"$(RELEASE_VERSION)\" -DFISICS_MEMCHECK_RUNTIME_RELPATH=\"$(FISICS_MEMCHECK_RUNTIME_RELPATH)\"
 BASE_LDFLAGS := $(LLVM_LDFLAGS) $(LLVM_LIBS)
+ifneq ($(shell uname -s),Darwin)
+BASE_LDFLAGS += -lcrypto
+endif
 
 ifeq ($(BUILD_PROFILE),sanitized)
 PROFILE_CFLAGS := -g3 -O0 -fno-omit-frame-pointer -fsanitize=address,undefined
@@ -263,13 +266,15 @@ include make/release-isolated.mk
 
 release-stage: release-build
 	@echo "Staging release tree..."
-	@bash scripts/verify_release_tree.sh README.md AGENTS.md LICENSE docs examples compilation include
+	@bash scripts/verify_release_tree.sh README.md AGENTS.md LICENSE docs examples compilation include tools/graph_predecessor.py
 	@rm -rf "$(RELEASE_STAGE_DIR)"
 	@mkdir -p "$(RELEASE_STAGE_DIR)/bin" "$(RELEASE_STAGE_DIR)/lib/fisics"
 	@cp -f "$(RELEASE_BUILD_BIN)" "$(RELEASE_BIN)"
 	@cp -f "$(RELEASE_BUILD_RUNTIME)" "$(RELEASE_RUNTIME)"
 	@cp -f README.md AGENTS.md LICENSE "$(RELEASE_STAGE_DIR)/"
 	@cp -R docs examples compilation include "$(RELEASE_STAGE_DIR)/"
+	@mkdir -p "$(RELEASE_STAGE_DIR)/tools"
+	@cp tools/graph_predecessor.py "$(RELEASE_STAGE_DIR)/tools/"
 	@python3 -B tools/matrix_flow/developer_kit.py --compiler-root "$(CURDIR)" --out "$(RELEASE_STAGE_DIR)/developer"
 	@rm -rf "$(RELEASE_STAGE_DIR)/compilation/out"
 	@find "$(RELEASE_STAGE_DIR)/examples" -type d -name build -prune -exec rm -rf {} +

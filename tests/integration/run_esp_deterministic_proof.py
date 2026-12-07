@@ -20,6 +20,8 @@ import run_esp_semantic_physical as composition
 
 
 FISICS_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(FISICS_ROOT / "tools"))
+from graph_predecessor import pin
 DEFAULT_CONTRACT = FISICS_ROOT / "tests/fixtures/esp_portable_c/e016_proof_v1.json"
 DEFAULT_BUILD_ROOT = FISICS_ROOT / "build/integration-esp-portable-c"
 LIVE_EVIDENCE_KEYS = (
@@ -251,6 +253,11 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="fisics-e016-proof-") as temporary_name:
         temporary = Path(temporary_name)
+
+        trust = temporary / "producer-pins"
+        os.environ["FISICS_GRAPH_TRUST_DIR"] = str(trust)
+        parent = hardware_spec["slice_c"]
+        pin(trust, FISICS_ROOT / parent["physical_graph_path"], parent["physical_graph_sha256"])
 
         stale_source = deepcopy(intake_contract)
         next(item for item in stale_source["external_inputs"] if item["role"] == "production_source")["sha256"] = "0" * 64

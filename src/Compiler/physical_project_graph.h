@@ -32,6 +32,7 @@ typedef struct FisicsPhysicalUnitsBinding {
     char* offset_binary64;
     size_t record_index;
     bool has_record_index;
+    bool predecessor_verified;
 } FisicsPhysicalUnitsBinding;
 
 typedef struct FisicsPhysicalSemanticRecord {

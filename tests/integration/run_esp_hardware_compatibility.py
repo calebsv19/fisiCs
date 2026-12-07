@@ -18,6 +18,8 @@ import run_esp_semantic_physical as composition
 
 
 FISICS_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(FISICS_ROOT / "tools"))
+from graph_predecessor import pin
 DEFAULT_CONTRACT = FISICS_ROOT / "tests/fixtures/esp_portable_c/e016_hardware_v1.json"
 DEFAULT_BUILD_ROOT = FISICS_ROOT / "build/integration-esp-portable-c"
 PROJECT_ID = "esp.e016.sensor_metadata_bridge"
@@ -331,6 +333,9 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="fisics-e016-hardware-") as temporary_name:
         temporary = Path(temporary_name)
+        trust = temporary / "producer-pins"
+        os.environ["FISICS_GRAPH_TRUST_DIR"] = str(trust)
+        pin(trust, physical_graph, contract["slice_c"]["physical_graph_sha256"])
         graph_one = temporary / "hardware.one.json"
         graph_two = temporary / "hardware.two.json"
         command = [str(compiler), "--hardware-project-manifest", str(authored["hardware_project_manifest"]), "--emit-hardware-project-graph-json"]

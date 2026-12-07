@@ -32,6 +32,13 @@ PY
 FISICS_MAX_PROCS=0 "$BIN" --semantic-project-manifest "$tmpdir/semantic.manifest.json" \
   --emit-semantic-project-graph-json "$tmpdir/semantic.graph.json"
 
+export FISICS_GRAPH_TRUST_DIR="$tmpdir/producer-pins"
+for artifact in "$tmpdir/semantic.graph.json" "$tmpdir/controller.units.json" "$tmpdir/physical_values.units.json"; do
+  digest="$(shasum -a 256 <"$artifact")"
+  python3 "$ROOT/tools/graph_predecessor.py" "$FISICS_GRAPH_TRUST_DIR" "$artifact" "${digest%% *}"
+done
+
+
 python3 - "$tmpdir" <<'PY'
 import json, pathlib, sys
 d = pathlib.Path(sys.argv[1])
@@ -353,5 +360,7 @@ grep -q 'requires both paired options exactly once' "$tmpdir/mixed.stderr"
 if find "$tmpdir" -name '*.tmp.*' -print -quit | grep -q .; then
   echo "ERROR: physical graph temporary file leaked" >&2; exit 1
 fi
+
+python3 tests/integration/test_graph_predecessors.py "$BIN" "$tmpdir/physical.manifest.json" "$tmpdir"
 
 echo "physical project graph integration passed"
