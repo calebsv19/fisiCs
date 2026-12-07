@@ -4,6 +4,7 @@ import copy
 import os
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,7 @@ COMPILER = Path(os.environ.get('FISICS_TEST_COMPILER', ROOT / 'fisics')).resolve
 EXAMPLES_BUILD = Path(os.environ.get('FISICS_EXAMPLES_BUILD_DIR', ROOT / 'build/examples')).resolve()
 sys.path.insert(0, str(ROOT / 'tools'))
 import attachment_handoff as api
+from graph_predecessor import pin
 
 SOURCE = ROOT / 'examples/semantic_metadata/hardware_project'
 BUILD = EXAMPLES_BUILD / 'semantic_metadata/hardware_project'
@@ -33,15 +35,19 @@ def compile_graph(root, kind, manifest):
     output = root / (kind + '.graph.json')
     args = [str(COMPILER), '--' + kind + '-project-manifest', str(path),
             '--emit-' + kind + '-project-graph-json', str(output)]
-    result = subprocess.run(args, capture_output=True, text=True)
+    env = dict(os.environ, FISICS_GRAPH_TRUST_DIR=str(root / "producer-pins"))
+    result = subprocess.run(args, env=env, capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     first = output.read_bytes()
-    result = subprocess.run(args, capture_output=True, text=True)
+    result = subprocess.run(args, env=env, capture_output=True, text=True)
     assert result.returncode == 0 and first == output.read_bytes(), result.stderr
+    if kind in ("physical", "semantic"):
+        pin(root / "producer-pins", output, api.sha(first))
     return first
 
 
 def qualify(root, variant):
+    shutil.copytree(BUILD / "producer-pins", root / "producer-pins")
     semantic = load(BUILD / 'semantic.manifest.json')
     semantic['translation_units'] = [dict(metadata_path=str(BUILD / (s + '.semantic.json')))
                                      for s in ('controller', 'signals')]
