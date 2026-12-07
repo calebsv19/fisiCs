@@ -231,6 +231,13 @@ ASTNode* parseVariableDeclaration(Parser* parser, ParsedType declaredType, size_
     *outVarCount = varCount;
     ASTNode* node = createVariableDeclarationNode(declaredType, varNames, initializers, varCount);
     if (node) {
+        void* arrays[] = {varNames, initializers, perTypes};
+        if (!astStorageOwnGroup(arrays, 3)) {
+            free(varNames);
+            free(initializers);
+            free(perTypes);
+            return NULL;
+        }
         node->varDecl.declaredTypes = perTypes;
         astNodeCloneTypeAttributes(node, &declaredType);
         astNodeAppendAttributes(node, trailingAttrs, trailingAttrCount);
@@ -323,6 +330,13 @@ ASTNode* parseDeclarationForLoop(Parser* parser) {
     // Construct variable declaration using ParsedType.
     ASTNode* node = createVariableDeclarationNode(parsedType, varNames, initializers, varCount);
     if (node) {
+        void* arrays[] = {varNames, initializers, perTypes};
+        if (!astStorageOwnGroup(arrays, 3)) {
+            free(varNames);
+            free(initializers);
+            free(perTypes);
+            return NULL;
+        }
         node->varDecl.declaredTypes = perTypes;
         astNodeCloneTypeAttributes(node, &parsedType);
         fisics_extension_note_declaration(parser ? parser->ctx : NULL, node);
@@ -580,7 +594,7 @@ ASTNode** parseStructOrUnionFields(Parser* parser, size_t* outCount, bool* outHa
             initializers[0] = NULL;
             ASTNode* fieldDecl = createVariableDeclarationNode(type, names, initializers, 1);
             if (fieldDecl) {
-                ParsedType* per = malloc(sizeof(ParsedType));
+                ParsedType* per = astStorageAlloc(sizeof(ParsedType));
                 if (per) {
                     per[0] = type;
                     fieldDecl->varDecl.declaredTypes = per;
@@ -626,7 +640,7 @@ ASTNode** parseStructOrUnionFields(Parser* parser, size_t* outCount, bool* outHa
             initializers[0] = NULL;
             ASTNode* fieldDecl = createVariableDeclarationNode(decl.type, names, initializers, 1);
             if (fieldDecl) {
-                ParsedType* per = malloc(sizeof(ParsedType));
+                ParsedType* per = astStorageAlloc(sizeof(ParsedType));
                 if (per) {
                     per[0] = decl.type;
                     fieldDecl->varDecl.declaredTypes = per;

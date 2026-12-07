@@ -40,6 +40,7 @@ static bool emit_builtin_literal(PPTokenBuffer* dest,
     clone.type = type;
     if (clone.value) free(clone.value);
     clone.value = text ? pp_strdup(text) : NULL;
+    clone.ownsValue = clone.value != NULL;
     clone.macroDefinition = empty_range();
     clone.macroCallSite = tok ? tok->location : empty_range();
     if (!pp_token_buffer_append(dest, clone)) {
@@ -127,6 +128,7 @@ static Token make_simple_token(TokenType type, const char* text, SourceRange ori
     Token tok = {0};
     tok.type = type;
     tok.value = text ? pp_strdup(text) : NULL;
+    tok.ownsValue = tok.value != NULL;
     tok.line = origin.start.line;
     tok.spellingLine = origin.start.line;
     tok.spellingColumn = origin.start.column;
@@ -645,6 +647,7 @@ static bool try_expand_accumulated_function_boundary(MacroExpander* expander,
 void macro_expander_init(MacroExpander* expander, MacroTable* table) {
     if (!expander) return;
     expander->table = table;
+    expander->remainingWorkBytes = 256u * 1024u * 1024u;
     expander->builtins.baseFile = NULL;
     expander->builtins.dateString = NULL;
     expander->builtins.timeString = NULL;
@@ -671,7 +674,24 @@ MacroExpandErrorInfo macro_expander_last_error(const MacroExpander* expander) {
     return expander->lastError;
 }
 
-bool macro_expander_expand(MacroExpander* expander,
+/* Temporary expansion buffers share the owning translation unit's budget.
+ * Restore the previous owner when a nested expansion returns. */
+static _Thread_local MacroExpander* activeExpansion;
+
+bool macro_expansion_charge_token(const Token* token) {
+    if (!activeExpansion) return true;
+    size_t bytes = sizeof(*token) + (token->value ? strlen(token->value) + 1 : 0);
+    if (bytes > activeExpansion->remainingWorkBytes) {
+        activeExpansion->remainingWorkBytes = 0;
+        activeExpansion->lastError.kind = ME_ERR_WORK_LIMIT;
+        activeExpansion->lastError.callSite = token->location;
+        return false;
+    }
+    activeExpansion->remainingWorkBytes -= bytes;
+    return true;
+}
+
+static bool expand_tokens(MacroExpander* expander,
                            const Token* input,
                            size_t count,
                            PPTokenBuffer* outTokens) {
@@ -858,4 +878,13 @@ bool macro_expander_expand(MacroExpander* expander,
     }
 
     return true;
+}
+
+bool macro_expander_expand(MacroExpander* expander, const Token* input, size_t count,
+                           PPTokenBuffer* outTokens) {
+    MacroExpander* previous = activeExpansion;
+    activeExpansion = expander;
+    bool ok = expand_tokens(expander, input, count, outTokens);
+    activeExpansion = previous;
+    return ok;
 }

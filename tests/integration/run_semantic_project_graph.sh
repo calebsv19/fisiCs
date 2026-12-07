@@ -125,6 +125,44 @@ cmp "$tmpdir/one.json" "$tmpdir/permuted.json"
 cp "$tmpdir/controller.original.json" "$tmpdir/controller.json"
 cp "$tmpdir/sensor.original.json" "$tmpdir/sensor.json"
 
+# Exercise many independent local references whose input order differs from
+# canonical order. Every edge must still point to its own authored record.
+python3 - "$tmpdir" <<'PYGRAPH'
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+with (root / "many.c").open("w") as stream:
+    for i in range(192):
+        print(f'[[fisics::id("method.test.item{i}")]]', file=stream)
+        print(f'[[fisics::consumes("method.test.item{i}")]]', file=stream)
+        print(f'int item{i}(void) {{ return {i}; }}', file=stream)
+(root / "many-manifest.json").write_text(json.dumps({
+    "schema":"fisiCs.semantic_project_manifest", "schema_version":1,
+    "project_id":"test.many", "translation_units":[{"metadata_path":str(root / "many.json")}],
+    "allowed_external_targets":[]}))
+PYGRAPH
+FISICS_MAX_PROCS=0 "$BIN" --overlay=semantic-metadata \
+  --emit-semantic-metadata-json "$tmpdir/many.json" -c "$tmpdir/many.c" -o "$tmpdir/many.o" >/dev/null
+python3 - "$tmpdir/many.json" <<'PYGRAPH'
+import json, pathlib, sys
+path = pathlib.Path(sys.argv[1])
+data = json.loads(path.read_text())
+data["records"].reverse()
+for edge in data["edges"]:
+    for field in ("source_record_index", "target_record_index"):
+        edge[field] = len(data["records"]) - 1 - edge[field]
+path.write_text(json.dumps(data))
+PYGRAPH
+FISICS_MAX_PROCS=0 "$BIN" --semantic-project-manifest "$tmpdir/many-manifest.json" \
+  --emit-semantic-project-graph-json "$tmpdir/many-graph.json"
+python3 - "$tmpdir/many-graph.json" <<'PYGRAPH'
+import json, pathlib, sys
+data = json.loads(pathlib.Path(sys.argv[1]).read_text())
+assert len(data["records"]) == len(data["edges"]) == 192
+for edge in data["edges"]:
+    assert edge["source_record_index"] == edge["target_record_index"]
+    assert data["records"][edge["source_record_index"]]["authored_id"] == edge["target_id"]
+PYGRAPH
+
 expect_failure_preserves() {
   local manifest="$1"
   local needle="$2"

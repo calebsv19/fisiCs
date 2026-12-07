@@ -11,8 +11,8 @@ Run from the `fisiCs/` repo root.
 2. `make release-archive`
 3. `make release-verify`
 4. `make release-sign APPLE_SIGN_IDENTITY="Developer ID Application: <Name> (<TEAMID>)"`
-5. `make release-notarize APPLE_SIGN_IDENTITY="Developer ID Application: <Name> (<TEAMID>)" APPLE_NOTARY_PROFILE="<profile>"`
-6. `make release-verify-authenticated`
+5. `make release-notarize APPLE_SIGN_IDENTITY="Developer ID Application: <Name> (<TEAMID>)" APPLE_NOTARY_PROFILE="<profile>" APPLE_TEAM_ID="<expected-team-id>"`
+6. `make release-verify-authenticated APPLE_NOTARY_PROFILE="<profile>" APPLE_TEAM_ID="<expected-team-id>"`
 
 `release-verify` only inspects the existing staged tree and archives; it does
 not rebuild or replace them. Use `release-archive` (or `release-sign`) first
@@ -23,6 +23,13 @@ from silently replacing signed or notarized artifacts.
 artifact only after Apple returns `Accepted`. `release-verify-authenticated`
 then independently requires the Developer ID signature, accepted notary
 submission, archive-byte parity, checksums, and both format-specific manifests.
+Both authenticated targets query Apple's notarization log through the named
+keychain profile. The queried log must match the retained submission ID, report
+`Accepted`, and carry the exact current ZIP SHA-256 and archive name. Retained
+response JSON selects the submission to query but is never accepted as the
+notarization trust anchor. Verify-only performs a fresh trusted query. Run both
+targets with the same trusted xcrun launcher and keychain selection. The credential
+host can supply its release-owned launcher through PATH.
 Run identity discovery, signing, notarization, and authenticated signature
 verification only in the credential-bearing host stage selected by the
 repository-owned `codework-apple-release` profile. A sandbox result of
@@ -68,6 +75,7 @@ preparation. Authentication remains a separate approved release stage.
 
 - `APPLE_SIGN_IDENTITY`:
   - `Developer ID Application: <Name> (<TEAMID>)`
+- `APPLE_TEAM_ID` is the expected Developer ID team for authenticated releases. Supply it from the release operator’s configuration independently of the binary or archived evidence.
 - `APPLE_NOTARY_PROFILE`:
   - `notarytool` keychain profile name (for example `cosm-notary`)
 
@@ -117,9 +125,10 @@ archive bytes.
   - archive checksum matches recorded `.sha256`
   - both archives extract successfully, retain the exact staged binary bytes,
     pass strict signature and portability checks, and run `--version`/`--help`
-- `release-notarize` fails closed unless Apple's JSON response reports
-  `Accepted`; a completed submission with `Invalid` status is not a successful
-  release gate
+- `release-notarize` and `release-verify-authenticated` fail closed unless a
+  trusted-profile Apple log query binds the current ZIP SHA-256 and submission
+  ID to `Accepted`; a retained response or replayed accepted submission for
+  different archive bytes is not a successful release gate
 - authenticated manifests bind exactly one format, artifact basename, SHA-256,
   Developer ID identity/team, and notary submission identity
 - generated `examples/**/build/` outputs are pruned from the release stage so

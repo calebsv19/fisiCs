@@ -878,7 +878,7 @@ TypeInfo analyzeArrayAccessExpression(ASTNode* node, Scope* scope) {
         profiler_record_value("semantic_count_type_info_site_temp", 1);
         profiler_record_value("semantic_count_type_info_temp_array_element", 1);
         TypeInfo elementInfo = typeInfoFromParsedType(&elementParsed, scope);
-        ParsedType* owned = malloc(sizeof(ParsedType));
+        ParsedType* owned = astStorageAlloc(sizeof(ParsedType));
         if (owned) {
             *owned = elementParsed;
             elementInfo.originalType = owned;

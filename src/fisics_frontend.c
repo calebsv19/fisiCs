@@ -13,6 +13,7 @@
 #endif
 
 #include "Compiler/compiler_context.h"
+#include "Syntax/semantic_model.h"
 #include "Compiler/diagnostics.h"
 #include "Compiler/pipeline.h"
 #include "Compiler/pipeline_artifacts_semantic_metadata.h"
@@ -791,7 +792,6 @@ static bool analyze_buffer_common(
                                     &model,
                                     &semaErrors);
     (void)ast;
-    (void)model;
     bool copied = false;
     if (ok) {
         copied = copy_diagnostics(ctx, contract_file_path, lenient, out) &&
@@ -854,6 +854,7 @@ static bool analyze_buffer_common(
         }
     }
 
+    semanticModelDestroy(model);
     cc_destroy(ctx);
     free(merged_include_paths);
     free(inferred_dir);

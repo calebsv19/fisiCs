@@ -40,7 +40,12 @@ static void addFuncBuiltinIdentifiers(Scope* scope, const char* funcName) {
     t.tag = TAG_NONE;
     t.primitiveType = TOKEN_CHAR;
     t.isConst = true;
-    parsedTypeAppendPointer(&t);
+    if (!parsedTypeAppendPointer(&t)) {
+        parsedTypeFree(&t);
+        free(sym->name);
+        free(sym);
+        return;
+    }
     sym->type = t;
     primeSymbolTypeInfoCache(sym, scope);
     addToScope(scope, sym);

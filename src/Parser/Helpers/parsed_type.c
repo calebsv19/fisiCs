@@ -320,6 +320,8 @@ static void parsedTypeAdoptBase(ParsedType* dst, ParsedType* src) {
     dst->directlyDeclaresFunction = src->directlyDeclaresFunction;
     dst->isVariadicFunction = src->isVariadicFunction;
     dst->derivations = src->derivations;
+    dst->derivationCapacity = src->derivationCapacity;
+    dst->contextOwnsDerivations = src->contextOwnsDerivations;
     dst->derivationCount = src->derivationCount;
     dst->hasParamArrayInfo = src->hasParamArrayInfo;
     dst->paramArrayInfo = src->paramArrayInfo;
@@ -335,6 +337,8 @@ static void parsedTypeAdoptBase(ParsedType* dst, ParsedType* src) {
     src->directlyDeclaresFunction = false;
     src->isVariadicFunction = false;
     src->derivations = NULL;
+    src->derivationCapacity = 0;
+    src->contextOwnsDerivations = false;
     src->derivationCount = 0;
     src->hasParamArrayInfo = false;
 }

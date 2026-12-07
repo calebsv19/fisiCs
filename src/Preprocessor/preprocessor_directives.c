@@ -246,6 +246,7 @@ bool process_define(Preprocessor* pp,
                 if (!canonical) goto cleanup;
                 free(tok->value);
                 tok->value = canonical;
+                tok->ownsValue = true;
                 tok->type = TOKEN_IDENTIFIER;
             }
         }

@@ -82,7 +82,11 @@ static ParsedType sizedIntType(unsigned bits, bool isUnsigned) {
 }
 
 static ParsedType pointerTo(ParsedType base) {
-    parsedTypeAppendPointer(&base);
+    /* Symbols and redeclarations borrow these one-level pointer types. */
+    if (!parsedTypeAppendPointer(&base)) {
+        parsedTypeFree(&base);
+        return (ParsedType){.kind = TYPE_INVALID};
+    }
     return base;
 }
 

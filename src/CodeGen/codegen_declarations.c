@@ -152,11 +152,7 @@ static void cg_adjust_parameter_type(ParsedType* type) {
     if (!parsedTypeIsDirectFunction(type)) {
         return;
     }
-    TypeDerivation* grown = realloc(type->derivations, (type->derivationCount + 1) * sizeof(TypeDerivation));
-    if (!grown) {
-        return;
-    }
-    type->derivations = grown;
+    if (!parsedTypeReserveDerivations(type, type->derivationCount + 1)) return;
     memmove(type->derivations + 1, type->derivations, type->derivationCount * sizeof(TypeDerivation));
     memset(&type->derivations[0], 0, sizeof(TypeDerivation));
     type->derivations[0].kind = TYPE_DERIVATION_POINTER;

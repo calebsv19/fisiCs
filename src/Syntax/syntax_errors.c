@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static CompilerContext* g_ctx = NULL;
+static _Thread_local CompilerContext* g_ctx = NULL;
 
 static SourceRange make_range_from_linecol(int line, int column) {
     SourceRange r;
@@ -109,7 +109,7 @@ size_t getErrorCount(void) {
 }
 
 void freeErrorList(void) {
-    // Diagnostics live on the CompilerContext; nothing to do here.
+    g_ctx = NULL;
 }
 #include "Lexer/tokens.h"
 #include "Compiler/diagnostics.h"

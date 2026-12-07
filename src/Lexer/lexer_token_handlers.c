@@ -114,39 +114,39 @@ Token handleIdentifierOrKeyword(Lexer* lexer) {
         if (lexer_debug_enabled()) {
             LEXER_DEBUG_PRINTF("DEBUG: Matched keyword: %s -> TokenType: %d\n", text, tokenType);
         }
-        return make_token(lexer, tokenType, text, startMark);
+        return make_owned_token(lexer, tokenType, text, startMark);
     }
 
     if (strcmp(text, "__signed") == 0 || strcmp(text, "__signed__") == 0) {
-        return make_token(lexer, TOKEN_SIGNED, text, startMark);
+        return make_owned_token(lexer, TOKEN_SIGNED, text, startMark);
     }
     if (strcmp(text, "_Float16") == 0 || strcmp(text, "__fp16") == 0) {
-        return make_token(lexer, TOKEN_FLOAT, text, startMark);
+        return make_owned_token(lexer, TOKEN_FLOAT, text, startMark);
     }
     if (strcmp(text, "__inline") == 0 || strcmp(text, "__inline__") == 0) {
-        return make_token(lexer, TOKEN_INLINE, text, startMark);
+        return make_owned_token(lexer, TOKEN_INLINE, text, startMark);
     }
     if (strcmp(text, "__const") == 0 || strcmp(text, "__const__") == 0) {
-        return make_token(lexer, TOKEN_CONST, text, startMark);
+        return make_owned_token(lexer, TOKEN_CONST, text, startMark);
     }
     if (strcmp(text, "__restrict") == 0 || strcmp(text, "__restrict__") == 0) {
-        return make_token(lexer, TOKEN_RESTRICT, text, startMark);
+        return make_owned_token(lexer, TOKEN_RESTRICT, text, startMark);
     }
     if (strcmp(text, "__asm") == 0 || strcmp(text, "__asm__") == 0) {
-        return make_token(lexer, TOKEN_ASM, text, startMark);
+        return make_owned_token(lexer, TOKEN_ASM, text, startMark);
     }
     if (strcmp(text, "__complex") == 0 || strcmp(text, "__complex__") == 0) {
-        return make_token(lexer, TOKEN_COMPLEX, text, startMark);
+        return make_owned_token(lexer, TOKEN_COMPLEX, text, startMark);
     }
     if (strcmp(text, "__imaginary") == 0 || strcmp(text, "__imaginary__") == 0) {
-        return make_token(lexer, TOKEN_IMAGINARY, text, startMark);
+        return make_owned_token(lexer, TOKEN_IMAGINARY, text, startMark);
     }
 
     if (lexer_debug_enabled()) {
         LEXER_DEBUG_PRINTF("DEBUG: Classified as identifier: %s\n", text);
     }
 
-    return make_token(lexer, TOKEN_IDENTIFIER, text, startMark);
+    return make_owned_token(lexer, TOKEN_IDENTIFIER, text, startMark);
 }
 
 Token handleNumber(Lexer* lexer) {
@@ -234,7 +234,7 @@ Token handleNumber(Lexer* lexer) {
                                diagnosticMark,
                                "Malformed floating literal exponent",
                                text);
-            return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
+            return make_owned_token(lexer, TOKEN_UNKNOWN, text, startMark);
         }
         type = TOKEN_FLOAT_LITERAL;
     }
@@ -279,25 +279,25 @@ Token handleNumber(Lexer* lexer) {
             text = strndup(lexer->source + startPos, lexer->position - startPos);
         }
         report_lexer_error(lexer, startMark, "Binary literals do not support fractional or exponent forms", text);
-        return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
+        return make_owned_token(lexer, TOKEN_UNKNOWN, text, startMark);
     }
 
     if (isBinary && invalidBinaryDigit) {
         char* text = strndup(lexer->source + startPos, lexer->position - startPos);
         report_lexer_error(lexer, startMark, "Invalid digit in binary literal", text);
-        return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
+        return make_owned_token(lexer, TOKEN_UNKNOWN, text, startMark);
     }
 
     if (isBinary && radixDigits == 0) {
         char* text = strndup(lexer->source + startPos, lexer->position - startPos);
         report_lexer_error(lexer, startMark, "Binary literal requires at least one binary digit", text);
-        return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
+        return make_owned_token(lexer, TOKEN_UNKNOWN, text, startMark);
     }
 
     if (!isHex && !isBinary && invalidOctalDigit && !sawFraction && !sawExp && type == TOKEN_NUMBER) {
         char* text = strndup(lexer->source + startPos, lexer->position - startPos);
         report_lexer_error(lexer, startMark, "Invalid digit in octal literal", text);
-        return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
+        return make_owned_token(lexer, TOKEN_UNKNOWN, text, startMark);
     }
 
     if (isHex && !sawFraction && radixDigits == 0) {
@@ -305,19 +305,19 @@ Token handleNumber(Lexer* lexer) {
             numeric_diagnostic_mark_if_raw_line_changed(lexer, startMark, lexer_mark(lexer));
         char* text = strndup(lexer->source + startPos, lexer->position - startPos);
         report_lexer_error(lexer, diagnosticMark, "Hex literal requires at least one hex digit", text);
-        return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
+        return make_owned_token(lexer, TOKEN_UNKNOWN, text, startMark);
     }
 
     if (isHex && sawFraction && radixDigits == 0 && hexFractionDigits == 0) {
         char* text = strndup(lexer->source + startPos, lexer->position - startPos);
         report_lexer_error(lexer, startMark, "Hex floating literal requires at least one mantissa digit", text);
-        return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
+        return make_owned_token(lexer, TOKEN_UNKNOWN, text, startMark);
     }
 
     if (isHex && sawFraction && !sawExp) {
         char* text = strndup(lexer->source + startPos, lexer->position - startPos);
         report_lexer_error(lexer, startMark, "Hex floating literal requires a 'p' exponent", text);
-        return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
+        return make_owned_token(lexer, TOKEN_UNKNOWN, text, startMark);
     }
 
     if (isalpha((unsigned char)lexer->source[lexer->position]) || lexer->source[lexer->position] == '_') {
@@ -326,13 +326,13 @@ Token handleNumber(Lexer* lexer) {
         }
         char* text = strndup(lexer->source + startPos, lexer->position - startPos);
         if (lexer->preprocessingNumbers && strchr(text, '_')) {
-            return make_token(lexer, TOKEN_PP_NUMBER, text, startMark);
+            return make_owned_token(lexer, TOKEN_PP_NUMBER, text, startMark);
         }
         report_lexer_error(lexer, startMark, "Invalid numeric literal suffix", text);
-        return make_token(lexer, TOKEN_UNKNOWN, text, startMark);
+        return make_owned_token(lexer, TOKEN_UNKNOWN, text, startMark);
     }
 
-    return make_token(lexer, type, strndup(lexer->source + startPos, lexer->position - startPos), startMark);
+    return make_owned_token(lexer, type, strndup(lexer->source + startPos, lexer->position - startPos), startMark);
 }
 
 Token handleStringLiteral(Lexer* lexer) {
@@ -434,7 +434,7 @@ Token handleStringLiteral(Lexer* lexer) {
 
     char* text = strndup(lexer->source + start, lexer->position - start);
     lexer->position++;
-    return make_token(lexer, TOKEN_STRING, text, startMark);
+    return make_owned_token(lexer, TOKEN_STRING, text, startMark);
 }
 
 Token handleCharLiteral(Lexer* lexer) {
@@ -574,7 +574,7 @@ Token handleCharLiteral(Lexer* lexer) {
     char buf[32];
     snprintf(buf, sizeof(buf), "%llu", (unsigned long long)finalVal);
     LEXER_DEBUG_PRINTF("DEBUG: Created TOKEN_CHAR_LITERAL with value %s at line %d\n", buf, lexer->line);
-    return make_token(lexer, TOKEN_CHAR_LITERAL, strdup(buf), startMark);
+    return make_owned_token(lexer, TOKEN_CHAR_LITERAL, strdup(buf), startMark);
 }
 
 Token handlePreprocessorDirective(Lexer* lexer) {
@@ -592,9 +592,9 @@ Token handlePreprocessorDirective(Lexer* lexer) {
     if (!atLineStart) {
         if (lexer->source[lexer->position] == '#') {
             lexer->position++;
-            return make_token(lexer, TOKEN_DOUBLE_HASH, strndup("##", 2), start);
+            return make_owned_token(lexer, TOKEN_DOUBLE_HASH, strndup("##", 2), start);
         }
-        return make_token(lexer, TOKEN_HASH, strndup("#", 1), start);
+        return make_owned_token(lexer, TOKEN_HASH, strndup("#", 1), start);
     }
 
     while (isspace((unsigned char)lexer->source[lexer->position])) {
@@ -609,7 +609,7 @@ Token handlePreprocessorDirective(Lexer* lexer) {
 
     if (!isalpha((unsigned char)lexer->source[lexer->position]) &&
         lexer->source[lexer->position] != '_') {
-        return make_token(lexer, TOKEN_HASH, strndup("#", 1), start);
+        return make_owned_token(lexer, TOKEN_HASH, strndup("#", 1), start);
     }
 
     int directiveStart = lexer->position;
@@ -619,26 +619,26 @@ Token handlePreprocessorDirective(Lexer* lexer) {
 
     char* directive = strndup(lexer->source + directiveStart, lexer->position - directiveStart);
 
-    if (strcmp(directive, "include") == 0) return make_token(lexer, TOKEN_INCLUDE, directive, start);
-    if (strcmp(directive, "include_next") == 0) return make_token(lexer, TOKEN_INCLUDE_NEXT, directive, start);
-    if (strcmp(directive, "define") == 0) return make_token(lexer, TOKEN_DEFINE, directive, start);
-    if (strcmp(directive, "undef") == 0) return make_token(lexer, TOKEN_UNDEF, directive, start);
-    if (strcmp(directive, "ifdef") == 0) return make_token(lexer, TOKEN_IFDEF, directive, start);
-    if (strcmp(directive, "ifndef") == 0) return make_token(lexer, TOKEN_IFNDEF, directive, start);
-    if (strcmp(directive, "if") == 0) return make_token(lexer, TOKEN_PP_IF, directive, start);
-    if (strcmp(directive, "elif") == 0) return make_token(lexer, TOKEN_PP_ELIF, directive, start);
-    if (strcmp(directive, "else") == 0) return make_token(lexer, TOKEN_PP_ELSE, directive, start);
-    if (strcmp(directive, "endif") == 0) return make_token(lexer, TOKEN_ENDIF, directive, start);
-    if (strcmp(directive, "pragma") == 0) return make_token(lexer, TOKEN_PRAGMA, directive, start);
+    if (strcmp(directive, "include") == 0) return make_owned_token(lexer, TOKEN_INCLUDE, directive, start);
+    if (strcmp(directive, "include_next") == 0) return make_owned_token(lexer, TOKEN_INCLUDE_NEXT, directive, start);
+    if (strcmp(directive, "define") == 0) return make_owned_token(lexer, TOKEN_DEFINE, directive, start);
+    if (strcmp(directive, "undef") == 0) return make_owned_token(lexer, TOKEN_UNDEF, directive, start);
+    if (strcmp(directive, "ifdef") == 0) return make_owned_token(lexer, TOKEN_IFDEF, directive, start);
+    if (strcmp(directive, "ifndef") == 0) return make_owned_token(lexer, TOKEN_IFNDEF, directive, start);
+    if (strcmp(directive, "if") == 0) return make_owned_token(lexer, TOKEN_PP_IF, directive, start);
+    if (strcmp(directive, "elif") == 0) return make_owned_token(lexer, TOKEN_PP_ELIF, directive, start);
+    if (strcmp(directive, "else") == 0) return make_owned_token(lexer, TOKEN_PP_ELSE, directive, start);
+    if (strcmp(directive, "endif") == 0) return make_owned_token(lexer, TOKEN_ENDIF, directive, start);
+    if (strcmp(directive, "pragma") == 0) return make_owned_token(lexer, TOKEN_PRAGMA, directive, start);
 
-    return make_token(lexer, TOKEN_PREPROCESSOR_OTHER, directive, start);
+    return make_owned_token(lexer, TOKEN_PREPROCESSOR_OTHER, directive, start);
 }
 
 Token handleComment(Lexer* lexer) {
     LexerMark slashStart = lexer_mark(lexer);
     if (lexer->source[lexer->position] == '\0' || lexer->source[lexer->position + 1] == '\0') {
         lexer->position++;
-        return make_token(lexer, TOKEN_DIVIDE, strndup("/", 1), slashStart);
+        return make_owned_token(lexer, TOKEN_DIVIDE, strndup("/", 1), slashStart);
     }
 
     char next = lexer->source[lexer->position + 1];
@@ -649,7 +649,7 @@ Token handleComment(Lexer* lexer) {
     }
 
     lexer->position++;
-    return make_token(lexer, TOKEN_DIVIDE, strndup("/", 1), slashStart);
+    return make_owned_token(lexer, TOKEN_DIVIDE, strndup("/", 1), slashStart);
 }
 
 Token handleOperator(Lexer* lexer) {

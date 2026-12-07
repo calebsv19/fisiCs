@@ -83,10 +83,10 @@ static bool try_tokenize_cli_quoted_string(const char* value, PPTokenBuffer* out
     tok.type = TOKEN_STRING;
     tok.value = (char*)malloc(len - 1);
     if (!tok.value) return false;
+    tok.ownsValue = true;
     memcpy(tok.value, value + 1, len - 2);
     tok.value[len - 2] = '\0';
     if (!pp_token_buffer_append_token(out, tok)) {
-        pp_token_free(&tok);
         return false;
     }
     return true;

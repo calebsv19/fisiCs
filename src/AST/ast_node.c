@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #include "ast_node.h"
+#include "ast_storage.h"
 #include "Parser/parser.h"
 #include "Parser/Helpers/parser_helpers.h"
 
@@ -9,11 +10,13 @@
 #include <string.h>
 
 
+/* Allocation failure in a constructor is handled locally until the node and
+ * its strings have been transferred to the context. */
 // Safer strdup (portable even if strdup isn't declared)
 static char* xstrdup(const char* s) {
     if (!s) return NULL;
     size_t n = strlen(s) + 1;
-    char* p = (char*)malloc(n);
+    char* p = (char*)astStorageAlloc(n);
     if (!p) return NULL;
     memcpy(p, s, n);
     return p;
@@ -28,6 +31,12 @@ static ASTNode* new_node(ASTNodeType tag) {
     n->attributes = NULL;
     n->attributeCount = 0;
     return n;
+}
+
+static ASTNode* finish_node(ASTNode* node) {
+    if (astStorageOwn(node)) return node;
+    free(node);
+    return NULL;
 }
 
 ASTNodeType astNodeGetType(const ASTNode* node) {
@@ -104,7 +113,7 @@ ASTNode *createProgramNode(ASTNode **declarations, size_t declCount) {
     node->block.statementCount = declCount;
     node->block.statements = declarations;   // may be NULL if count==0
     inherit_line_from_array(node, declarations, declCount);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -115,7 +124,7 @@ ASTNode *createBlockNode(ASTNode **statements, size_t statementCount) {
     node->block.statementCount = statementCount;
     node->block.statements = statements;
     inherit_line_from_array(node, statements, statementCount);
-    return node;
+    return finish_node(node);
 }
 
 ASTNode* createStatementExpressionNode(ASTNode* block) {
@@ -123,7 +132,7 @@ ASTNode* createStatementExpressionNode(ASTNode* block) {
     if (!node) return NULL;
     node->statementExpr.block = block;
     inherit_line_from_node(node, block);
-    return node;
+    return finish_node(node);
 }
 
 void astNodeAppendAttributes(ASTNode* node, ASTAttribute** attrs, size_t count) {
@@ -177,7 +186,7 @@ ASTNode* createIncludeDirectiveNode(const char* filePath, bool isSystem) {
         return NULL;
     }
     node->includeDirective.isSystem = isSystem;
-    return node;
+    return finish_node(node);
 }
 
 
@@ -191,13 +200,15 @@ ASTNode* createDefineDirectiveNode(const char* macroName, const char* macroValue
     if ((macroName && !node->defineDirective.macroName) ||
         (macroValue && !node->defineDirective.macroValue)) {
         // best-effort cleanup
-        free(node->defineDirective.macroName);
-        free(node->defineDirective.macroValue);
+        if (!astStorageIsBound()) {
+            free(node->defineDirective.macroName);
+            free(node->defineDirective.macroValue);
+        }
         free(node);
         fprintf(stderr, "OOM: define macro strings\n");
         return NULL;
     }
-    return node;
+    return finish_node(node);
 }
 
 
@@ -213,7 +224,7 @@ ASTNode* createConditionalDirectiveNode(const char* symbol, bool isNegated) {
         fprintf(stderr, "OOM: conditional symbol\n");
         return NULL;
     }
-    return node;
+    return finish_node(node);
 }
 
 
@@ -221,7 +232,7 @@ ASTNode* createEndifDirectiveNode(void) {
     ASTNode* node = new_node(AST_ENDIF_DIRECTIVE);
     if (!node) return NULL;
     // no payload
-    return node;
+    return finish_node(node);
 }
 
 
@@ -247,7 +258,7 @@ ASTNode* createUnaryExprNode(const char* op, ASTNode* operand, bool isPostfix) {
     node->expr.right    = NULL;      // unary => right is NULL
     node->expr.isPostfix = isPostfix;
     inherit_line_from_node(node, operand);
-    return node;
+    return finish_node(node);
 }
 
 // Creates a Binary Expression node (operator, left operand, right operand)
@@ -266,7 +277,7 @@ ASTNode* createBinaryExprNode(const char* op, ASTNode* left, ASTNode* right) {
         locationLeft = locationLeft->castExpr.expression;
     }
     inherit_line_from_pair(node, locationLeft, right);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -281,7 +292,7 @@ ASTNode* createTernaryExprNode(ASTNode* condition, ASTNode* trueExpr, ASTNode* f
     inherit_line_from_node(node, condition);
     inherit_line_from_node(node, trueExpr);
     inherit_line_from_node(node, falseExpr);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -293,7 +304,7 @@ ASTNode* createCommaExprNode(ASTNode** expressions, size_t count) {
     node->commaExpr.expressions = expressions; // ownership assumed by AST
     node->commaExpr.exprCount   = count;
     inherit_line_from_array(node, expressions, count);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -304,7 +315,7 @@ ASTNode* createCastExpressionNode(ParsedType castType, ASTNode* expr) {
     node->castExpr.castType   = castType;  // POD copy-by-value
     node->castExpr.expression = expr;
     inherit_line_from_node(node, expr);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -318,7 +329,7 @@ ASTNode* createCompoundLiteralNode(ParsedType literalType,
     node->compoundLiteral.entries     = entries;     // may be NULL for "{}"
     node->compoundLiteral.entryCount  = entryCount;  // 0 for "{}"
     inherit_line_from_designated_inits(node, entries, entryCount);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -345,7 +356,7 @@ ASTNode* createBasicTypeNode(const char* name) {
         fprintf(stderr, "OOM: BasicType name\n");
         return NULL;
     }
-    return node;
+    return finish_node(node);
 }
 
 
@@ -360,7 +371,7 @@ ASTNode* createAsmNode(const char* asmText) {
         fprintf(stderr, "OOM: asm text\n");
         return NULL;
     }
-    return node;
+    return finish_node(node);
 }
 
 ASTNode* createStaticAssertNode(ASTNode* condition, ASTNode* message) {
@@ -369,7 +380,7 @@ ASTNode* createStaticAssertNode(ASTNode* condition, ASTNode* message) {
     node->expr.left = condition;
     node->expr.right = message;
     inherit_line_from_pair(node, condition, message);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -381,7 +392,7 @@ ASTNode* createSizeofNode(ASTNode* target) {
     node->expr.left  = target;  // keep your existing convention
     node->expr.right = NULL;
     inherit_line_from_node(node, target);
-    return node;
+    return finish_node(node);
 }
 
 ASTNode* createAlignofNode(ASTNode* target) {
@@ -390,7 +401,7 @@ ASTNode* createAlignofNode(ASTNode* target) {
     node->expr.left = target;
     node->expr.right = NULL;
     inherit_line_from_node(node, target);
-    return node;
+    return finish_node(node);
 }
 
 // Number literal
@@ -404,7 +415,7 @@ ASTNode* createNumberLiteralNode(const char* value) {
         fprintf(stderr, "OOM: number literal\n");
         return NULL;
     }
-    return node;
+    return finish_node(node);
 }
 
 
@@ -419,7 +430,7 @@ ASTNode* createCharLiteralNode(const char* value) {
         fprintf(stderr, "OOM: char literal\n");
         return NULL;
     }
-    return node;
+    return finish_node(node);
 }
 
 
@@ -434,7 +445,7 @@ ASTNode* createStringLiteralNode(const char* value) {
         fprintf(stderr, "OOM: string literal\n");
         return NULL;
     }
-    return node;
+    return finish_node(node);
 }
 
 
@@ -449,7 +460,7 @@ ASTNode* createIdentifierNode(const char* name) {
         fprintf(stderr, "OOM: identifier\n");
         return NULL;
     }
-    return node;
+    return finish_node(node);
 }
 
 
@@ -478,7 +489,7 @@ ASTNode* createAssignmentNode(ASTNode* identifier, ASTNode* value, TokenType op)
     node->assignment.target = identifier;
     node->assignment.value  = value;
     inherit_line_from_pair(node, identifier, value);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -498,7 +509,7 @@ ASTNode* createVariableDeclarationNode(ParsedType declaredType,
         node->line = identifiers[0]->line;
     }
     inherit_line_from_designated_inits(node, initializers, varCount);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -509,7 +520,7 @@ ASTNode* createTypedefNode(ParsedType baseType, ASTNode* alias) {
     node->typedefStmt.baseType = baseType;  // POD copy
     node->typedefStmt.alias    = alias;     // identifier node (already duped)
     if (alias) node->line = alias->line;
-    return node;
+    return finish_node(node);
 }
 
 
@@ -524,7 +535,7 @@ ASTNode* createEnumDefinitionNode(const char* name,
     node->enumDef.members     = members;  // parallel arrays, same length
     node->enumDef.values      = values;   // may contain NULLs for implicit values
     node->enumDef.memberCount = count;
-    return node;
+    return finish_node(node);
 }
 
 
@@ -538,7 +549,7 @@ ASTNode* createStructOrUnionDefinitionNode(ASTNodeType type,
     node->structDef.structName = createIdentifierNode(name); // owns name
     node->structDef.fields     = fields;     // array of field decl nodes
     node->structDef.fieldCount = fieldCount;
-    return node;
+    return finish_node(node);
 }
 // Array access: arr[index]
 ASTNode* createArrayAccessNode(ASTNode* array, ASTNode* index) {
@@ -548,7 +559,7 @@ ASTNode* createArrayAccessNode(ASTNode* array, ASTNode* index) {
     node->arrayAccess.array = array;
     node->arrayAccess.index = index;
     inherit_line_from_pair(node, array, index);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -563,7 +574,7 @@ ASTNode* createMemberAccessNode(TokenType op, ASTNode* base, const char* fieldNa
         free(node); fprintf(stderr, "OOM: member field\n"); return NULL;
     }
     inherit_line_from_node(node, base);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -574,7 +585,7 @@ ASTNode* createPointerDereferenceNode(ASTNode* operand) {
 
     node->pointerDeref.pointer = operand;
     inherit_line_from_node(node, operand);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -587,7 +598,7 @@ ASTNode* createIfStatementNode(ASTNode* condition, ASTNode* thenBody) {
     node->ifStmt.thenBranch = thenBody;
     node->ifStmt.elseBranch = NULL;
     inherit_line_from_pair(node, condition, thenBody);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -602,7 +613,7 @@ ASTNode* createIfElseStatementNode(ASTNode* condition, ASTNode* thenBody, ASTNod
     inherit_line_from_node(node, condition);
     inherit_line_from_node(node, thenBody);
     inherit_line_from_node(node, elseBody);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -615,7 +626,7 @@ ASTNode* createWhileLoopNode(ASTNode* condition, ASTNode* body, int isDoWhile) {
     node->whileLoop.body      = body;
     node->whileLoop.isDoWhile = isDoWhile;  // 0 = while, 1 = do-while
     inherit_line_from_pair(node, condition, body);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -632,7 +643,7 @@ ASTNode* createForLoopNode(ASTNode* init, ASTNode* condition, ASTNode* increment
     inherit_line_from_node(node, condition);
     inherit_line_from_node(node, increment);
     inherit_line_from_node(node, body);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -652,7 +663,7 @@ ASTNode* createReturnNode(ASTNode* expr) {
     if (!node) return NULL;
     node->returnStmt.returnValue = expr;  // NULL for 'return;'
     inherit_line_from_node(node, expr);
-    return node;
+    return finish_node(node);
 }
 
 ASTNode* createBreakNode(void) {
@@ -660,7 +671,7 @@ ASTNode* createBreakNode(void) {
     if (!node) return NULL;
     node->loopControl.isBreak    = 1;     // 1 = break
     node->loopControl.loopTarget = NULL;  // filled later if you thread targets
-    return node;
+    return finish_node(node);
 }
 
 ASTNode* createContinueNode(void) {
@@ -668,7 +679,7 @@ ASTNode* createContinueNode(void) {
     if (!node) return NULL;
     node->loopControl.isBreak    = 0;     // 0 = continue
     node->loopControl.loopTarget = NULL;
-    return node;
+    return finish_node(node);
 }
 
 ASTNode* createGotoStatementNode(const char* label) {
@@ -681,7 +692,7 @@ ASTNode* createGotoStatementNode(const char* label) {
         fprintf(stderr, "OOM: goto label\n");
         return NULL;
     }
-    return node;
+    return finish_node(node);
 }
 
 ASTNode* createLabelDeclarationNode(const char* labelName, ASTNode* statement) {
@@ -696,7 +707,7 @@ ASTNode* createLabelDeclarationNode(const char* labelName, ASTNode* statement) {
     }
     node->label.statement = statement;  // the labeled statement node
     inherit_line_from_node(node, statement);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -725,7 +736,7 @@ ASTNode* createFunctionDeclarationNode(ParsedType returnType,
     node->functionDecl.isVariadic = isVariadic;
     node->functionDecl.hasPrototype = hasPrototype;
     inherit_line_from_node(node, node->functionDecl.funcName);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -749,7 +760,7 @@ ASTNode* createFunctionDefinitionNode(ParsedType returnType,
     inherit_line_from_node(node, funcName);
     inherit_line_from_array(node, paramList, paramCount);
     inherit_line_from_node(node, body);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -763,7 +774,7 @@ ASTNode* createFunctionCallNode(ASTNode* callee, ASTNode** arguments, size_t arg
     node->functionCall.usesPrototype = true;
     inherit_line_from_node(node, callee);
     inherit_line_from_array(node, arguments, argumentCount);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -783,7 +794,7 @@ ASTNode* createFunctionPointerDeclarationNode(ParsedType returnType,
     inherit_line_from_node(node, name);
     inherit_line_from_array(node, params, paramCount);
     inherit_line_from_node(node, initializer);
-    return node;
+    return finish_node(node);
 }
 
 
@@ -813,7 +824,7 @@ ASTNode* createCaseNode(ASTNode* caseValue, ASTNode** caseBody) {
     if (!node->line && caseBody && caseBody[0]) {
         inherit_line_from_node(node, caseBody[0]);
     }
-    return node;
+    return finish_node(node);
 }
 
 // Creates a Switch node (switch expression and case list)
@@ -827,7 +838,7 @@ ASTNode* createSwitchNode(ASTNode* condition, ASTNode** caseList) {
     if (!node->line && caseList && caseList[0]) {
         inherit_line_from_node(node, caseList[0]);
     }
-    return node;
+    return finish_node(node);
 }
 
 
@@ -837,5 +848,5 @@ ASTNode* createParsedTypeNode(ParsedType type) {
     if (!node) return NULL;
 
     node->parsedTypeNode.parsed = type; // POD copy-by-value
-    return node;
+    return finish_node(node);
 }

@@ -236,10 +236,10 @@ static void canonicalizeParsedTypeAliases(Scope* scope, ParsedType* type, int de
             /* The merged array adopts the nested function-parameter storage
              * from both inputs. Free only the old containers before replacing
              * them; parsedTypeFree would also destroy the adopted children. */
-            free(type->derivations);
+            parsedTypeDropDerivationArray(type);
             type->derivations = mergedDerivations;
             type->derivationCount = surfaceDerivationCount + resolvedDerivationCount;
-            free(resolvedStorage.derivations);
+            parsedTypeDropDerivationArray(&resolvedStorage);
             resolvedStorage.derivations = NULL;
             resolvedStorage.derivationCount = 0;
 

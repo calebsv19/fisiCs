@@ -14,7 +14,7 @@
 #include <unistd.h>
 
 int print_statements = 0;
-static struct CompilerContext* g_lexer_diag_ctx = NULL;
+static _Thread_local struct CompilerContext* g_lexer_diag_ctx = NULL;
 
 static int lexer_debug_flag = -1;
 int lexer_debug_enabled(void) {
@@ -604,6 +604,12 @@ Token make_token(Lexer* lexer, TokenType type, char* value, LexerMark start) {
     return token;
 }
 
+Token make_owned_token(Lexer* lexer, TokenType type, char* value, LexerMark start) {
+    Token token = make_token(lexer, type, value, start);
+    token.ownsValue = value != NULL;
+    return token;
+}
+
 static char translate_trigraph_char(char c) {
     switch (c) {
         case '=': return '#';
@@ -919,7 +925,7 @@ static Token lexAfterTrivia(Lexer* lexer) {
         }
         char* text = strndup(lexer->source + startPos, lexer->position - startPos);
         report_unsupported_ucn_identifier(lexer, start, text);
-        return make_token(lexer, TOKEN_UNKNOWN, text, start);
+        return make_owned_token(lexer, TOKEN_UNKNOWN, text, start);
     }
 
     if (isalpha((unsigned char)lexer->source[lexer->position]) ||

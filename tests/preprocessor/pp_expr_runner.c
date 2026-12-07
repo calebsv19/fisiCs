@@ -140,18 +140,26 @@ int main(void) {
     ok = ok && eval_expr(table, "1 << 5", 32, false);
     ok = ok && eval_expr(table, "1 / 0", 0, true); // should fail
 
+    ok = ok && eval_expr(table, "(-9223372036854775807LL - 1) / -1", 0, true);
+    ok = ok && eval_expr(table, "(-9223372036854775807LL - 1) % -1", 0, true);
+    ok = ok && eval_expr(table, "0 && ((-9223372036854775807LL - 1) / -1)", 0, false);
+    ok = ok && eval_expr(table, "-7 / 2", -3, false);
+
     char* comments = flat_comment_expr(10000);
     char* shallowGroups = nested_expr('(', ')', 32);
+    char* limitGroups = nested_expr('(', ')', FISICS_FRONTEND_MAX_EXPRESSION_DEPTH);
     char* deepGroups = nested_expr('(', ')', FISICS_FRONTEND_MAX_EXPRESSION_DEPTH + 1u);
     char* deepUnary = nested_expr('!', '\0', FISICS_FRONTEND_MAX_EXPRESSION_DEPTH + 1u);
     char* deepConditional = nested_conditional_expr(FISICS_FRONTEND_MAX_EXPRESSION_DEPTH + 1u);
     ok = ok && comments && eval_expr(table, comments, 1, false);
     ok = ok && shallowGroups && eval_expr(table, shallowGroups, 1, false);
+    ok = ok && limitGroups && eval_expr(table, limitGroups, 1, false);
     ok = ok && deepGroups && eval_expr(table, deepGroups, 0, true);
     ok = ok && deepUnary && eval_expr(table, deepUnary, 0, true);
     ok = ok && deepConditional && eval_expr(table, deepConditional, 0, true);
     free(comments);
     free(shallowGroups);
+    free(limitGroups);
     free(deepGroups);
     free(deepUnary);
     free(deepConditional);

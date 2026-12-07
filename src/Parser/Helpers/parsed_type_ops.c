@@ -2,6 +2,8 @@
 
 #include "Parser/Helpers/parsed_type.h"
 #include "AST/ast_node.h"
+#include "AST/ast_storage.h"
+#include <stdint.h>
 
 #include <stdlib.h>
 #include <string.h>
@@ -74,15 +76,42 @@ static size_t countFunctionDerivations(const ParsedType* t);
 static bool parsedTypeCloneInto(ParsedType* dst, const ParsedType* src);
 static bool cloneDerivationInto(TypeDerivation* dst, const TypeDerivation* src);
 
-static bool ensureDerivationCapacity(ParsedType* t, size_t extra) {
-    if (!t) return false;
-    size_t newCount = t->derivationCount + extra;
-    TypeDerivation* newData = (TypeDerivation*)realloc(t->derivations, newCount * sizeof(TypeDerivation));
-    if (!newData) {
-        return false;
+/* ParsedType is copied by value. A context-owned backing array must remain
+ * readable by older views when a declarator grows. */
+bool parsedTypeReserveDerivations(ParsedType* t, size_t count) {
+    if (!t || count > SIZE_MAX / sizeof(TypeDerivation)) return false;
+    if (t->derivations && count <= t->derivationCapacity) return true;
+    size_t cap = count;
+    if (t->derivationCapacity <= SIZE_MAX / sizeof(TypeDerivation) / 2 &&
+        cap < t->derivationCapacity * 2) cap = t->derivationCapacity * 2;
+    bool scoped = astStorageIsBound();
+    TypeDerivation* data;
+    if (scoped || t->contextOwnsDerivations) {
+        data = astStorageAlloc(cap * sizeof(*data));
+        if (!data) return false;
+        if (t->derivations && t->derivationCount)
+            memcpy(data, t->derivations, t->derivationCount * sizeof(*data));
+        if (!t->contextOwnsDerivations) free(t->derivations);
+    } else {
+        data = realloc(t->derivations, cap * sizeof(*data));
+        if (!data) return false;
     }
-    t->derivations = newData;
+    t->derivations = data;
+    t->derivationCapacity = cap;
+    t->contextOwnsDerivations = scoped;
     return true;
+}
+
+void parsedTypeDropDerivationArray(ParsedType* t) {
+    if (!t->contextOwnsDerivations) free(t->derivations);
+    t->derivations = NULL;
+    t->derivationCapacity = 0;
+    t->contextOwnsDerivations = false;
+}
+
+static bool ensureDerivationCapacity(ParsedType* t, size_t extra) {
+    return t && extra <= SIZE_MAX - t->derivationCount &&
+        parsedTypeReserveDerivations(t, t->derivationCount + extra);
 }
 
 void parsedTypeSetFunctionPointer(ParsedType* t, size_t nParams, const ParsedType* params) {
@@ -192,8 +221,7 @@ void parsedTypeResetDerivations(ParsedType* t) {
                 slot->as.function.paramCount = 0;
             }
         }
-        free(t->derivations);
-        t->derivations = NULL;
+        parsedTypeDropDerivationArray(t);
     }
     t->derivationCount = 0;
     t->directlyDeclaresFunction = false;
@@ -286,9 +314,8 @@ static bool parsedTypeCloneInto(ParsedType* dst, const ParsedType* src) {
         }
     }
     if (src->derivationCount > 0 && src->derivations) {
-        dst->derivationCount = src->derivationCount;
-        dst->derivations = (TypeDerivation*)calloc(src->derivationCount, sizeof(TypeDerivation));
-        if (dst->derivations) {
+        if (parsedTypeReserveDerivations(dst, src->derivationCount)) {
+            dst->derivationCount = src->derivationCount;
             for (size_t i = 0; i < src->derivationCount; ++i) {
                 if (!cloneDerivationInto(&dst->derivations[i], &src->derivations[i])) {
                     dst->derivationCount = i;
@@ -365,13 +392,7 @@ bool parsedTypeAdjustFunctionParameter(ParsedType* t) {
         return changed;
     }
 
-    TypeDerivation* grown = realloc(
-        t->derivations,
-        (t->derivationCount + 1) * sizeof(TypeDerivation));
-    if (!grown) {
-        return changed;
-    }
-    t->derivations = grown;
+    if (!ensureDerivationCapacity(t, 1)) return changed;
     memmove(t->derivations + 1,
             t->derivations,
             t->derivationCount * sizeof(TypeDerivation));
@@ -397,8 +418,7 @@ ParsedType parsedTypeArrayElementType(const ParsedType* t) {
     }
     element.derivationCount--;
     if (element.derivationCount == 0 && element.derivations) {
-        free(element.derivations);
-        element.derivations = NULL;
+        parsedTypeDropDerivationArray(&element);
     }
     parsedTypeRefreshFunctionFlags(&element);
     return element;
@@ -474,8 +494,7 @@ ParsedType parsedTypeFunctionReturnType(const ParsedType* t) {
     }
     copy.derivationCount -= (funcIndex + 1);
     if (copy.derivationCount == 0 && copy.derivations) {
-        free(copy.derivations);
-        copy.derivations = NULL;
+        parsedTypeDropDerivationArray(&copy);
     }
     if (removedPointers > 0 && copy.pointerDepth > 0) {
         int dec = (int)removedPointers;
@@ -515,8 +534,7 @@ ParsedType parsedTypeDeclaredFunctionReturnType(const ParsedType* t) {
     }
     copy.derivationCount--;
     if (copy.derivationCount == 0 && copy.derivations) {
-        free(copy.derivations);
-        copy.derivations = NULL;
+        parsedTypeDropDerivationArray(&copy);
     }
 
     size_t remainingFuncIndex = (size_t)-1;

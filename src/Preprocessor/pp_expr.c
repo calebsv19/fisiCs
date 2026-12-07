@@ -283,12 +283,15 @@ static PPValue parse_multiplicative(PPExprParser* parser, bool eval) {
         parser_advance(parser);
         PPValue rhs = parse_unary(parser, eval);
         if (eval) {
-            if ((op == TOKEN_DIVIDE || op == TOKEN_MODULO) && !pp_value_truthy(rhs)) {
+            bool useUnsigned = pp_value_use_unsigned(value, rhs);
+            bool divides = op == TOKEN_DIVIDE || op == TOKEN_MODULO;
+            if (divides && (!pp_value_truthy(rhs) ||
+                (!useUnsigned && pp_value_as_signed(value) == INT64_MIN &&
+                 pp_value_as_signed(rhs) == -1))) {
                 parser->error = true;
                 value = pp_value_signed(0);
                 continue;
             }
-            bool useUnsigned = pp_value_use_unsigned(value, rhs);
             switch (op) {
                 case TOKEN_ASTERISK:
                     value = useUnsigned

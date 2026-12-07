@@ -16,6 +16,7 @@ struct DesignatedInit{
     struct ASTNode* indexExpr;
     struct ASTNode* expression;    // The expression assigned
     bool resetSubobjectBeforeStore;
+    bool contextOwned;
 };
 
 // Create a designated initializer

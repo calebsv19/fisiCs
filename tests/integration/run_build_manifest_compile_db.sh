@@ -30,7 +30,7 @@ cat > "$ROOT/project.json" <<'EOF'
   "build_dir": "build/fisics",
   "defaults": {
     "standard": "c99",
-    "include_dirs": ["include"],
+    "include_dirs": ["include", "reader's headers"],
     "defines": ["FISICS_COMPILE_DB=1"],
     "overlays": ["physics-units"]
   },
@@ -69,6 +69,7 @@ require_text 'FISICS_COMPILE_DB=1' "define arg"
 require_text 'physics-units' "overlay arg"
 
 python3 - "$COMPILE_DB" <<'PY'
+import shlex
 import json
 import sys
 path = sys.argv[1]
@@ -78,6 +79,8 @@ if len(data) != 2:
     raise SystemExit(f"expected 2 compile commands, got {len(data)}")
 for entry in data:
     args = entry.get("arguments")
+    if shlex.split(entry["command"]) != args or "reader's headers" not in args:
+        raise SystemExit("command and arguments differ or quoted fixture missing")
     if not isinstance(args, list) or "-c" not in args or "-o" not in args:
         raise SystemExit(f"bad arguments entry: {entry}")
 PY

@@ -3,10 +3,12 @@
 #include "Compiler/build_manifest.h"
 
 #include <ctype.h>
+#include <errno.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/stat.h>
 
 typedef struct ManifestParser {
@@ -436,6 +438,45 @@ static bool file_exists(const char* path) {
     return path && stat(path, &st) == 0 && S_ISREG(st.st_mode);
 }
 
+/* Resolve only manifest-owned descendants. Check existing components before
+ * any build directories or artifacts are created. The caller owns base. */
+static char* manifest_descendant(const char* base, const char* relative, bool directory) {
+    if (!relative || !*relative || path_is_absolute(relative)) return NULL;
+    char* parts = manifest_strdup(relative);
+    char* result = manifest_strdup(base);
+    if (!parts || !result) goto invalid;
+    char* state = NULL;
+    char* part = strtok_r(parts, "/", &state);
+    while (part) {
+        char* next = strtok_r(NULL, "/", &state);
+        if (strcmp(part, "..") == 0 || strcasecmp(part, ".git") == 0) goto invalid;
+        if (strcmp(part, ".") != 0) {
+            char* joined = path_join2(result, part);
+            free(result);
+            result = joined;
+            if (!result) goto invalid;
+            struct stat st;
+            if (lstat(result, &st) == 0) {
+                if (directory || next) {
+                    if (!S_ISDIR(st.st_mode)) goto invalid;
+                } else if (!S_ISREG(st.st_mode) || st.st_nlink != 1) goto invalid;
+            } else if (errno != ENOENT) goto invalid;
+        }
+        part = next;
+    }
+    free(parts);
+    return result;
+invalid:
+    free(parts);
+    free(result);
+    return NULL;
+}
+
+static bool inside_directory(const char* dir, const char* path) {
+    size_t n = strlen(dir);
+    return strncmp(dir, path, n) == 0 && path[n] == '/' && path[n + 1];
+}
+
 static bool resolve_manifest_paths(const char* manifestPath,
                                    FisicsBuildManifest* out,
                                    FisicsBuildManifestDiagnostic* diag) {
@@ -451,44 +492,63 @@ static bool resolve_manifest_paths(const char* manifestPath,
         manifest_diag(diag, "out of memory while applying manifest defaults");
         return false;
     }
-    out->resolvedRoot = path_join2(manifestDir, out->root);
+    out->resolvedRoot = manifest_descendant(manifestDir, out->root, true);
     free(manifestDir);
     if (!out->resolvedRoot) {
-        manifest_diag(diag, "out of memory while resolving manifest root");
+        manifest_diag(diag, "invalid manifest root: expected a directory inside the manifest workspace");
         return false;
+    }
+    char* build = manifest_descendant(out->resolvedRoot, out->buildDir, true);
+    if (!build || strcmp(build, out->resolvedRoot) == 0) {
+        free(build);
+        manifest_diag(diag, "invalid manifest build directory");
+        return false;
+    }
+    for (size_t i = 0; i < out->link.args.count; ++i) {
+        const char* arg = out->link.args.items[i];
+        if (strcmp(arg, "-Wl,-dead_strip") && strcmp(arg, "-Wl,--gc-sections") &&
+            strcmp(arg, "-pthread")) {
+            manifest_diag(diag, "unsupported manifest linker argument: %s", arg);
+            free(build);
+            return false;
+        }
     }
     for (size_t i = 0; i < out->translationUnitCount; ++i) {
         FisicsBuildManifestTranslationUnit* tu = &out->translationUnits[i];
         tu->resolvedSource = path_join2(out->resolvedRoot, tu->source);
         if (!tu->resolvedSource) {
             manifest_diag(diag, "out of memory while resolving source path");
-            return false;
+            goto fail;
         }
         if (!file_exists(tu->resolvedSource)) {
             manifest_diag(diag, "translation unit source does not exist: %s", tu->source);
-            return false;
+            goto fail;
         }
         if (!tu->object) {
             tu->object = derive_manifest_object_path(out->buildDir, tu->source);
             if (!tu->object) {
                 manifest_diag(diag, "out of memory while deriving object path");
-                return false;
+                goto fail;
             }
         }
-        tu->resolvedObject = path_join2(out->resolvedRoot, tu->object);
-        if (!tu->resolvedObject) {
-            manifest_diag(diag, "out of memory while resolving object path");
-            return false;
+        tu->resolvedObject = manifest_descendant(out->resolvedRoot, tu->object, false);
+        if (!tu->resolvedObject || !inside_directory(build, tu->resolvedObject)) {
+            manifest_diag(diag, "invalid manifest object destination");
+            goto fail;
         }
     }
     if (out->link.output && out->link.output[0]) {
-        out->link.resolvedOutput = path_join2(out->resolvedRoot, out->link.output);
-        if (!out->link.resolvedOutput) {
-            manifest_diag(diag, "out of memory while resolving link output path");
-            return false;
+        out->link.resolvedOutput = manifest_descendant(out->resolvedRoot, out->link.output, false);
+        if (!out->link.resolvedOutput || !inside_directory(build, out->link.resolvedOutput)) {
+            manifest_diag(diag, "invalid manifest link destination");
+            goto fail;
         }
     }
+    free(build);
     return true;
+fail:
+    free(build);
+    return false;
 }
 
 static char* read_file(const char* path, size_t* outLen) {

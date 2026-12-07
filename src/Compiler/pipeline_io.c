@@ -126,7 +126,19 @@ static char* build_external_preprocess_command(const char* cmd,
     }
 
     {
-        char* quotedInput = shell_quote(inputPath);
+        /* An explicit pathname is data even for tools that expand response files. */
+        char* filename = NULL;
+        if (inputPath[0] == '-' || inputPath[0] == '@') {
+            size_t size = strlen(inputPath) + 3;
+            filename = malloc(size);
+            if (!filename) {
+                free(buffer);
+                return NULL;
+            }
+            snprintf(filename, size, "./%s", inputPath);
+        }
+        char* quotedInput = shell_quote(filename ? filename : inputPath);
+        free(filename);
         if (!quotedInput) {
             free(buffer);
             return NULL;

@@ -94,16 +94,6 @@ static int compare_project_edges(const void* left, const void* right) {
     return 0;
 }
 
-static FisicsSemanticProjectRecord* find_origin_record(FisicsSemanticProjectGraph* graph,
-                                                        size_t unit,
-                                                        size_t local) {
-    for (size_t i = 0; i < graph->record_count; ++i) {
-        if (graph->records[i].translation_unit_index == unit &&
-            graph->records[i].local_record_index == local) return &graph->records[i];
-    }
-    return NULL;
-}
-
 static int compare_source_identity_pointers(const void* left, const void* right) {
     const FisicsSemanticProjectRecord* const* a = left;
     const FisicsSemanticProjectRecord* const* b = right;
@@ -325,14 +315,16 @@ bool fisics_semantic_project_graph_build(
     for (size_t i = 0; i < out->edge_count; ++i) {
         FisicsSemanticProjectEdge* project_edge = &out->edges[i];
         FisicsSemanticMetadataArtifact* artifact = &artifacts[project_edge->translation_unit_index];
-        FisicsSemanticProjectRecord* source = find_origin_record(
-            out, project_edge->translation_unit_index,
-            artifact->edges[project_edge->local_edge_index].source_record_index);
+        size_t local = artifact->edges[project_edge->local_edge_index].source_record_index;
+        FisicsSemanticProjectRecord key = {.record = artifact->records[local]};
+        FisicsSemanticProjectRecord* key_ptr = &key;
+        FisicsSemanticProjectRecord** source = bsearch(&key_ptr, source_identity_index,
+            out->record_count, sizeof(*source_identity_index), compare_source_identity_pointers);
         if (!source) {
             set_diagnostic(diagnostic, "cannot map project edge source origin");
             goto fail;
         }
-        project_edge->edge.source_record_index = source->record_index;
+        project_edge->edge.source_record_index = (*source)->record_index;
         FisicsSemanticProjectRecord* target = find_authored_record(
             authored_identity_index, authored_identity_count,
             project_edge->edge.target_id);

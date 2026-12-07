@@ -6,11 +6,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import tarfile
 import tempfile
 import zipfile
 from pathlib import Path
+from uuid import UUID
 
 
 def sha256(path: Path) -> str:
@@ -32,6 +34,68 @@ def require_command(argv: list[str], label: str) -> str:
     if result.returncode:
         raise SystemExit(f"ERROR: {label} failed")
     return result.stdout
+
+
+def read_json_object(path: Path, label: str) -> dict[str, object]:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"ERROR: cannot read {label}: {exc}") from exc
+    if not isinstance(value, dict):
+        raise SystemExit(f"ERROR: {label} is not a JSON object")
+    return value
+
+
+def submission_id_from_response(path: Path) -> str:
+    response = read_json_object(path, "notarization response")
+    if response.get("status") != "Accepted":
+        raise SystemExit("ERROR: notarization response is not Accepted")
+    raw_submission_id = response.get("id")
+    if not isinstance(raw_submission_id, str):
+        raise SystemExit("ERROR: notarization response has no submission ID")
+    try:
+        submission_id = str(UUID(raw_submission_id))
+    except ValueError as exc:
+        raise SystemExit("ERROR: notarization response has an invalid submission ID") from exc
+    if raw_submission_id != submission_id:
+        raise SystemExit("ERROR: notarization response has a non-canonical submission ID")
+    return submission_id
+
+
+def verified_notary_submission(
+    response_path: Path, archive: Path, keychain_profile: str,
+) -> tuple[str, str]:
+    submission_id = submission_id_from_response(response_path)
+    if not keychain_profile:
+        raise SystemExit("ERROR: a notarytool keychain profile is required")
+    # Use the same launcher as submission. The credential host may prepend
+    # its xcrun wrapper to select the keychain bound to this release.
+    try:
+        output = require_command(
+            ["xcrun", "notarytool", "log", submission_id,
+             "--keychain-profile", keychain_profile],
+            "trusted Apple notarization log query",
+        )
+        notary_log = json.loads(output)
+    except (OSError, ValueError) as exc:
+        raise SystemExit("ERROR: cannot read trusted Apple notarization log") from exc
+    if not isinstance(notary_log, dict):
+        raise SystemExit("ERROR: trusted Apple notarization log is not a JSON object")
+
+    if notary_log.get("jobId") != submission_id:
+        raise SystemExit("ERROR: trusted notarization log has a different submission ID")
+    if notary_log.get("status") != "Accepted":
+        raise SystemExit("ERROR: trusted notarization log is not Accepted")
+    trusted_sha = notary_log.get("sha256")
+    if not isinstance(trusted_sha, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", trusted_sha):
+        raise SystemExit("ERROR: trusted notarization log has no archive SHA-256")
+    archive_sha = sha256(archive)
+    if trusted_sha.lower() != archive_sha:
+        raise SystemExit("ERROR: trusted notarization log does not bind the release ZIP")
+    archive_filename = notary_log.get("archiveFilename")
+    if archive_filename != archive.name:
+        raise SystemExit("ERROR: trusted notarization log names a different release ZIP")
+    return submission_id, archive_sha
 
 
 def read_checksum(path: Path, artifact: Path) -> str:
@@ -132,6 +196,8 @@ def main() -> int:
     parser.add_argument("--tar-gz-manifest", type=Path, required=True)
     parser.add_argument("--compat-manifest", type=Path, required=True)
     parser.add_argument("--notary-json", type=Path, required=True)
+    parser.add_argument("--expected-team-id", required=True)
+    parser.add_argument("--notary-profile", required=True)
     parser.add_argument("--version", required=True)
     parser.add_argument("--platform", required=True)
     parser.add_argument("--arch", required=True)
@@ -139,10 +205,12 @@ def main() -> int:
     args = parser.parse_args()
 
     stage_binary = args.stage_dir / "bin/fisics"
-    notary = json.loads(args.notary_json.read_text(encoding="utf-8"))
-    if notary.get("status") != "Accepted" or not notary.get("id"):
-        raise SystemExit("ERROR: notarization response is not Accepted")
+    submission_id, notarized_zip_sha = verified_notary_submission(
+        args.notary_json, args.zip, args.notary_profile,
+    )
     identity, team_id = signature_identity(stage_binary)
+    if not args.expected_team_id or team_id != args.expected_team_id:
+        raise SystemExit("ERROR: unexpected Developer ID signing team")
     expected: dict[Path, str] = {}
     artifacts = (
         (args.zip, args.zip_checksum, args.zip_manifest, "zip"),
@@ -152,6 +220,8 @@ def main() -> int:
         root = Path(temp)
         for index, (artifact, checksum, manifest, fmt) in enumerate(artifacts):
             artifact_sha = read_checksum(checksum, artifact)
+            if fmt == "zip" and artifact_sha != notarized_zip_sha:
+                raise SystemExit("ERROR: release ZIP changed after notarization verification")
             extracted = extract_binary(artifact, root / str(index), fmt)
             if extracted.read_bytes() != stage_binary.read_bytes():
                 raise SystemExit(f"ERROR: {artifact.name} changed the signed CLI bytes")
@@ -162,7 +232,7 @@ def main() -> int:
                 artifact=artifact, artifact_sha=artifact_sha, fmt=fmt,
                 version=args.version, platform=args.platform, arch=args.arch,
                 channel=args.channel, identity=identity, team_id=team_id,
-                submission_id=str(notary["id"]),
+                submission_id=submission_id,
             )
     if args.verify_only:
         for path, text in expected.items():

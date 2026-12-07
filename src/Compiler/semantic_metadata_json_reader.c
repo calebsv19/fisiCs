@@ -421,22 +421,48 @@ static int compare_edges(const void* left, const void* right) {
     return 0;
 }
 
+typedef struct {
+    const char* id;
+    size_t index;
+} RecordIdentity;
+
+static int compare_identities(const void* left, const void* right) {
+    const RecordIdentity* a = left;
+    const RecordIdentity* b = right;
+    return strcmp(a->id, b->id);
+}
+
+static const RecordIdentity* lookup_identity(const RecordIdentity* index, size_t count,
+                                             const char* id) {
+    const RecordIdentity key = {.id = id};
+    return bsearch(&key, index, count, sizeof(*index), compare_identities);
+}
+
 static bool canonicalize_indices(FisicsSemanticMetadataArtifact* artifact,
                                  FisicsSemanticProjectDiagnostic* diagnostic) {
     size_t count = artifact->record_count;
-    const FisicsFrontendSemanticMetadataRecord** old_records =
-        (const FisicsFrontendSemanticMetadataRecord**)calloc(count ? count : 1u,
-                                                              sizeof(*old_records));
-    if (!old_records) return false;
-    for (size_t i = 0; i < count; ++i) old_records[i] = &artifact->records[i];
-    /* Preserve raw edge references by source identity before record sorting. */
-    char** edge_sources = (char**)calloc(artifact->edge_count ? artifact->edge_count : 1u,
-                                        sizeof(*edge_sources));
-    char** edge_targets = (char**)calloc(artifact->edge_count ? artifact->edge_count : 1u,
-                                        sizeof(*edge_targets));
-    if (!edge_sources || !edge_targets) {
-        free(old_records); free(edge_sources); free(edge_targets);
-        return false;
+    size_t capacity = count ? count : 1;
+    const char** original_ids = calloc(capacity, sizeof(*original_ids));
+    RecordIdentity* sources = calloc(capacity, sizeof(*sources));
+    RecordIdentity* authored = calloc(capacity, sizeof(*authored));
+    if (!original_ids || !sources || !authored) goto fail;
+    for (size_t i = 0; i < count; ++i)
+        original_ids[i] = artifact->records[i].source_identity;
+    qsort(artifact->records, count, sizeof(*artifact->records), compare_records);
+    size_t authored_count = 0;
+    for (size_t i = 0; i < count; ++i) {
+        const FisicsFrontendSemanticMetadataRecord* record = &artifact->records[i];
+        sources[i] = (RecordIdentity){record->source_identity, i};
+        if (record->authored_id)
+            authored[authored_count++] = (RecordIdentity){record->authored_id, i};
+    }
+    qsort(sources, count, sizeof(*sources), compare_identities);
+    qsort(authored, authored_count, sizeof(*authored), compare_identities);
+    for (size_t i = 1; i < count; ++i) {
+        if (strcmp(sources[i-1].id, sources[i].id) == 0) {
+            set_diagnostic(diagnostic, "duplicate record source_identity in artifact: %s", sources[i].id);
+            goto fail;
+        }
     }
     for (size_t i = 0; i < artifact->edge_count; ++i) {
         FisicsFrontendSemanticMetadataEdge* edge = &artifact->edges[i];
@@ -445,52 +471,18 @@ static bool canonicalize_indices(FisicsSemanticMetadataArtifact* artifact,
             set_diagnostic(diagnostic, "edge %zu contains an out-of-range local record index", i);
             goto fail;
         }
-        edge_sources[i] = duplicate_string(old_records[edge->source_record_index]->source_identity);
+        edge->source_record_index = lookup_identity(sources, count, original_ids[edge->source_record_index])->index;
         if (edge->has_target_record_index) {
-            const FisicsFrontendSemanticMetadataRecord* target =
-                old_records[edge->target_record_index];
-            if (!target->authored_id || strcmp(target->authored_id, edge->target_id) != 0) {
-                set_diagnostic(diagnostic, "edge %zu resolved target does not match target_id %s",
-                               i, edge->target_id);
+            size_t target = lookup_identity(sources, count, original_ids[edge->target_record_index])->index;
+            const char* id = artifact->records[target].authored_id;
+            if (!id || strcmp(id, edge->target_id) != 0) {
+                set_diagnostic(diagnostic, "edge %zu resolved target does not match target_id %s", i, edge->target_id);
                 goto fail;
             }
-            edge_targets[i] = duplicate_string(target->source_identity);
-        }
-        if (!edge_sources[i] || (edge->has_target_record_index && !edge_targets[i])) goto fail;
-    }
-    qsort(artifact->records, count, sizeof(*artifact->records), compare_records);
-    for (size_t i = 1; i < count; ++i) {
-        if (strcmp(artifact->records[i - 1u].source_identity,
-                   artifact->records[i].source_identity) == 0) {
-            set_diagnostic(diagnostic, "duplicate record source_identity in artifact: %s",
-                           artifact->records[i].source_identity);
+            edge->target_record_index = target;
+        } else if (lookup_identity(authored, authored_count, edge->target_id)) {
+            set_diagnostic(diagnostic, "edge target %s is marked external but resolves locally", edge->target_id);
             goto fail;
-        }
-    }
-    for (size_t i = 0; i < artifact->edge_count; ++i) {
-        FisicsFrontendSemanticMetadataEdge* edge = &artifact->edges[i];
-        bool source_found = false;
-        for (size_t j = 0; j < count; ++j) {
-            if (strcmp(artifact->records[j].source_identity, edge_sources[i]) == 0) {
-                edge->source_record_index = j;
-                source_found = true;
-            }
-            if (edge_targets[i] &&
-                strcmp(artifact->records[j].source_identity, edge_targets[i]) == 0) {
-                edge->target_record_index = j;
-            }
-        }
-        if (!source_found) goto fail;
-        if (!edge->has_target_record_index) {
-            for (size_t j = 0; j < count; ++j) {
-                if (artifact->records[j].authored_id &&
-                    strcmp(artifact->records[j].authored_id, edge->target_id) == 0) {
-                    set_diagnostic(diagnostic,
-                                   "edge target %s is marked external but resolves locally",
-                                   edge->target_id);
-                    goto fail;
-                }
-            }
         }
     }
     qsort(artifact->edges, artifact->edge_count, sizeof(*artifact->edges), compare_edges);
@@ -505,17 +497,15 @@ static bool canonicalize_indices(FisicsSemanticMetadataArtifact* artifact,
             goto fail;
         }
     }
-    for (size_t i = 0; i < artifact->edge_count; ++i) {
-        free(edge_sources[i]); free(edge_targets[i]);
-    }
-    free(edge_sources); free(edge_targets); free(old_records);
+    free(authored);
+    free(sources);
+    free(original_ids);
     return true;
 
 fail:
-    for (size_t i = 0; i < artifact->edge_count; ++i) {
-        free(edge_sources[i]); free(edge_targets[i]);
-    }
-    free(edge_sources); free(edge_targets); free(old_records);
+    free(authored);
+    free(sources);
+    free(original_ids);
     if (!diagnostic || !diagnostic->message[0])
         set_diagnostic(diagnostic, "failed to canonicalize artifact indices");
     return false;

@@ -363,6 +363,7 @@ static bool compiler_run_frontend_internal(CompilerContext* ctx,
     }
     (void)ctx; // ctx is valid for logging below
     log_layout_state(ctx, "frontend entry");
+    AstStorage* previousStorage = astStorageBind(&ctx->astStorage);
     initErrorList(ctx);
     lexer_set_diag_context(ctx);
 
@@ -531,6 +532,15 @@ static bool compiler_run_frontend_internal(CompilerContext* ctx,
     preprocessed.count = 0;
     preprocessed.capacity = 0;
 
+    /* AST and semantic projections may borrow parser token spellings after
+     * this temporary token array is released. */
+    for (size_t i = 0; i < parserTokens.count; ++i) {
+        Token* tok = &parserTokens.tokens[i];
+        if (!tok->ownsValue) continue;
+        if (!astStorageOwn(tok->value)) goto cleanup;
+        tok->ownsValue = false;
+    }
+
     if (!physical_capture_sources(ctx, preprocessor_get_resolver(&preprocessor))) {
         compiler_report_diag(ctx,(SourceRange){0},DIAG_ERROR,4305,"physical receipt requires complete source closure","unable to capture analyzed physical source dependencies");
         goto cleanup;
@@ -547,6 +557,7 @@ static bool compiler_run_frontend_internal(CompilerContext* ctx,
 
     scope = profiler_begin("parse");
     root = parse(&parser);
+    while (parser.ordinaryScope) parserPopOrdinaryScope(&parser);
     profiler_end(scope);
     if (!root) {
         reportErrors();
@@ -554,6 +565,7 @@ static bool compiler_run_frontend_internal(CompilerContext* ctx,
         freeErrorList();
         preprocessor_destroy(&preprocessor);
         token_buffer_destroy(&parserTokens);
+        astStorageBind(previousStorage);
         lexer_set_diag_context(NULL);
         return false;
     }
@@ -565,6 +577,7 @@ static bool compiler_run_frontend_internal(CompilerContext* ctx,
         freeErrorList();
         preprocessor_destroy(&preprocessor);
         token_buffer_destroy(&parserTokens);
+        astStorageBind(previousStorage);
         lexer_set_diag_context(NULL);
         return false;
     }
@@ -604,10 +617,13 @@ static bool compiler_run_frontend_internal(CompilerContext* ctx,
 
     if (outAst) *outAst = root;
     if (outModel) *outModel = semanticModel;
+    else semanticModelDestroy(semanticModel);
     if (outSemanticErrors) *outSemanticErrors = semanticErrors;
 
     preprocessor_destroy(&preprocessor);
     token_buffer_destroy(&parserTokens);
+    freeErrorList();
+    astStorageBind(previousStorage);
     lexer_set_diag_context(NULL);
     return true;
 
@@ -622,6 +638,8 @@ cleanup:
     }
     (void)root;
 
+    freeErrorList();
+    astStorageBind(previousStorage);
     lexer_set_diag_context(NULL);
     return false;
 }

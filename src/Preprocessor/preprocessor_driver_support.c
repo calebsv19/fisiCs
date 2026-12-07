@@ -137,6 +137,12 @@ static bool pp_flush_chunk(Preprocessor* pp,
     if (!macro_expander_expand(&pp->expander, chunk->tokens, chunk->count, &expanded)) {
         pp_profiler_end_if_enabled(timingEnabled, scope);
         MacroExpandErrorInfo expandErr = macro_expander_last_error(&pp->expander);
+        if (expandErr.kind == ME_ERR_WORK_LIMIT) {
+            pp_report_diag(pp, NULL, DIAG_ERROR, CDIAG_PREPROCESSOR_GENERIC,
+                           "macro expansion work budget exceeded");
+            pp_token_buffer_destroy(&expanded);
+            return false;
+        }
         if (expandErr.kind == ME_ERR_MACRO_ARG_COUNT) {
             const char* macroName = (expandErr.macro && expandErr.macro->name)
                 ? expandErr.macro->name

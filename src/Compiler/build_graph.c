@@ -338,6 +338,16 @@ static bool bg_append_manifest_compile_args(BuildGraphJsonBuilder* b,
     return bg_append_char(b, ']');
 }
 
+static bool bg_append_shell_word(BuildGraphJsonBuilder* cmd, const char* word) {
+    if (!bg_append_char(cmd, '\'')) return false;
+    for (; *word; ++word) {
+        if (*word == '\'') {
+            if (!bg_append_raw(cmd, "'\\''")) return false;
+        } else if (!bg_append_char(cmd, *word)) return false;
+    }
+    return bg_append_char(cmd, '\'');
+}
+
 static bool bg_append_manifest_compile_command(BuildGraphJsonBuilder* b,
                                                const FisicsBuildManifest* manifest,
                                                const FisicsBuildManifestTranslationUnit* tu) {
@@ -346,7 +356,7 @@ static bool bg_append_manifest_compile_command(BuildGraphJsonBuilder* b,
 #define APPEND_CMD_ARG(arg_text) \
     do { \
         if (wrote && !bg_append_char(&cmd, ' ')) goto fail; \
-        if (!bg_append_raw(&cmd, (arg_text))) goto fail; \
+        if (!bg_append_shell_word(&cmd, (arg_text))) goto fail; \
         wrote = true; \
     } while (0)
 #define APPEND_CMD_ARG2(a_text, b_text) \

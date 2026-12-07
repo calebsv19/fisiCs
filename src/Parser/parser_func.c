@@ -178,7 +178,7 @@ static ASTNode** buildKNRParamDecls(KNRParam* params, size_t paramCount) {
         }
         ASTNode* paramDecl = createVariableDeclarationNode(params[i].type, names, inits, 1);
         if (paramDecl) {
-            ParsedType* per = malloc(sizeof(ParsedType));
+            ParsedType* per = astStorageAlloc(sizeof(ParsedType));
             if (per) {
                 *per = params[i].type;
                 paramDecl->varDecl.declaredTypes = per;
@@ -557,17 +557,30 @@ ASTNode** parseParameterList(Parser* parser, size_t* paramCount, bool* isVariadi
         if (!paramName) {
             char buffer[32];
             snprintf(buffer, sizeof(buffer), "__unnamed_param%zu", unnamedIndex++);
-            paramName = createIdentifierNode(strdup(buffer));
+            paramName = createIdentifierNode(buffer);
         }
         
         ASTNode** paramNames = malloc(sizeof(ASTNode*));
         DesignatedInit** initializers = malloc(sizeof(DesignatedInit*));
+        if (!paramNames || !initializers || !astStorageOwn(paramNames)) {
+            free(paramNames);
+            free(initializers);
+            free(paramList);
+            parserPopOrdinaryScope(parser);
+            return NULL;
+        }
+        if (!astStorageOwn(initializers)) {
+            free(initializers);
+            free(paramList);
+            parserPopOrdinaryScope(parser);
+            return NULL;
+        }
         paramNames[0] = paramName;
         initializers[0] = NULL;
     
         ASTNode* paramDecl = createVariableDeclarationNode(decl.type, paramNames, initializers, 1);
         if (paramDecl) {
-            ParsedType* per = malloc(sizeof(ParsedType));
+            ParsedType* per = astStorageAlloc(sizeof(ParsedType));
             if (per) {
                 per[0] = decl.type;
                 paramDecl->varDecl.declaredTypes = per;
@@ -579,7 +592,13 @@ ASTNode** parseParameterList(Parser* parser, size_t* paramCount, bool* isVariadi
         // Expand if needed
         if (*paramCount >= paramCapacity) {
             paramCapacity *= 2;
-            paramList = realloc(paramList, paramCapacity * sizeof(ASTNode*));
+            ASTNode** grown = realloc(paramList, paramCapacity * sizeof(*paramList));
+            if (!grown) {
+                free(paramList);
+                parserPopOrdinaryScope(parser);
+                return NULL;
+            }
+            paramList = grown;
         }
         
         paramList[*paramCount] = paramDecl;
@@ -616,6 +635,7 @@ ASTNode** parseParameterList(Parser* parser, size_t* paramCount, bool* isVariadi
     // advance(parser);  // consume ')'
     PARSER_DEBUG_PRINTF("DEBUG: Successfully parsed %zu function parameters\n", *paramCount);
     parserPopOrdinaryScope(parser);
+    if (!astStorageOwn(paramList)) { free(paramList); return NULL; }
     return paramList;
 }
 

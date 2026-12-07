@@ -120,6 +120,7 @@ RELEASE_VPS_TARGET ?= user@example.com
 RELEASE_VPS_ROOT ?= /var/www/downloads/fisiCs
 INSTALL_PREFIX ?= /usr/local
 PKG_IDENTIFIER ?= com.cosm.fisics
+APPLE_TEAM_ID ?=
 APPLE_SIGN_IDENTITY ?=
 APPLE_NOTARY_PROFILE ?=
 APPLE_INSTALLER_IDENTITY ?=
@@ -250,7 +251,7 @@ release-contract:
 	@echo "  notary log:   $(RELEASE_NOTARY_LOG)"
 
 release-adapter-contract-test:
-	@python3 tests/integration/test_release_adapter_contract.py
+	@python3 -B tests/integration/test_release_adapter_contract.py
 
 release-build-clean:
 	@echo "Cleaning compiler outputs while preserving retained release evidence..."
@@ -262,6 +263,7 @@ include make/release-isolated.mk
 
 release-stage: release-build
 	@echo "Staging release tree..."
+	@bash scripts/verify_release_tree.sh README.md AGENTS.md LICENSE docs examples compilation include
 	@rm -rf "$(RELEASE_STAGE_DIR)"
 	@mkdir -p "$(RELEASE_STAGE_DIR)/bin" "$(RELEASE_STAGE_DIR)/lib/fisics"
 	@cp -f "$(RELEASE_BUILD_BIN)" "$(RELEASE_BIN)"
@@ -277,6 +279,7 @@ release-stage: release-build
 	@chmod 755 "$(RELEASE_BIN)"
 
 release-manifest-from-stage:
+	@bash scripts/verify_release_tree.sh "$(RELEASE_STAGE_DIR)"
 	@echo "Generating release manifest..."
 	@mkdir -p "$(RELEASE_ROOT)"
 	@{ \
@@ -324,15 +327,16 @@ release-sign: release-stage
 	@echo "release-sign complete."
 
 release-notarize: release-sign
+	@test -n "$(APPLE_TEAM_ID)" || { echo "APPLE_TEAM_ID is required for release-notarize" >&2; exit 2; }
 	@if [ -z "$(APPLE_NOTARY_PROFILE)" ]; then \
 		echo "ERROR: APPLE_NOTARY_PROFILE is required for release-notarize"; \
 		exit 2; \
 	fi
 	@echo "Submitting archive for notarization..."
 	@xcrun notarytool submit "$(RELEASE_ARTIFACT_ZIP)" --keychain-profile "$(APPLE_NOTARY_PROFILE)" --wait --output-format json > "$(RELEASE_NOTARY_LOG)"
-	@python3 scripts/verify_notary_response.py "$(RELEASE_NOTARY_LOG)"
 	@python3 scripts/finalize_authenticated_cli_release.py \
 		--stage-dir "$(RELEASE_STAGE_DIR)" \
+		--expected-team-id "$(APPLE_TEAM_ID)" \
 		--zip "$(RELEASE_ARTIFACT_ZIP)" \
 		--tar-gz "$(RELEASE_ARTIFACT_TGZ)" \
 		--zip-checksum "$(RELEASE_SHA256)" \
@@ -341,6 +345,7 @@ release-notarize: release-sign
 		--tar-gz-manifest "$(RELEASE_TGZ_MANIFEST)" \
 		--compat-manifest "$(RELEASE_MANIFEST)" \
 		--notary-json "$(RELEASE_NOTARY_LOG)" \
+		--notary-profile "$(APPLE_NOTARY_PROFILE)" \
 		--version "$(RELEASE_VERSION)" \
 		--platform "$(RELEASE_PLATFORM)" \
 		--arch "$(RELEASE_ARCH)" \
@@ -371,9 +376,14 @@ release-verify:
 	@echo "release-verify complete."
 
 release-verify-authenticated: release-verify
+	@if [ -z "$(APPLE_NOTARY_PROFILE)" ]; then \
+		echo "ERROR: APPLE_NOTARY_PROFILE is required for release-verify-authenticated"; \
+		exit 2; \
+	fi
 	@python3 scripts/finalize_authenticated_cli_release.py \
 		--verify-only \
 		--stage-dir "$(RELEASE_STAGE_DIR)" \
+		--expected-team-id "$(APPLE_TEAM_ID)" \
 		--zip "$(RELEASE_ARTIFACT_ZIP)" \
 		--tar-gz "$(RELEASE_ARTIFACT_TGZ)" \
 		--zip-checksum "$(RELEASE_SHA256)" \
@@ -382,6 +392,7 @@ release-verify-authenticated: release-verify
 		--tar-gz-manifest "$(RELEASE_TGZ_MANIFEST)" \
 		--compat-manifest "$(RELEASE_MANIFEST)" \
 		--notary-json "$(RELEASE_NOTARY_LOG)" \
+		--notary-profile "$(APPLE_NOTARY_PROFILE)" \
 		--version "$(RELEASE_VERSION)" \
 		--platform "$(RELEASE_PLATFORM)" \
 		--arch "$(RELEASE_ARCH)" \
@@ -1356,7 +1367,7 @@ binary-regen: $(BIN)
 	@if [ "$(CONFIRM)" != "YES" ]; then echo "ERROR: set CONFIRM=YES"; exit 2; fi
 	@UPDATE_BINARY=1 BINARY_FILTER="$(TEST)" python3 tests/binary/run_binary.py ./$(BIN)
 
-test: physical-coverage-contract-test physical-affine-contract-test physical-semantics-contract-test physical-policy-contract-test spec-tests parser-tests syntax-tests codegen-tests preprocessor-tests integration-cli-metadata integration-process-guard-security integration-cli-semantic-metadata integration-cli-units-metadata integration-semantic-project-graph integration-physical-project-graph integration-hardware-project-graph integration-external-evidence-receipts integration-x86_64-freestanding-object integration-diags-pack integration-diags-json-metadata integration-direct-diag-json-metadata integration-include-stack-diag-json integration-macro-trace-diag-json integration-diagnostic-explain-cli integration-units-diag-json-details integration-units-return-contracts integration-units-access-contracts integration-units-sqrt-contracts integration-units-math-contracts integration-units-frame-local-contracts integration-units-frame-boundary-contracts integration-units-frame-recovery-contracts integration-std-atomic integration-std-atomic-link integration-compat-routing integration-overlay-units-scaffold integration-overlay-semantic-metadata integration-overlay-memory-check-contract integration-memory-check-runtime-skeleton integration-memory-check-codegen-direct-calls integration-memory-check-driver-auto-link integration-memory-check-canaries integration-memory-check-json-report integration-examples-physics-units integration-examples-semantic-metadata integration-extension-portability-macros integration-build-graph-source-json integration-build-manifest-dry-run-json integration-build-manifest-compile-db integration-build-manifest-execute build-manifest-contract-test
+test: frontend-analysis-leak-test frontend-lifetime-test physical-coverage-contract-test physical-affine-contract-test physical-semantics-contract-test physical-policy-contract-test spec-tests parser-tests syntax-tests codegen-tests preprocessor-tests integration-cli-metadata integration-process-guard-security integration-cli-semantic-metadata integration-cli-units-metadata integration-semantic-project-graph integration-physical-project-graph integration-hardware-project-graph integration-external-evidence-receipts integration-x86_64-freestanding-object integration-diags-pack integration-diags-json-metadata integration-direct-diag-json-metadata integration-include-stack-diag-json integration-macro-trace-diag-json integration-diagnostic-explain-cli integration-units-diag-json-details integration-units-return-contracts integration-units-access-contracts integration-units-sqrt-contracts integration-units-math-contracts integration-units-frame-local-contracts integration-units-frame-boundary-contracts integration-units-frame-recovery-contracts integration-std-atomic integration-std-atomic-link integration-compat-routing integration-overlay-units-scaffold integration-overlay-semantic-metadata integration-overlay-memory-check-contract integration-memory-check-runtime-skeleton integration-memory-check-codegen-direct-calls integration-memory-check-driver-auto-link integration-memory-check-canaries integration-memory-check-json-report integration-examples-physics-units integration-examples-semantic-metadata integration-extension-portability-macros integration-build-graph-source-json integration-build-manifest-dry-run-json integration-build-manifest-compile-db integration-build-manifest-execute build-manifest-contract-test
 preprocessor-tests: $(BIN)
 	@MallocNanoZone=0 ./tests/preprocessor/run_pp_stringify_paste.sh ./$(BIN)
 	@MallocNanoZone=0 ./tests/preprocessor/run_pp_variadic.sh ./$(BIN)
@@ -1444,9 +1455,43 @@ FRONTEND_CONTRACT_TEST_SRCS := $(wildcard tests/unit/frontend_api_contract_*.c)
 FRONTEND_CONTRACT_TEST_BINS := $(patsubst tests/unit/%.c,$(BUILD_DIR)/tests/%,$(FRONTEND_CONTRACT_TEST_SRCS))
 BUILD_MANIFEST_CONTRACT_TEST := $(BUILD_DIR)/tests/build_manifest_contract
 
+# Count the macro snapshot handed to each public analysis. The linked compiler
+# and its ordinary destructor still perform all allocation and cleanup.
+$(BUILD_DIR)/tests/lifetime_macro_table.o: src/Preprocessor/macro_table.c
+	@mkdir -p "$(@D)"
+	$(CC) $(CFLAGS) $(INCLUDES) -Dmacro_table_clone=lifetime_table_clone \
+	    -Dmacro_table_destroy=lifetime_table_destroy -MMD -MP -c $< -o $@
+
+-include $(BUILD_DIR)/tests/lifetime_macro_table.d
+
+$(BUILD_DIR)/tests/frontend_api_contract_diagnostic_lifetime: tests/unit/frontend_api_contract_diagnostic_lifetime.c $(BUILD_DIR)/tests/lifetime_macro_table.o $(LIB_FRONTEND)
+	$(CC) $(CFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) -pthread
+
 $(BUILD_DIR)/tests/%: tests/unit/%.c $(LIB_FRONTEND)
 	@mkdir -p $(BUILD_DIR)/tests
 	$(CC) $(CFLAGS) $(INCLUDES) $< "$(LIB_FRONTEND)" -o $@ $(LDFLAGS)
+
+# Use the native allocation census where available. Every platform runs the
+# same 32 successful calls and checks the caller-owned result contract.
+.PHONY: frontend-analysis-leak-test
+frontend-analysis-leak-test: $(BUILD_DIR)/tests/frontend_analysis_leak_census
+	@set -e; for fixture in "" pointer; do \
+	    "$<" $$fixture >/dev/null; \
+	    if [ "$$(uname -s)" = Darwin ]; then \
+	        report=$$(mktemp); \
+	        leaks -quiet -atExit -- "$<" $$fixture >"$$report" 2>&1 && \
+	            grep -E ': 0 leaks for 0 total leaked bytes' "$$report" || \
+	            { cat "$$report"; rm -f "$$report"; exit 1; }; \
+	        rm -f "$$report"; \
+	    fi; \
+	done
+
+$(BUILD_DIR)/tests/frontend_analysis_leak_census: LDFLAGS += -pthread
+
+.PHONY: frontend-lifetime-test
+frontend-lifetime-test: $(BUILD_DIR)/tests/frontend_api_contract_diagnostic_lifetime
+	@$< >/dev/null
+	@echo "Frontend diagnostic lifetime contract: PASS"
 
 frontend-api-test: $(LIB_FRONTEND) $(FRONTEND_TEST_BINS)
 	@echo "Running frontend API tests..."

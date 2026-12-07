@@ -492,6 +492,10 @@ void include_resolver_destroy(IncludeResolver* resolver) {
     for (size_t i = 0; i < resolver->count; ++i) {
         free(resolver->files[i].path);
         free(resolver->files[i].contents);
+        for (size_t j = 0; j < resolver->files[i].lexedTokenCount; ++j) {
+            Token* token = &resolver->files[i].lexedTokens[j];
+            if (token->ownsValue) free(token->value);
+        }
         free(resolver->files[i].lexedTokens);
         free(resolver->files[i].cachedGuardName);
         free(resolver->files[i].canonicalPath);

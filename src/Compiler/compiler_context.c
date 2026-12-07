@@ -198,6 +198,7 @@ void cc_destroy(CompilerContext* ctx) {
     free(ctx->targetLayout);
     free(ctx->dataLayout);
     free(ctx->inputPath);
+    astStorageDestroy(&ctx->astStorage);
     // builtins are static literals; nothing to free.
     free(ctx);
 }

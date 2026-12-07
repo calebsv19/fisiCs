@@ -118,6 +118,8 @@ typedef struct ParsedType {
 
     TypeDerivation* derivations;
     size_t derivationCount;
+    size_t derivationCapacity;
+    bool contextOwnsDerivations;
 
     ASTAttribute** attributes;
     size_t attributeCount;
@@ -140,6 +142,8 @@ void parsedTypeAddPointerDepth(ParsedType* t, int depth);
 void parsedTypeSetFunctionPointer(ParsedType* t, size_t nParams, const ParsedType* params);
 void parsedTypeFree(ParsedType* t);  // free fpParams if set (call in your global cleanup)
 
+bool parsedTypeReserveDerivations(ParsedType* type, size_t count);
+void parsedTypeDropDerivationArray(ParsedType* type);
 bool parsedTypeAppendPointer(ParsedType* t);
 bool parsedTypeAppendArray(ParsedType* t, struct ASTNode* sizeExpr, bool isVLA);
 bool parsedTypeAppendFunction(ParsedType* t,

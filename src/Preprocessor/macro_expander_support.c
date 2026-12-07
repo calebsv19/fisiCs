@@ -5,19 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if defined(__APPLE__)
-#include <malloc/malloc.h>
-#endif
-
-static void safe_free_token_value(char* value) {
-    if (!value) return;
-#if defined(__APPLE__)
-    if (malloc_zone_from_ptr(value) == NULL) {
-        return;
-    }
-#endif
-    free(value);
-}
 
 SourceRange empty_range(void) {
     SourceRange range;
@@ -76,7 +63,8 @@ char* pp_strdup(const char* s) {
 
 void token_free(Token* tok) {
     if (!tok) return;
-    safe_free_token_value(tok->value);
+    if (tok->ownsValue) free(tok->value);
+    tok->ownsValue = false;
     tok->value = NULL;
 }
 
@@ -84,6 +72,7 @@ Token token_clone(const Token* tok) {
     Token copy = *tok;
     if (tok->value) {
         copy.value = pp_strdup(tok->value);
+        copy.ownsValue = copy.value != NULL;
     }
     return copy;
 }
@@ -112,7 +101,7 @@ static bool pp_token_buffer_reserve(PPTokenBuffer* buffer, size_t extra) {
 }
 
 bool pp_token_buffer_append(PPTokenBuffer* buffer, Token token) {
-    if (!pp_token_buffer_reserve(buffer, 1)) {
+    if (!macro_expansion_charge_token(&token) || !pp_token_buffer_reserve(buffer, 1)) {
         token_free(&token);
         return false;
     }
@@ -125,6 +114,9 @@ bool pp_token_buffer_append_clone_span(PPTokenBuffer* buffer,
                                        size_t count) {
     if (!buffer || !tokens || count == 0) {
         return true;
+    }
+    for (size_t i = 0; i < count; ++i) {
+        if (!macro_expansion_charge_token(&tokens[i])) return false;
     }
     if (!pp_token_buffer_reserve(buffer, count)) {
         return false;

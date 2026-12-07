@@ -32,6 +32,9 @@ void token_buffer_init(TokenBuffer* buffer) {
 
 void token_buffer_destroy(TokenBuffer* buffer) {
     if (!buffer) return;
+    for (size_t i = 0; i < buffer->count; ++i) {
+        if (buffer->tokens[i].ownsValue) free(buffer->tokens[i].value);
+    }
     free(buffer->tokens);
     buffer->tokens = NULL;
     buffer->count = 0;
@@ -70,6 +73,7 @@ bool token_buffer_fill_from_lexer(TokenBuffer* buffer, Lexer* lexer) {
     while (1) {
         Token token = getNextToken(lexer);
         if (!token_buffer_append(buffer, token)) {
+            if (token.ownsValue) free(token.value);
             return false;
         }
         if (token.type == TOKEN_EOF) {

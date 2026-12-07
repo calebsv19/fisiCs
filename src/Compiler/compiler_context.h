@@ -218,7 +218,10 @@ enum {
     CC_COMPAT_RELAXED_ATOMIC = (1ULL << 2)
 };
 
+#include "AST/ast_storage.h"
+
 typedef struct CompilerContext {
+    AstStorage astStorage;
     CCStringSet typedef_names;  // names introduced by 'typedef'
     CCTagTable tag_struct;      // struct tag metadata
     CCTagTable tag_union;       // union tag metadata

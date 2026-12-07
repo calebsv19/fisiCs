@@ -9,10 +9,7 @@
 
 bool parsedTypePrependPointer(ParsedType* t) {
     if (!t) return false;
-    TypeDerivation* grown =
-        (TypeDerivation*)realloc(t->derivations, sizeof(TypeDerivation) * (t->derivationCount + 1));
-    if (!grown) return false;
-    t->derivations = grown;
+    if (!parsedTypeReserveDerivations(t, t->derivationCount + 1)) return false;
     if (t->derivationCount > 0) {
         memmove(t->derivations + 1, t->derivations, sizeof(TypeDerivation) * t->derivationCount);
     }
@@ -27,7 +24,7 @@ bool parsedTypePrependPointer(ParsedType* t) {
 
 void typeInfoAdoptParsedType(TypeInfo* info, ParsedType* ownedParsed) {
     if (!info || !ownedParsed) return;
-    ParsedType* heap = (ParsedType*)malloc(sizeof(ParsedType));
+    ParsedType* heap = (ParsedType*)astStorageAlloc(sizeof(ParsedType));
     if (!heap) {
         parsedTypeFree(ownedParsed);
         memset(ownedParsed, 0, sizeof(*ownedParsed));

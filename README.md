@@ -293,6 +293,13 @@ overlay reference is in [`docs/extension_overlays.md`](docs/extension_overlays.m
 For the clean-user path from clone to first successful examples, use
 [`docs/first_user_path.md`](docs/first_user_path.md).
 
+Local project manifests resolve `root` beneath the manifest directory. Set
+`build_dir` to a subdirectory of the project (the default is `build/fisics`).
+Object and executable destinations must be inside that build directory.
+Output paths may not traverse parent directories or symbolic links. Use
+`libraries` and `library_dirs` for dependencies. Supported raw link arguments
+are `-pthread`, `-Wl,-dead_strip`, and `-Wl,--gc-sections`.
+
 ## CLI Release Packaging (macOS)
 
 `fisiCs` now includes a CLI-first release lane (no `.app` required):
@@ -307,7 +314,7 @@ For signed/notarized distribution:
 
 ```bash
 make release-sign APPLE_SIGN_IDENTITY="Developer ID Application: <Name> (<TEAMID>)"
-make release-notarize APPLE_SIGN_IDENTITY="Developer ID Application: <Name> (<TEAMID>)" APPLE_NOTARY_PROFILE="<profile>"
+make release-notarize APPLE_SIGN_IDENTITY="Developer ID Application: <Name> (<TEAMID>)" APPLE_NOTARY_PROFILE="<profile>" APPLE_TEAM_ID="<expected-team-id>"
 ```
 
 For Decision-bound release-control runs, sandbox keychain output is

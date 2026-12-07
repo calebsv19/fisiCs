@@ -840,7 +840,7 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                             if (operand.recordDefinition) {
                                 targetInfo.recordDefinition = operand.recordDefinition;
                             }
-                            ParsedType* owned = malloc(sizeof(ParsedType));
+                            ParsedType* owned = astStorageAlloc(sizeof(ParsedType));
                             if (owned) {
                                 *owned = targetParsed;
                                 targetInfo.originalType = owned;

@@ -43,6 +43,7 @@ static bool macro_body_copy(MacroBody* dest, const Token* src, size_t count) {
         tokens[i] = src[i];
         if (src[i].value) {
             tokens[i].value = mt_strdup(src[i].value);
+            tokens[i].ownsValue = tokens[i].value != NULL;
             if (!tokens[i].value) {
                 for (size_t j = 0; j < i; ++j) {
                     free(tokens[j].value);

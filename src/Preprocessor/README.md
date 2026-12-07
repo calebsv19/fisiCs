@@ -52,3 +52,5 @@ Macro handling, conditional skipping, and include resolution live here. This is 
 Run `make preprocessor-tests` to exercise stringify/paste, variadics, nested expansion, conditional skipping, include resolution (quoted vs. system, pragma once), directive preservation, and the `pp_expr` evaluator.
 
 As new behaviours land, extend this README with their responsibilities and external APIs so downstream phases know how to call into the preprocessor layer.
+
+Macro expansion has a cumulative 256 MiB token-copy work budget per translation unit, including intermediate substitutions. Set `FISICS_MACRO_WORK_BYTES` to a smaller positive byte count to exercise a tighter limit.

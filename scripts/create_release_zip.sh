@@ -15,6 +15,8 @@ if [ ! -d "$stage_root/$release_basename" ]; then
   exit 1
 fi
 
+bash "$(dirname "$0")/verify_release_tree.sh" "$stage_root/$release_basename"
+
 mkdir -p "$(dirname "$artifact_zip")"
 
 if command -v python3 >/dev/null 2>&1; then

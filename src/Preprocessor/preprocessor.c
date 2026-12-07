@@ -779,6 +779,13 @@ bool preprocessor_init(Preprocessor* pp,
         pp->table = NULL;
         return false;
     }
+    const char* budget = getenv("FISICS_MACRO_WORK_BYTES");
+    if (budget && budget[0] >= '0' && budget[0] <= '9') {
+        char* end = NULL;
+        unsigned long long bytes = strtoull(budget, &end, 10);
+        if (!*end && bytes > 0 && bytes < pp->expander.remainingWorkBytes)
+            pp->expander.remainingWorkBytes = (size_t)bytes;
+    }
     const char* limitEnv = getenv("FISICS_MACRO_EXP_LIMIT");
     if (limitEnv && limitEnv[0] != '\0') {
         long lim = strtol(limitEnv, NULL, 10);

@@ -156,10 +156,10 @@ static bool cg_bind_parameter_aliases_at_declaration(CodegenContext* ctx,
                                    bound.derivations,
                                    baseCount * sizeof(*merged));
                         }
-                        free(surface.derivations);
+                        parsedTypeDropDerivationArray(&surface);
                         surface.derivations = NULL;
                         surface.derivationCount = 0;
-                        free(bound.derivations);
+                        parsedTypeDropDerivationArray(&bound);
                         bound.derivations = merged;
                         bound.derivationCount = surfaceCount + baseCount;
                         bound.pointerDepth += surface.pointerDepth;

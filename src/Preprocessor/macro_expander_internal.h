@@ -30,6 +30,7 @@ typedef struct {
 } MacroArgPack;
 
 SourceRange empty_range(void);
+bool macro_expansion_charge_token(const Token* token);
 void macro_expander_clear_error(MacroExpander* expander);
 void macro_expander_set_arg_count_error(MacroExpander* expander,
                                         const MacroDefinition* def,

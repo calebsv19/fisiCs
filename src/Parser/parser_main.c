@@ -324,6 +324,7 @@ ASTNode* parseProgram(Parser* parser) {
         statements[count++] = stmt;
     }
 
+    if (!astStorageOwn(statements)) { free(statements); return NULL; }
     return createProgramNode(statements, count);
 }
 
@@ -364,6 +365,11 @@ ASTNode* parseBlock(Parser* parser) {
         printParseErrorAtRange("unclosed block starting here", parser, opening);
     } else {
         advance(parser);  // consume '}'
+    }
+    if (!astStorageOwn(statements)) {
+        free(statements);
+        parserPopOrdinaryScope(parser);
+        return NULL;
     }
     ASTNode* block = createBlockNode(statements, count);
     parserPopOrdinaryScope(parser);

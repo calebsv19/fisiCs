@@ -409,13 +409,7 @@ static void cross_tu_adjust_parameter_type(ParsedType* type) {
           type->derivations[0].kind == TYPE_DERIVATION_FUNCTION)) {
         return;
     }
-    TypeDerivation* grown =
-        (TypeDerivation*)realloc(type->derivations,
-                                 (type->derivationCount + 1) * sizeof(TypeDerivation));
-    if (!grown) {
-        return;
-    }
-    type->derivations = grown;
+    if (!parsedTypeReserveDerivations(type, type->derivationCount + 1)) return;
     memmove(type->derivations + 1,
             type->derivations,
             type->derivationCount * sizeof(TypeDerivation));

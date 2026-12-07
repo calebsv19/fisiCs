@@ -1,14 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #include "Preprocessor/pp_internal.h"
+#include "Preprocessor/macro_expander_internal.h"
 
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#if defined(__APPLE__)
-#include <malloc/malloc.h>
-#endif
 
 #include "Compiler/diagnostics.h"
 #include "Lexer/tokens.h"
@@ -239,35 +237,19 @@ char* pp_strdup_local(const char* s) {
     return copy;
 }
 
-static void safe_free_token_value(char* value) {
-    if (!value) return;
-#if defined(__APPLE__)
-    if (malloc_zone_from_ptr(value) == NULL) {
-        return;
-    }
-#endif
-    free(value);
-}
-
-static bool token_value_needs_dup(const char* value) {
-    if (!value) return false;
-#if defined(__APPLE__)
-    return malloc_zone_from_ptr((void*)value) != NULL;
-#else
-    return true;
-#endif
-}
-
 void pp_token_free(Token* tok) {
     if (!tok) return;
-    safe_free_token_value(tok->value);
+    if (tok->ownsValue) free(tok->value);
+    tok->ownsValue = false;
     tok->value = NULL;
 }
 
 Token pp_token_clone(const Token* tok) {
     Token clone = *tok;
-    if (tok->value && token_value_needs_dup(tok->value)) {
+    clone.ownsValue = false;
+    if (tok->value) {
         clone.value = pp_strdup_local(tok->value);
+        clone.ownsValue = clone.value != NULL;
     }
     return clone;
 }
@@ -316,12 +298,8 @@ bool pp_token_buffer_append_token(PPTokenBuffer* buffer, Token token) {
 }
 
 bool pp_token_buffer_append_clone(PPTokenBuffer* buffer, const Token* tok) {
-    Token clone = pp_token_clone(tok);
-    if (!pp_token_buffer_append_token(buffer, clone)) {
-        pp_token_free(&clone);
-        return false;
-    }
-    return true;
+    if (!macro_expansion_charge_token(tok)) return false;
+    return pp_token_buffer_append_token(buffer, pp_token_clone(tok));
 }
 
 bool pp_token_buffer_append_clone_remap(PPTokenBuffer* buffer,
@@ -444,6 +422,7 @@ bool pp_append_number_literal(Preprocessor* pp,
     clone.type = TOKEN_NUMBER;
     if (clone.value) free(clone.value);
     clone.value = text ? pp_strdup_local(text) : NULL;
+    clone.ownsValue = clone.value != NULL;
     bool ok = pp_token_buffer_append_token(buffer, clone);
     if (!ok) {
         pp_token_free(&clone);

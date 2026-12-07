@@ -443,7 +443,7 @@ bool cg_expand_surface_typedef_parsed_type(CodegenContext* ctx, const ParsedType
         }
     }
 
-    free(expanded.derivations);
+    parsedTypeDropDerivationArray(&expanded);
     expanded.derivations = merged;
     expanded.derivationCount = surfaceCount + baseCount;
     expanded.isVLA = parsedTypeHasVLA(&expanded);
