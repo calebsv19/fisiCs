@@ -145,6 +145,13 @@ int main(void) {
     ok = ok && eval_expr(table, "0 && ((-9223372036854775807LL - 1) / -1)", 0, false);
     ok = ok && eval_expr(table, "-7 / 2", -3, false);
 
+    ok = ok && eval_expr(table, "0 ? 2 : 1 ? 3 : 4", 3, false);
+    ok = ok && eval_expr(table, "1 ? 0 ? 2 : 3 : 4", 3, false);
+    ok = ok && eval_expr(table, "16 / 4 / 2 + 2 * 3", 8, false);
+    ok = ok && eval_expr(table, "1 || (0 ? 4 : 1 / 0)", 1, false);
+    char* limitConditional = nested_conditional_expr(FISICS_FRONTEND_MAX_EXPRESSION_DEPTH);
+    ok = ok && limitConditional && eval_expr(table, limitConditional, 1, false);
+    free(limitConditional);
     char* comments = flat_comment_expr(10000);
     char* shallowGroups = nested_expr('(', ')', 32);
     char* limitGroups = nested_expr('(', ')', FISICS_FRONTEND_MAX_EXPRESSION_DEPTH);
