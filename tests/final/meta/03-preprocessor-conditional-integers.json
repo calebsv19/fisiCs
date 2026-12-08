@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "preprocessor",
+  "tests": [
+    {
+      "id": "03__wide_condition",
+      "bucket": "preprocessor",
+      "input": "cases/03__wide_condition.c",
+      "expects": [],
+      "args": [
+        "--preprocess=internal"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c99",
+      "tags": [
+        "preprocessor",
+        "conditional"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "03__conditional_arm_type",
+      "bucket": "preprocessor",
+      "input": "cases/03__conditional_arm_type.c",
+      "expects": [],
+      "args": [
+        "--preprocess=internal"
+      ],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "standard": "c99",
+      "tags": [
+        "preprocessor",
+        "conditional"
+      ],
+      "requires": [],
+      "status": "ok"
+    }
+  ]
+}

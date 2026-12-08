@@ -1305,6 +1305,7 @@
     "12-diagnostics-recovery-campaign-repairs.json",
     "04-declarations-campaign-repairs.json",
     "03-preprocessor-campaign-repairs.json",
+    "03-preprocessor-conditional-integers.json",
     "03-preprocessor-compiler-followup.json",
     "15-torture-differential-flow-interactions.json",
     "15-torture-differential-flow-allocation.json",

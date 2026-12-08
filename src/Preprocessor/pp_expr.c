@@ -42,10 +42,6 @@ static PPValue pp_value_bool(bool value) {
     return pp_value_signed(value ? 1 : 0);
 }
 
-static int64_t pp_value_as_signed(PPValue value) {
-    return (int64_t)value.bits;
-}
-
 static bool pp_value_truthy(PPValue value) {
     return value.bits != 0;
 }
@@ -167,7 +163,6 @@ static PPValue parse_primary(PPExprParser* parser, bool eval) {
         case TOKEN_NUMBER:
         case TOKEN_CHAR_LITERAL: {
             parser_advance(parser);
-            if (!eval) return pp_value_signed(0);
             bool ok = false;
             PPValue value = parse_integer_token(tok, &ok);
             if (!ok) {
@@ -201,7 +196,7 @@ static int precedence(TokenType op) {
     }
 }
 
-static PPValue binary_value(PPExprParser* parser, TokenType op, PPValue left, PPValue right) {
+static PPValue binary_value(PPExprParser* parser, TokenType op, PPValue left, PPValue right, bool eval) {
     uint64_t a = left.bits, b = right.bits;
     int64_t x = (int64_t)a, y = (int64_t)b;
     bool u = pp_value_use_unsigned(left, right);
@@ -211,6 +206,8 @@ static PPValue binary_value(PPExprParser* parser, TokenType op, PPValue left, PP
         case TOKEN_MINUS: result = a - b; break;
         case TOKEN_ASTERISK: result = a * b; break;
         case TOKEN_MODULO: case TOKEN_DIVIDE:
+            /* An unselected arm still contributes its integer type. */
+            if (!eval) return (PPValue){0, u};
             if (!b || (!u && x == INT64_MIN && y == -1)) {
                 parser->error = true;
                 return pp_value_signed(0);
@@ -218,8 +215,11 @@ static PPValue binary_value(PPExprParser* parser, TokenType op, PPValue left, PP
             if (op == TOKEN_DIVIDE) result = u ? a / b : (uint64_t)(x / y);
             else result = u ? a % b : (uint64_t)(x % y);
             break;
-        case TOKEN_LEFT_SHIFT: return (PPValue){a << (b & 63u), left.isUnsigned};
+        case TOKEN_LEFT_SHIFT:
         case TOKEN_RIGHT_SHIFT:
+            /* Keep the preprocessor's zero result for a negative shift count. */
+            if (!right.isUnsigned && y < 0) return (PPValue){0, left.isUnsigned};
+            if (op == TOKEN_LEFT_SHIFT) return (PPValue){a << (b & 63u), left.isUnsigned};
             return (PPValue){left.isUnsigned ? a >> (b & 63u) : (uint64_t)(x >> (b & 63u)), left.isUnsigned};
         case TOKEN_LESS: return pp_value_bool(u ? a < b : x < y);
         case TOKEN_LESS_EQUAL: return pp_value_bool(u ? a <= b : x <= y);
@@ -242,6 +242,7 @@ typedef struct {
     ExprStep step;
     int minimum;
     bool eval;
+    bool selectElse;
     TokenType op;
     PPValue left;
 } ExprFrame;
@@ -300,14 +301,14 @@ static PPValue evaluate(PPExprParser* parser) {
                 break;
             }
             case RIGHT:
-                if (eval) f->left = binary_value(parser, f->op, f->left, child);
+                f->left = binary_value(parser, f->op, f->left, child, eval);
                 f->step = OPERATORS;
                 continue;
             case PREFIX:
                 --parser->expressionDepth;
                 if (eval && f->op == TOKEN_MINUS) child.bits = 0u - child.bits;
                 if (eval && f->op == TOKEN_BITWISE_NOT) child.bits = ~child.bits;
-                if (eval && f->op == TOKEN_LOGICAL_NOT) child = pp_value_bool(!child.bits);
+                if (f->op == TOKEN_LOGICAL_NOT) child = pp_value_bool(!child.bits);
                 f->left = child;
                 f->step = OPERATORS;
                 continue;
@@ -319,14 +320,15 @@ static PPValue evaluate(PPExprParser* parser) {
                 continue;
             case THEN_ARM:
                 if (op != TOKEN_COLON) { parser->error = true; continue; }
-                eval = eval && !pp_value_truthy(f->left);
-                if (!eval) f->left = child;
-                f->op = eval ? TOKEN_COLON : TOKEN_QUESTION;
+                f->selectElse = !pp_value_truthy(f->left);
+                eval = eval && f->selectElse;
+                f->left = child;
                 f->step = ELSE_ARM;
                 break; /* Replace the true arm at the same nesting depth. */
             case ELSE_ARM:
                 --parser->expressionDepth;
-                if (f->op == TOKEN_COLON) f->left = child;
+                f->left.isUnsigned = pp_value_use_unsigned(f->left, child);
+                if (f->selectElse) f->left.bits = child.bits;
                 f->step = OPERATORS;
                 continue;
         }
@@ -354,7 +356,7 @@ void pp_expr_evaluator_reset(PPExprEvaluator* eval) {
 bool pp_expr_eval_tokens(PPExprEvaluator* eval,
                          const Token* tokens,
                          size_t count,
-                         int32_t* outValue) {
+                         uint64_t* outValue) {
     if (!tokens || count == 0) {
         if (outValue) *outValue = 0;
         return false;
@@ -372,7 +374,7 @@ bool pp_expr_eval_tokens(PPExprEvaluator* eval,
     ok = ok && parser_is_done(&parser);
 
     if (ok && outValue) {
-        *outValue = (int32_t)(value.isUnsigned ? value.bits : (uint64_t)pp_value_as_signed(value));
+        *outValue = value.bits;
     }
     if (!ok && outValue) {
         *outValue = 0;
@@ -384,7 +386,7 @@ bool pp_expr_eval_range(PPExprEvaluator* eval,
                         const TokenBuffer* buffer,
                         size_t start,
                         size_t end,
-                        int32_t* outValue) {
+                        uint64_t* outValue) {
     if (!buffer || start > buffer->count || start > end || end > buffer->count) {
         if (outValue) *outValue = 0;
         return false;

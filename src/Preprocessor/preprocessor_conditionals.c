@@ -52,7 +52,7 @@ bool process_if(Preprocessor* pp,
     bool parentActive = conditional_stack_is_active(*stack, *depth);
     bool condValue = false;
     if (parentActive) {
-        int32_t value = 0;
+        uint64_t value = 0;
         PPTokenBuffer prepared = {0};
         const Token* evalTokens = tokens + exprStart;
         size_t evalCount = exprEnd - exprStart;
@@ -167,7 +167,7 @@ bool process_elif(Preprocessor* pp,
 
     bool newActive = false;
     if (frame->parentActive && !frame->branchTaken) {
-        int32_t value = 0;
+        uint64_t value = 0;
         PPTokenBuffer prepared = {0};
         const Token* evalTokens = tokens + exprStart;
         size_t evalCount = exprEnd - exprStart;

@@ -20,12 +20,12 @@ void pp_expr_evaluator_reset(PPExprEvaluator* eval);
 bool pp_expr_eval_tokens(PPExprEvaluator* eval,
                          const Token* tokens,
                          size_t count,
-                         int32_t* outValue);
+                         uint64_t* outValue);
 
 bool pp_expr_eval_range(PPExprEvaluator* eval,
                         const TokenBuffer* buffer,
                         size_t start,
                         size_t end,
-                        int32_t* outValue);
+                        uint64_t* outValue);
 
 #endif /* PREPROCESSOR_PP_EXPR_H */

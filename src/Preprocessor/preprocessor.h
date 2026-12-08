@@ -80,12 +80,12 @@ IncludeGraph* preprocessor_get_include_graph(Preprocessor* pp);
 bool preprocessor_eval_tokens(Preprocessor* pp,
                               const Token* tokens,
                               size_t count,
-                              int32_t* outValue);
+                              uint64_t* outValue);
 
 bool preprocessor_eval_range(Preprocessor* pp,
                              const TokenBuffer* buffer,
                              size_t start,
                              size_t end,
-                             int32_t* outValue);
+                             uint64_t* outValue);
 
 #endif /* PREPROCESSOR_DRIVER_H */

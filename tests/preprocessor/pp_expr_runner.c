@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <inttypes.h>
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
@@ -28,7 +29,7 @@ bool compiler_report_diag(struct CompilerContext* ctx,
 
 static bool eval_expr(MacroTable* table,
                       const char* expr,
-                      int32_t expected,
+                      uint64_t expected,
                       bool shouldFail) {
     Lexer lexer;
     initLexer(&lexer, expr, "<expr>", false);
@@ -45,14 +46,14 @@ static bool eval_expr(MacroTable* table,
     PPExprEvaluator eval;
     pp_expr_evaluator_init(&eval, table);
 
-    int32_t value = 0;
+    uint64_t value = 0;
     bool ok = pp_expr_eval_range(&eval, &buffer, 0, buffer.count, &value);
     token_buffer_destroy(&buffer);
     destroyLexer(&lexer);
 
     if (shouldFail) {
         if (ok) {
-            fprintf(stderr, "Expected failure for '%s' but got %d\n", expr, value);
+            fprintf(stderr, "Expected failure for '%s' but got %" PRIu64 "\n", expr, value);
             return false;
         }
         return true;
@@ -63,7 +64,7 @@ static bool eval_expr(MacroTable* table,
         return false;
     }
     if (value != expected) {
-        fprintf(stderr, "Unexpected value for '%s': got %d, want %d\n", expr, value, expected);
+        fprintf(stderr, "Unexpected value for '%s': got %" PRIu64 ", want %" PRIu64 "\n", expr, value, expected);
         return false;
     }
     return true;
