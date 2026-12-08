@@ -3,6 +3,7 @@
 #include "Extensions/Units/units_registry.h"
 
 #include <math.h>
+#include <pthread.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
@@ -189,7 +190,7 @@ static FisicsUnitDef kChargeUnits[3];
 static FisicsUnitDef kVoltageUnits[3];
 static FisicsUnitDef kResistanceUnits[4];
 static FisicsUnitFamilyDef kUnitFamilies[18];
-static bool kUnitRegistryInitialized = false;
+static pthread_once_t registryOnce = PTHREAD_ONCE_INIT;
 
 static uint64_t fingerprint_bytes(uint64_t hash, const void* bytes, size_t count) {
     const unsigned char* cursor = (const unsigned char*)bytes;
@@ -367,16 +368,16 @@ static void init_registry_stage5(void) {
     init_family_table_part2();
 }
 
-static void ensure_unit_registry_initialized(void) {
-    if (kUnitRegistryInitialized) return;
-
+static void initialize_unit_registry(void) {
     init_registry_stage1();
     init_registry_stage2();
     init_registry_stage3();
     init_registry_stage4();
     init_registry_stage5();
+}
 
-    kUnitRegistryInitialized = true;
+static void ensure_unit_registry_initialized(void) {
+    pthread_once(&registryOnce, initialize_unit_registry);
 }
 
 static bool same_text(const char* a, const char* b) {

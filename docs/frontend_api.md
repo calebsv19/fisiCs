@@ -71,8 +71,14 @@ For the current overlay model and `[[fisics::dim(...)]]` syntax, see:
   `struct_size`.
 - Input `source` is not modified or retained.
 
+## Units analysis isolation
+
+Each buffer analysis owns its units expression scope and pointer bindings. A caller can retain its result while another analysis uses the same filename and declarations with different macro definitions. By default each result contains the diagnostics for that call. Setting `FISICS_DIAG_DEDUP_GLOBAL=1` explicitly suppresses previously reported matching diagnostics across calls in the process.
+
+Run `make frontend-units-isolation-test` to compare diagnostics and units attachments against fresh-process results for valid inputs, parser errors, units errors, and overlapping calls. The check also runs under `make test` and `make frontend-contract-test`.
+
 ## Linking
-- Build provides `libfisics_frontend.a` and `fisics_frontend.h`. Link with `-L<repo> -lfisics_frontend` and include headers from `src/`.
+- Build provides `libfisics_frontend.a` and `fisics_frontend.h`. Link with `-L<repo> -lfisics_frontend -pthread` and include headers from `src/`.
 - IDE integration note:
   - Some consumers (for example `../ide`) link profile-specific archives:
     - `libfisics_frontend_unsanitized.a`

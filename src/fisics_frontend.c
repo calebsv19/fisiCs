@@ -3,6 +3,7 @@
 #include "fisics_frontend.h"
 #include "Compiler/analysis_contract_version.h"
 
+#include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -271,11 +272,8 @@ static void safe_free_ptr(void* ptr) {
 }
 
 static bool diag_cache_enabled(void) {
-    static int cached = -1;
-    if (cached >= 0) return cached != 0;
     const char* env = getenv("FISICS_DIAG_DEDUP_GLOBAL");
-    cached = (env && env[0] && env[0] != '0') ? 1 : 0;
-    return cached != 0;
+    return env && env[0] && env[0] != '0';
 }
 
 static void diag_cache_clear(DiagKeyCache* cache) {
@@ -506,7 +504,12 @@ static bool copy_diagnostics(const CompilerContext* ctx,
                              bool lenient,
                              FisicsAnalysisResult* out) {
     if (diag_cache_enabled()) {
-        return copy_diagnostics_filtered(ctx, callerFilePath, lenient, out);
+        /* This opt-in cache deliberately deduplicates across calls. */
+        static pthread_mutex_t cacheLock = PTHREAD_MUTEX_INITIALIZER;
+        pthread_mutex_lock(&cacheLock);
+        bool copied = copy_diagnostics_filtered(ctx, callerFilePath, lenient, out);
+        pthread_mutex_unlock(&cacheLock);
+        return copied;
     }
     size_t count = 0;
     const FisicsDiagnostic* src = compiler_diagnostics_data(ctx, &count);

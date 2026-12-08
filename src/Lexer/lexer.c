@@ -16,7 +16,7 @@
 int print_statements = 0;
 static _Thread_local struct CompilerContext* g_lexer_diag_ctx = NULL;
 
-static int lexer_debug_flag = -1;
+static _Thread_local int lexer_debug_flag = -1;
 int lexer_debug_enabled(void) {
     if (lexer_debug_flag < 0) {
         const char* env = getenv("FISICS_DEBUG_LEXER");

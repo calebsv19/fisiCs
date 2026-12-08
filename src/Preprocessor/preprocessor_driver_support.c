@@ -321,12 +321,6 @@ size_t pp_count_line_tokens_from_cursor(const Token* tokens,
 }
 
 bool pp_debug_layout_enabled(void) {
-    static int initialized = 0;
-    static bool enabled = false;
-    if (!initialized) {
-        const char* env = getenv("FISICS_DEBUG_LAYOUT");
-        enabled = (env && env[0] && env[0] != '0');
-        initialized = 1;
-    }
-    return enabled;
+    const char* env = getenv("FISICS_DEBUG_LAYOUT");
+    return env && env[0] && env[0] != '0';
 }

@@ -2,6 +2,7 @@
 
 #include "Utils/profiler.h"
 
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,7 +13,9 @@ typedef struct ProfilerEntry {
     uint64_t duration_ns;
 } ProfilerEntry;
 
-static int g_enabled = -1;
+static pthread_once_t profiler_once = PTHREAD_ONCE_INIT;
+static pthread_mutex_t entries_lock = PTHREAD_MUTEX_INITIALIZER;
+static int g_enabled = 0;
 static int g_timing_enabled = 0;
 static int g_counters_enabled = 0;
 static int g_stream = 0;
@@ -78,8 +81,7 @@ static void profiler_add_entry(const char* name, uint64_t duration_ns) {
     g_entries[g_entry_count++] = (ProfilerEntry){ .name = name, .duration_ns = duration_ns };
 }
 
-void profiler_init(void) {
-    if (g_enabled != -1) return;
+static void profiler_initialize_from_environment(void) {
     g_timing_enabled = 0;
     g_counters_enabled = 0;
 
@@ -106,24 +108,22 @@ void profiler_init(void) {
     }
 }
 
+void profiler_init(void) {
+    pthread_once(&profiler_once, profiler_initialize_from_environment);
+}
+
 int profiler_enabled(void) {
-    if (g_enabled == -1) {
-        profiler_init();
-    }
+    profiler_init();
     return g_enabled == 1;
 }
 
 int profiler_timing_enabled(void) {
-    if (g_enabled == -1) {
-        profiler_init();
-    }
+    profiler_init();
     return g_timing_enabled == 1;
 }
 
 int profiler_counters_enabled(void) {
-    if (g_enabled == -1) {
-        profiler_init();
-    }
+    profiler_init();
     return g_counters_enabled == 1;
 }
 
@@ -150,23 +150,27 @@ void profiler_record_duration(const char* name, uint64_t duration_ns) {
         return;
     }
     uint64_t duration = duration_ns;
+    pthread_mutex_lock(&entries_lock);
     profiler_add_entry(name, duration);
     if (g_stream_file) {
         double ms = (double)duration / 1000000.0;
         fprintf(g_stream_file, "%s,%llu,%.3f\n", name, (unsigned long long)duration, ms);
         fflush(g_stream_file);
     }
+    pthread_mutex_unlock(&entries_lock);
 }
 
 void profiler_record_value(const char* name, uint64_t value) {
     if (!profiler_counters_enabled() || !name) {
         return;
     }
+    pthread_mutex_lock(&entries_lock);
     profiler_add_entry(name, value);
     if (g_stream_file) {
         fprintf(g_stream_file, "%s,%llu,0.000\n", name, (unsigned long long)value);
         fflush(g_stream_file);
     }
+    pthread_mutex_unlock(&entries_lock);
 }
 
 void profiler_shutdown(void) {

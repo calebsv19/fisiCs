@@ -42,7 +42,7 @@ endif
 
 FISICS_MEMCHECK_RUNTIME_RELPATH ?= build/$(BUILD_PROFILE)/libfisics_memcheck_runtime.a
 BASE_CFLAGS = -Wall -Wextra -Wpedantic $(LLVM_CFLAGS) $(CODEGEN_DEFS) $(PARSER_DEFS) -DDEFAULT_INCLUDE_PATHS=\"$(DEFAULT_INCLUDE_PATHS)\" -DFISICS_VERSION=\"$(RELEASE_VERSION)\" -DFISICS_MEMCHECK_RUNTIME_RELPATH=\"$(FISICS_MEMCHECK_RUNTIME_RELPATH)\"
-BASE_LDFLAGS := $(LLVM_LDFLAGS) $(LLVM_LIBS)
+BASE_LDFLAGS := $(LLVM_LDFLAGS) $(LLVM_LIBS) -pthread
 ifneq ($(shell uname -s),Darwin)
 BASE_LDFLAGS += -lcrypto
 endif
@@ -1497,6 +1497,22 @@ $(BUILD_DIR)/tests/frontend_analysis_leak_census: LDFLAGS += -pthread
 frontend-lifetime-test: $(BUILD_DIR)/tests/frontend_api_contract_diagnostic_lifetime
 	@$< >/dev/null
 	@echo "Frontend diagnostic lifetime contract: PASS"
+
+# Interleave two public calls at the real units pointer-read lookup.
+$(BUILD_DIR)/tests/isolation_expr_walk.o: src/Extensions/Units/units_expr_semantics.c
+	@mkdir -p "$(@D)"
+	$(CC) $(CFLAGS) $(INCLUDES) -Dfisics_units_record_access_result=isolation_record_access_result -MMD -MP -c $< -o $@
+
+-include $(BUILD_DIR)/tests/isolation_expr_walk.d
+
+$(BUILD_DIR)/tests/frontend_units_isolation: tests/unit/frontend_units_isolation.c $(BUILD_DIR)/tests/isolation_expr_walk.o $(LIB_FRONTEND)
+	$(CC) $(CFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) -pthread
+
+.PHONY: frontend-units-isolation-test
+frontend-units-isolation-test: $(BUILD_DIR)/tests/frontend_units_isolation
+	@python3 tests/integration/run_frontend_units_isolation.py "$<"
+
+test frontend-contract-test frontend-api-test: frontend-units-isolation-test
 
 frontend-api-test: $(LIB_FRONTEND) $(FRONTEND_TEST_BINS)
 	@echo "Running frontend API tests..."

@@ -283,7 +283,7 @@ static AccessSet analyzeEffects(ASTNode* node, Scope* scope, bool asRead, bool a
 }
 
 void analyzeExpressionEffects(ASTNode* node, Scope* scope) {
-    static int g_effectDepth = 0;
+    static _Thread_local int g_effectDepth = 0;
 
     if (!node || g_effectDepth != 0) {
         return;

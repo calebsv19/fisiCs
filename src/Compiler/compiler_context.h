@@ -245,6 +245,7 @@ typedef struct CompilerContext {
     CCCompatFeatures compatFeatures;
     FisicsOverlayFeatures overlayFeatures;
     struct FisicsExtensionState* extensionState;
+    struct UnitsExprWalk* unitsExprWalk; /* Borrowed during the units expression pass. */
 } CompilerContext;
 
 typedef enum {

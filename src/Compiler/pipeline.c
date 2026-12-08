@@ -317,14 +317,8 @@ void compiler_free_include_paths(char** paths, size_t count) {
 }
 
 static bool debug_layout_enabled(void) {
-    static int initialized = 0;
-    static bool enabled = false;
-    if (!initialized) {
-        const char* env = getenv("FISICS_DEBUG_LAYOUT");
-        enabled = (env && env[0] && env[0] != '0');
-        initialized = 1;
-    }
-    return enabled;
+    const char* env = getenv("FISICS_DEBUG_LAYOUT");
+    return env && env[0] && env[0] != '0';
 }
 
 static void log_layout_state(CompilerContext* ctx, const char* stage) {
