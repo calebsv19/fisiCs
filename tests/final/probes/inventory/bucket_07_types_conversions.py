@@ -7,6 +7,23 @@ PROBE_DIR = Path(__file__).resolve().parent.parent
 
 RUNTIME_PROBES = [
     RuntimeProbe(
+        probe_id=f"07__probe_integer_boundary_{name}_o{level}",
+        source=PROBE_DIR / f"runtime/07__probe_integer_boundary_{name}.c",
+        note=description,
+        promoted_test_id=f"07__integer_boundary_{name}_o{level}",
+        expected_exit_code=0,
+        fisics_env={"FISICS_LLVM_OPT_LEVEL": str(level)},
+        clang_args=[f"-O{level}"],
+    )
+    for name, description in (
+        ("bitfield_subtraction", "Unsigned three-bit subtraction must promote to signed int."),
+        ("bitfield_conditional", "The common type of a narrow unsigned bit-field and int is int."),
+        ("enum_conditional", "A negative enumerator selected by a mixed unsigned conditional must match the literal."),
+        ("byte_compound_division", "Division must promote the byte before division and convert the quotient on store."),
+    )
+    for level in (0, 2)
+] + [
+    RuntimeProbe(
         probe_id='07__probe_agg_member_access_runtime',
         source=PROBE_DIR / 'runtime/07__probe_agg_member_access_runtime.c',
         note="nested struct member access via '.' and '->' should match clang runtime behavior",

@@ -30,6 +30,11 @@ LLVMValueRef cg_promote_to_complex(CodegenContext* ctx,
                                    const ParsedType* parsed,
                                    LLVMTypeRef complexType,
                                    LLVMTypeRef elemType);
+bool cg_usual_integer_result_is_unsigned(CodegenContext* ctx,
+                                         LLVMTypeRef lhsOriginalType,
+                                         LLVMTypeRef rhsOriginalType,
+                                         bool lhsOriginalUnsigned,
+                                         bool rhsOriginalUnsigned);
 void cg_promote_integer_operands(CodegenContext* ctx,
                                  LLVMValueRef* lhsValue,
                                  LLVMValueRef* rhsValue,

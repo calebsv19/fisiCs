@@ -34,11 +34,11 @@ static bool cg_promoted_operand_is_unsigned(CodegenContext* ctx,
     return bits < intBits ? false : originalUnsigned;
 }
 
-static bool cg_usual_integer_result_is_unsigned(CodegenContext* ctx,
-                                                LLVMTypeRef lhsOriginalType,
-                                                LLVMTypeRef rhsOriginalType,
-                                                bool lhsOriginalUnsigned,
-                                                bool rhsOriginalUnsigned) {
+bool cg_usual_integer_result_is_unsigned(CodegenContext* ctx,
+                                         LLVMTypeRef lhsOriginalType,
+                                         LLVMTypeRef rhsOriginalType,
+                                         bool lhsOriginalUnsigned,
+                                         bool rhsOriginalUnsigned) {
     unsigned lhsBits = 0;
     unsigned rhsBits = 0;
     bool lhsUnsigned = cg_promoted_operand_is_unsigned(ctx, lhsOriginalType, lhsOriginalUnsigned, &lhsBits);
@@ -212,6 +212,15 @@ LLVMValueRef codegenBinaryExpression(CodegenContext* ctx, ASTNode* node) {
         }
         lhsType = floatType;
         rhsType = floatType;
+    } else if (!strcmp(op, "<<") || !strcmp(op, ">>")) {
+        /* Shift width and signedness come from the promoted left operand. */
+        unsigned bits = 0;
+        preferUnsigned = cg_promoted_operand_is_unsigned(ctx, lhsType, lhsUnsigned, &bits);
+        if (!bits || LLVMGetTypeKind(rhsType) != LLVMIntegerTypeKind) return NULL;
+        LLVMTypeRef shiftType = LLVMIntTypeInContext(ctx->llvmContext, bits);
+        L = LLVMBuildIntCast2(ctx->builder, L, shiftType, !lhsUnsigned, "shift.left");
+        R = LLVMBuildIntCast2(ctx->builder, R, shiftType, !rhsUnsigned, "shift.count");
+        lhsType = rhsType = shiftType;
     } else if (!lhsIsPointer && !rhsIsPointer) {
         bool usualIntegerUnsigned =
             cg_usual_integer_result_is_unsigned(ctx,
@@ -226,15 +235,7 @@ LLVMValueRef codegenBinaryExpression(CodegenContext* ctx, ASTNode* node) {
                                     &rhsType,
                                     lhsUnsigned,
                                     rhsUnsigned);
-        lhsUnsigned = cg_promoted_operand_is_unsigned(ctx,
-                                                      lhsOriginalIntegerType,
-                                                      lhsOriginalUnsigned,
-                                                      NULL);
-        rhsUnsigned = cg_promoted_operand_is_unsigned(ctx,
-                                                      rhsOriginalIntegerType,
-                                                      rhsOriginalUnsigned,
-                                                      NULL);
-        preferUnsigned = (strcmp(op, ">>") == 0) ? lhsUnsigned : usualIntegerUnsigned;
+        preferUnsigned = usualIntegerUnsigned;
     }
 
     if (strcmp(op, "+") == 0) {

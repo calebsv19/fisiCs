@@ -251,6 +251,7 @@ struct ASTNode {
 	struct {
      	    ASTNode* base;
     	    char* field;
+            bool promotesToInt;
 	} memberAccess;
         
 	struct {

@@ -628,6 +628,15 @@ static const ParsedType* cg_gnu_atomic_result_type(CodegenContext* ctx, ASTNode*
     return result.kind == TYPE_INVALID ? NULL : &result;
 }
 
+/* Use the field's range for operators, preserving its declared signedness
+ * for the actual load and extension of the extracted field value. */
+static const ParsedType* cg_promoted_operand_type(CodegenContext* ctx, ASTNode* node) {
+    if (node && (node->type == AST_POINTER_ACCESS || node->type == AST_DOT_ACCESS) &&
+        node->memberAccess.promotesToInt)
+        return cg_builtin_signed_int_type();
+    return cg_resolve_expression_type(ctx, node);
+}
+
 const ParsedType* cg_resolve_expression_type(CodegenContext* ctx, ASTNode* node) {
     if (!ctx || !node) return NULL;
     switch (node->type) {
@@ -686,8 +695,8 @@ const ParsedType* cg_resolve_expression_type(CodegenContext* ctx, ASTNode* node)
         case AST_ASSIGNMENT:
             return cg_resolve_expression_type(ctx, node->assignment.target);
         case AST_TERNARY_EXPRESSION: {
-            const ParsedType* tType = cg_resolve_expression_type(ctx, node->ternaryExpr.trueExpr);
-            const ParsedType* fType = cg_resolve_expression_type(ctx, node->ternaryExpr.falseExpr);
+            const ParsedType* tType = cg_promoted_operand_type(ctx, node->ternaryExpr.trueExpr);
+            const ParsedType* fType = cg_promoted_operand_type(ctx, node->ternaryExpr.falseExpr);
             if (node->ternaryExpr.integerResultBits)
                 return cg_resolve_arithmetic_binary_type(ctx, tType, fType);
             if (!tType && !fType) return NULL;
@@ -705,8 +714,10 @@ const ParsedType* cg_resolve_expression_type(CodegenContext* ctx, ASTNode* node)
             if (strcmp(op, "&&") == 0 || strcmp(op, "||") == 0 || cg_binary_op_is_comparison(op)) {
                 return cg_builtin_signed_int_type();
             }
-            const ParsedType* left = cg_resolve_expression_type(ctx, node->expr.left);
-            const ParsedType* right = cg_resolve_expression_type(ctx, node->expr.right);
+            const ParsedType* left = cg_promoted_operand_type(ctx, node->expr.left);
+            if (!strcmp(op, "<<") || !strcmp(op, ">>"))
+                return cg_resolve_arithmetic_binary_type(ctx, left, cg_builtin_signed_int_type());
+            const ParsedType* right = cg_promoted_operand_type(ctx, node->expr.right);
             if ((strcmp(op, "+") == 0 || strcmp(op, "-") == 0) && left &&
                 (cg_parsed_type_is_pointer(left) || parsedTypeIsDirectArray(left))) {
                 return cg_pointer_arithmetic_result_type(left);
@@ -729,6 +740,8 @@ const ParsedType* cg_resolve_expression_type(CodegenContext* ctx, ASTNode* node)
         case AST_UNARY_EXPRESSION: {
             const char* op = node->expr.op;
             if (!op) return cg_resolve_expression_type(ctx, node->expr.left);
+            if (!strcmp(op, "+") || !strcmp(op, "-") || !strcmp(op, "~"))
+                return cg_promoted_operand_type(ctx, node->expr.left);
             if (strcmp(op, "!") == 0) {
                 return cg_builtin_signed_int_type();
             }

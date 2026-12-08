@@ -697,8 +697,8 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                 }
                 if (strcmp(op, "<<") == 0 || strcmp(op, ">>") == 0) {
                     long long shiftAmount = 0;
+                    TypeInfo promotedLeft = integerPromote(left);
                     if (constEvalInteger(node->expr.right, scope, &shiftAmount, true)) {
-                        TypeInfo promotedLeft = integerPromote(left);
                         unsigned lhsBits = promotedLeft.bitWidth ? promotedLeft.bitWidth : scope_int_bits(scope);
                         if (shiftAmount < 0 || shiftAmount >= (long long)lhsBits) {
                             char message[128];
@@ -710,6 +710,8 @@ TypeInfo analyzeExpression(ASTNode* node, Scope* scope) {
                             reportNodeWarning(node, message, NULL);
                         }
                     }
+                    promotedLeft.isLValue = false;
+                    return promotedLeft;
                 }
                 bool ok = true;
                 TypeInfo result = usualArithmeticConversion(left, right, &ok);

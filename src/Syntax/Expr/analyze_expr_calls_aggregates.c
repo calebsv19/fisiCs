@@ -825,6 +825,12 @@ TypeInfo analyzeMemberAccessExpression(ASTNode* node, Scope* scope) {
         if (lay && lay->isBitfield && !lay->isZeroWidth) {
             fieldInfo.isBitfield = true;
             fieldInfo.bitfieldLayout = lay;
+            const TargetLayout* layout = cc_get_target_layout(scope->ctx);
+            node->memberAccess.promotesToInt = layout && typeInfoIsInteger(&fieldInfo) &&
+                lay->widthBits > 0 && lay->widthBits < layout->intBits &&
+                fieldInfo.bitWidth <= layout->intBits;
+            if (node->memberAccess.promotesToInt)
+                fieldInfo.bitWidth = (unsigned)lay->widthBits;
         } else if (analyzeExprLookupFieldIsBitfield(&base, node->memberAccess.field, scope)) {
             fieldInfo.isBitfield = true;
         }

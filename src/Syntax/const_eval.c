@@ -606,6 +606,10 @@ static ConstEvalResult evalBinaryOp(const char* op,
     if (strcmp(op, "<<") == 0 || strcmp(op, ">>") == 0) {
         unsigned opBits = lhs.bitWidth ? lhs.bitWidth : defaultIntBits(scope);
         bool opUnsigned = lhs.isUnsigned;
+        if (opBits < defaultIntBits(scope)) {
+            opBits = defaultIntBits(scope);
+            opUnsigned = false;
+        }
         long long shiftAmt = rhs.value;
         if (shiftAmt < 0 || shiftAmt >= (long long)opBits) {
             return makeNonConst();
@@ -660,12 +664,9 @@ static ConstEvalResult evalBinaryOp(const char* op,
     return makeNonConst();
 }
 
-static bool evalIdentifier(ASTNode* expr, Scope* scope, long long* out, bool allowEnumRefs) {
+static bool evalIdentifier(ASTNode* expr, Scope* scope, Symbol* sym, long long* out, bool allowEnumRefs) {
     if (!expr || !scope || !out) return false;
-    Symbol* sym = resolveInScopeChain(scope, expr->valueNode.value);
-    if (!sym) {
-        return false;
-    }
+    if (!sym) return false;
 
     if (sym->kind == SYMBOL_VARIABLE && sym->hasConstValue) {
         *out = sym->constValue;
@@ -769,7 +770,12 @@ static ConstEvalResult constEvalInternal(ASTNode* expr,
         case AST_IDENTIFIER:
         {
             long long idVal = 0;
-            if (evalIdentifier(expr, scope, &idVal, allowEnumRefs)) {
+            Symbol* sym = scope ? resolveInScopeChain(scope, expr->valueNode.value) : NULL;
+            if (evalIdentifier(expr, scope, sym, &idVal, allowEnumRefs)) {
+                if (sym->kind == SYMBOL_ENUM) {
+                    TypeInfo type = typeInfoFromParsedType(&sym->type, scope);
+                    return makeConstTyped(idVal, type.bitWidth, !type.isSigned);
+                }
                 ConstEvalResult r = makeConst(idVal);
                 return finalizeWithExprType(r, expr, scope);
             }

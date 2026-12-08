@@ -109,6 +109,14 @@ LLVMValueRef codegenUnaryExpression(CodegenContext* ctx, ASTNode* node) {
         return NULL;
     }
 
+    ASTNode* child = node->expr.left;
+    if ((child->type == AST_DOT_ACCESS || child->type == AST_POINTER_ACCESS) &&
+        child->memberAccess.promotesToInt &&
+        (!strcmp(node->expr.op, "+") || !strcmp(node->expr.op, "-") || !strcmp(node->expr.op, "~"))) {
+        LLVMTypeRef intType = LLVMIntTypeInContext(ctx->llvmContext, cg_default_int_bits(ctx));
+        operand = cg_cast_value(ctx, operand, intType, stableParsed, NULL, "bitfield.promote");
+    }
+
     if (strcmp(node->expr.op, "+") == 0) {
         parsedTypeFree(&operandParsedCopy);
         if (hasDerivedPointerParsed) parsedTypeFree(&derivedPointerParsed);
@@ -518,27 +526,31 @@ LLVMValueRef codegenAssignment(CodegenContext* ctx, ASTNode* node) {
             storedValue = targetIsFloat
                 ? LLVMBuildFMul(ctx->builder, current, value, "compound.fmul")
                 : LLVMBuildMul(ctx->builder, current, value, "compound.mul");
-        } else if (strcmp(op, "/=") == 0) {
-            if (LLVMTypeOf(current) != LLVMTypeOf(value)) {
-                value = cg_cast_value(ctx, value, LLVMTypeOf(current), valueParsed, targetParsed, "compound.cast");
+        } else if (strcmp(op, "/=") == 0 || strcmp(op, "%=") == 0) {
+            bool divide = strcmp(op, "/=") == 0;
+            LLVMTypeRef lhsType = LLVMTypeOf(current);
+            LLVMTypeRef rhsType = LLVMTypeOf(value);
+            bool useUnsigned = cg_expression_is_unsigned(ctx, node->assignment.target);
+            if (LLVMGetTypeKind(lhsType) == LLVMIntegerTypeKind &&
+                LLVMGetTypeKind(rhsType) == LLVMIntegerTypeKind) {
+                bool lhsUnsigned = lvalInfo.isBitfield ? !lvalInfo.layout.isSigned : useUnsigned;
+                bool rhsUnsigned = cg_expression_is_unsigned(ctx, node->assignment.value);
+                useUnsigned = cg_usual_integer_result_is_unsigned(ctx, lhsType, rhsType,
+                                                                  lhsUnsigned, rhsUnsigned);
+                cg_promote_integer_operands(ctx, &current, &value, &lhsType, &rhsType,
+                                            lhsUnsigned, rhsUnsigned);
+            } else if (lhsType != rhsType) {
+                value = cg_cast_value(ctx, value, lhsType, valueParsed, targetParsed, "compound.cast");
             }
             if (targetIsFloat) {
-                storedValue = LLVMBuildFDiv(ctx->builder, current, value, "compound.fdiv");
-            } else if (cg_expression_is_unsigned(ctx, node->assignment.target)) {
-                storedValue = LLVMBuildUDiv(ctx->builder, current, value, "compound.div");
+                storedValue = divide ? LLVMBuildFDiv(ctx->builder, current, value, "compound.fdiv")
+                                     : LLVMBuildFRem(ctx->builder, current, value, "compound.frem");
+            } else if (useUnsigned) {
+                storedValue = divide ? LLVMBuildUDiv(ctx->builder, current, value, "compound.div")
+                                     : LLVMBuildURem(ctx->builder, current, value, "compound.rem");
             } else {
-                storedValue = LLVMBuildSDiv(ctx->builder, current, value, "compound.div");
-            }
-        } else if (strcmp(op, "%=") == 0) {
-            if (LLVMTypeOf(current) != LLVMTypeOf(value)) {
-                value = cg_cast_value(ctx, value, LLVMTypeOf(current), valueParsed, targetParsed, "compound.cast");
-            }
-            if (targetIsFloat) {
-                storedValue = LLVMBuildFRem(ctx->builder, current, value, "compound.frem");
-            } else if (cg_expression_is_unsigned(ctx, node->assignment.target)) {
-                storedValue = LLVMBuildURem(ctx->builder, current, value, "compound.rem");
-            } else {
-                storedValue = LLVMBuildSRem(ctx->builder, current, value, "compound.rem");
+                storedValue = divide ? LLVMBuildSDiv(ctx->builder, current, value, "compound.div")
+                                     : LLVMBuildSRem(ctx->builder, current, value, "compound.rem");
             }
         } else if (strcmp(op, "&=") == 0) {
             if (LLVMTypeOf(current) != LLVMTypeOf(value)) {

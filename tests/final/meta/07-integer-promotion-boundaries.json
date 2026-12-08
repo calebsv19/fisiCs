@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "types-conversions",
+  "tests": [
+    {
+      "id": "07__integer_boundary_bitfield_subtraction_o0",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/07__probe_integer_boundary_bitfield_subtraction.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O0"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "0"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_boundary_bitfield_subtraction_o2",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/07__probe_integer_boundary_bitfield_subtraction.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O2"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "2"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_boundary_bitfield_conditional_o0",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/07__probe_integer_boundary_bitfield_conditional.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O0"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "0"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_boundary_bitfield_conditional_o2",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/07__probe_integer_boundary_bitfield_conditional.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O2"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "2"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_boundary_enum_conditional_o0",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/07__probe_integer_boundary_enum_conditional.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O0"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "0"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_boundary_enum_conditional_o2",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/07__probe_integer_boundary_enum_conditional.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O2"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "2"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_boundary_byte_compound_division_o0",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/07__probe_integer_boundary_byte_compound_division.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O0"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "0"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_boundary_byte_compound_division_o2",
+      "bucket": "types-conversions",
+      "input": "probes/runtime/07__probe_integer_boundary_byte_compound_division.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O2"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "2"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_boundary_controls_o0",
+      "bucket": "types-conversions",
+      "input": "cases/07__integer_boundary_controls.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O0"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "0"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_boundary_controls_o2",
+      "bucket": "types-conversions",
+      "input": "cases/07__integer_boundary_controls.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O2"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "2"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    }
+  ]
+}
