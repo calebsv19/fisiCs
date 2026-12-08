@@ -48,6 +48,28 @@ class ReleaseAdapterContractTests(unittest.TestCase):
             self.assertIn("unsupported staged member", rejected.stderr)
             self.assertEqual(target.read_bytes(), original)
 
+    def test_parallel_archive_waits_for_stage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fixture = root / "fixture.mk"
+            fixture.write_text(
+                "release-build: ; @:\n"
+                "release-stage:\n"
+                "\t@sleep 0.3\n"
+                '\t@mkdir -p "$(RELEASE_STAGE_DIR)"\n'
+                '\t@echo staged > "$(RELEASE_STAGE_DIR)/readme"\n'
+            )
+            output = root / "release"
+            command = ["make", "-j4", "-f", "makefile", "-f", str(fixture),
+                       f"RELEASE_ROOT={output}", "release-archive"]
+            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with zipfile.ZipFile(next(output.glob("*.zip"))) as archive:
+                self.assertEqual(archive.read(archive.namelist()[0]), b"staged\n")
+            with tarfile.open(next(output.glob("*.tar.gz"))) as archive:
+                member, = [m for m in archive.getmembers() if m.isfile()]
+                self.assertEqual(archive.extractfile(member).read(), b"staged\n")
+
     def test_version_is_a_compiler_object_dependency(self):
         makefile = (ROOT / "makefile").read_text(encoding="utf-8")
         for rule in (

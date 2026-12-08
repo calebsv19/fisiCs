@@ -283,7 +283,8 @@ release-stage: release-build
 		> "$(RELEASE_STAGE_DIR)/release_metadata.env"
 	@chmod 755 "$(RELEASE_BIN)"
 
-release-manifest-from-stage:
+release-manifest: release-stage
+release-manifest release-manifest-from-stage:
 	@bash scripts/verify_release_tree.sh "$(RELEASE_STAGE_DIR)"
 	@echo "Generating release manifest..."
 	@mkdir -p "$(RELEASE_ROOT)"
@@ -296,9 +297,9 @@ release-manifest-from-stage:
 			shasum -a 256 "$$rel"; \
 		done) >> "$(RELEASE_MANIFEST)"
 
-release-manifest: release-stage release-manifest-from-stage
-
+release-archive-zip: release-manifest
 release-archive-zip-from-stage: release-manifest-from-stage
+release-archive-zip release-archive-zip-from-stage:
 	@echo "Creating zip artifact..."
 	@mkdir -p "$(RELEASE_ROOT)"
 	@rm -f "$(RELEASE_ARTIFACT_ZIP)"
@@ -306,9 +307,9 @@ release-archive-zip-from-stage: release-manifest-from-stage
 	@shasum -a 256 "$(RELEASE_ARTIFACT_ZIP)" > "$(RELEASE_SHA256)"
 	@echo "Created $(RELEASE_ARTIFACT_ZIP)"
 
-release-archive-zip: release-stage release-archive-zip-from-stage
-
+release-archive-tgz: release-manifest
 release-archive-tgz-from-stage: release-manifest-from-stage
+release-archive-tgz release-archive-tgz-from-stage:
 	@echo "Creating tar.gz artifact..."
 	@mkdir -p "$(RELEASE_ROOT)"
 	@rm -f "$(RELEASE_ARTIFACT_TGZ)"
@@ -316,9 +317,7 @@ release-archive-tgz-from-stage: release-manifest-from-stage
 	@shasum -a 256 "$(RELEASE_ARTIFACT_TGZ)" > "$(RELEASE_TGZ_SHA256)"
 	@echo "Created $(RELEASE_ARTIFACT_TGZ)"
 
-release-archive-tgz: release-stage release-archive-tgz-from-stage
-
-release-archive: release-stage release-archive-zip-from-stage release-archive-tgz-from-stage
+release-archive: release-archive-zip release-archive-tgz
 
 release-sign: release-stage
 	@if [ -z "$(APPLE_SIGN_IDENTITY)" ]; then \
