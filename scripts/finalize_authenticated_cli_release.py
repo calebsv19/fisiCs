@@ -23,17 +23,11 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def run(argv: list[str]) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        argv, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False
-    )
-
-
-def require_command(argv: list[str], label: str) -> str:
-    result = run(argv)
+def require_command(argv: list[str], label: str, *, read_stderr: bool = False) -> str:
+    result = subprocess.run(argv, text=True, capture_output=True, check=False)
     if result.returncode:
         raise SystemExit(f"ERROR: {label} failed")
-    return result.stdout
+    return result.stderr if read_stderr else result.stdout
 
 
 def read_json_object(path: Path, label: str) -> dict[str, object]:
@@ -127,6 +121,7 @@ def signature_identity(binary: Path) -> tuple[str, str]:
     details = require_command(
         ["/usr/bin/codesign", "-d", "--verbose=4", str(binary)],
         "Developer ID signature readback",
+        read_stderr=True,  # codesign -d writes its display output to stderr.
     )
     fields: dict[str, str] = {}
     authorities: list[str] = []

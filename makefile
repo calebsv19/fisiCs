@@ -725,7 +725,7 @@ dev-smoke: $(BIN)
 
 integration: integration-cli-metadata integration-process-guard-security integration-cli-semantic-metadata integration-cli-units-metadata integration-semantic-project-graph integration-physical-project-graph integration-hardware-project-graph integration-external-evidence-receipts integration-compile-only integration-compile-link integration-x86_64-freestanding-object integration-std-atomic integration-std-atomic-link integration-compat-routing integration-overlay-units-scaffold integration-overlay-semantic-metadata integration-overlay-memory-check-contract integration-memory-check-runtime-skeleton integration-memory-check-codegen-direct-calls integration-memory-check-driver-auto-link integration-memory-check-canaries integration-memory-check-json-report integration-examples-physics-units integration-examples-semantic-metadata integration-extension-portability-macros integration-build-graph-source-json integration-build-manifest-dry-run-json integration-build-manifest-compile-db integration-build-manifest-execute
 
-ci-guardrails:
+ci-guardrails: release-adapter-contract-test
 	@./tests/integration/run_ci_guardrails.sh
 
 # Final C99 behavior suite

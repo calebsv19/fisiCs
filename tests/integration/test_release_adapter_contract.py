@@ -88,7 +88,7 @@ class ReleaseAdapterContractTests(unittest.TestCase):
                 MODULE.read_checksum(sidecar, artifact)
 
 
-    def test_notary_verifier_uses_routed_launcher(self):
+    def test_notary_verifier_accepts_stdout_json_with_launcher_stderr_warning(self):
         with tempfile.TemporaryDirectory(prefix="fisics-notary-route-") as temp:
             root = Path(temp)
             archive = root / "fixture.zip"
@@ -105,6 +105,7 @@ class ReleaseAdapterContractTests(unittest.TestCase):
                 f"#!{sys.executable}\n"
                 "import sys\n"
                 f"assert sys.argv[1:] == {['notarytool', 'log', self.SUBMISSION_ID, '--keychain-profile', 'fixture']!r}\n"
+                "print('NetworkStorageDB: unable to open database file', file=sys.stderr)\n"
                 f"print({log!r})\n"
             )
             xcrun.chmod(0o700)
@@ -114,6 +115,24 @@ class ReleaseAdapterContractTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn(self.SUBMISSION_ID, result.stdout)
+
+    def test_notary_verifier_rejects_json_written_only_to_stderr(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            archive = root / "release.zip"
+            archive.write_bytes(b"release fixture")
+            response = root / "response.json"
+            response.write_text(json.dumps({"id": self.SUBMISSION_ID, "status": "Accepted"}))
+            log = {"jobId": self.SUBMISSION_ID, "status": "Accepted",
+                   "sha256": MODULE.sha256(archive), "archiveFilename": archive.name}
+            launcher = root / "xcrun"
+            launcher.write_text(
+                f"#!{sys.executable}\nimport sys\nprint({json.dumps(log)!r}, file=sys.stderr)\n"
+            )
+            launcher.chmod(0o700)
+            with mock.patch.dict(os.environ, PATH=temp):
+                with self.assertRaisesRegex(SystemExit, "cannot read trusted Apple notarization log"):
+                    MODULE.verified_notary_submission(response, archive, "fixture")
 
     def test_notary_query_rejects_unbound_evidence(self):
         with tempfile.TemporaryDirectory(prefix="fisics-notary-contract-") as temp:
