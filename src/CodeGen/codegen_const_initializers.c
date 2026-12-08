@@ -624,6 +624,28 @@ LLVMValueRef cg_build_const_initializer(CodegenContext* ctx,
         CG_CONST_INIT_RETURN(NULL);
     }
 
+    /* Apply the conditional's arithmetic conversion before converting to the
+     * destination type (which can be wider, floating point, or _Bool). */
+    if (expr->type == AST_TERNARY_EXPRESSION && expr->ternaryExpr.integerResultBits &&
+        expr->ternaryExpr.integerResultBits <= 64) {
+        long long value;
+        if (cg_eval_initializer_signed_const(ctx, expr, &value)) {
+            if (targetKind == LLVMIntegerTypeKind) {
+                if (LLVMGetIntTypeWidth(targetType) == 1) value = value != 0;
+                CG_CONST_INIT_RETURN(LLVMConstInt(targetType, (unsigned long long)value, false));
+            }
+            if (targetKind == LLVMFloatTypeKind || targetKind == LLVMDoubleTypeKind ||
+                targetKind == LLVMFP128TypeKind || targetKind == LLVMX86_FP80TypeKind) {
+                LLVMTypeRef sourceType = LLVMIntTypeInContext(ctx->llvmContext,
+                                                              expr->ternaryExpr.integerResultBits);
+                LLVMValueRef source = LLVMConstInt(sourceType, (unsigned long long)value, false);
+                CG_CONST_INIT_RETURN(expr->ternaryExpr.integerResultUnsigned
+                                     ? LLVMBuildUIToFP(ctx->builder, source, targetType, "")
+                                     : LLVMBuildSIToFP(ctx->builder, source, targetType, ""));
+            }
+        }
+    }
+
     if (expr->type == AST_TERNARY_EXPRESSION &&
         expr->ternaryExpr.condition &&
         expr->ternaryExpr.trueExpr &&

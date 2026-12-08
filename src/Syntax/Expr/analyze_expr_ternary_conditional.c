@@ -174,8 +174,6 @@ TypeInfo analyzeTernaryExpression(ASTNode* node, Scope* scope) {
     bool ok = true;
     bool truePtr = typeInfoIsPointerLike(&trueInfo);
     bool falsePtr = typeInfoIsPointerLike(&falseInfo);
-    bool trueNull = isNullPointerConstant(node->ternaryExpr.trueExpr, scope);
-    bool falseNull = isNullPointerConstant(node->ternaryExpr.falseExpr, scope);
 
     if (typeInfoIsArithmetic(&trueInfo) && typeInfoIsArithmetic(&falseInfo)) {
         TypeInfo merged = usualArithmeticConversion(trueInfo, falseInfo, &ok);
@@ -184,6 +182,10 @@ TypeInfo analyzeTernaryExpression(ASTNode* node, Scope* scope) {
                 reportOperandError(node, "compatible operands", "?:");
             }
             return makeInvalidType();
+        }
+        if (typeInfoIsInteger(&merged)) {
+            node->ternaryExpr.integerResultBits = merged.bitWidth;
+            node->ternaryExpr.integerResultUnsigned = !merged.isSigned;
         }
         merged.isLValue = false;
         return merged;
@@ -221,11 +223,11 @@ TypeInfo analyzeTernaryExpression(ASTNode* node, Scope* scope) {
      * Select the non-null operand's type before the general two-pointer merge
      * so function-pointer conditionals retain their callable type.
      */
-    if (truePtr && falseNull) {
+    if (truePtr && isNullPointerConstant(node->ternaryExpr.falseExpr, scope)) {
         truePtrInfo.isLValue = false;
         return truePtrInfo;
     }
-    if (falsePtr && trueNull) {
+    if (falsePtr && isNullPointerConstant(node->ternaryExpr.trueExpr, scope)) {
         falsePtrInfo.isLValue = false;
         return falsePtrInfo;
     }

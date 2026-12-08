@@ -73,7 +73,9 @@ LLVMValueRef codegenTernaryExpression(CodegenContext* ctx, ASTNode* node) {
         LLVMTypeRef falseTy = LLVMTypeOf(phiFalseValue);
         LLVMTypeKind trueKind = trueTy ? LLVMGetTypeKind(trueTy) : LLVMVoidTypeKind;
         LLVMTypeKind falseKind = falseTy ? LLVMGetTypeKind(falseTy) : LLVMVoidTypeKind;
-        if (trueKind == LLVMPointerTypeKind && falseKind == LLVMPointerTypeKind) {
+        if (node->ternaryExpr.integerResultBits) {
+            mergedType = LLVMIntTypeInContext(ctx->llvmContext, node->ternaryExpr.integerResultBits);
+        } else if (trueKind == LLVMPointerTypeKind && falseKind == LLVMPointerTypeKind) {
             mergedType = trueTy;
         } else if (trueKind == LLVMPointerTypeKind &&
                    falseKind == LLVMIntegerTypeKind &&

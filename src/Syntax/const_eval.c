@@ -862,6 +862,21 @@ static ConstEvalResult constEvalInternal(ASTNode* expr,
             if (!chosen) return makeNonConst();
             ConstEvalResult branch = constEvalInternal(chosen, scope, allowEnumRefs);
             if (!branch.isConst) return branch;
+            if (expr->ternaryExpr.integerResultBits) {
+                return makeConstTyped(branch.value, expr->ternaryExpr.integerResultBits,
+                                      expr->ternaryExpr.integerResultUnsigned);
+            }
+            /* Early constant contexts (including enum values and bounds) have no
+             * recorded result type yet. Only the other arm's type is needed. */
+            ASTNode* other = cond ? expr->ternaryExpr.falseExpr : expr->ternaryExpr.trueExpr;
+            TypeInfo otherType = analyzeExpression(other, scope);
+            if (typeInfoIsInteger(&otherType)) {
+                ConstEvalResult otherOperand = makeConstTyped(0, otherType.bitWidth, !otherType.isSigned);
+                unsigned bits;
+                bool isUnsigned;
+                commonIntegerType(branch, otherOperand, scope, &bits, &isUnsigned);
+                return makeConstTyped(branch.value, bits, isUnsigned);
+            }
             return finalizeWithExprType(branch, expr, scope);
         }
         case AST_COMMA_EXPRESSION: {

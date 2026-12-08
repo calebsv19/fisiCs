@@ -104,6 +104,8 @@ struct ASTNode {
             ASTNode *condition;
             ASTNode *trueExpr;
             ASTNode *falseExpr;
+            unsigned integerResultBits; /* Promoted arithmetic result, zero for other types. */
+            bool integerResultUnsigned;
         } ternaryExpr;
 	
 	struct {

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "types-conversions",
+  "tests": [
+    {
+      "id": "07__integer_conversion_stages_o0",
+      "bucket": "types-conversions",
+      "input": "cases/07__integer_conversion_stages.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O0"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "0"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "conditional",
+        "constant-expression",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "07__integer_conversion_stages_o2",
+      "bucket": "types-conversions",
+      "input": "cases/07__integer_conversion_stages.c",
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O2"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "2"
+      },
+      "standard": "c99",
+      "tags": [
+        "integer-promotion",
+        "conditional",
+        "constant-expression",
+        "runtime"
+      ],
+      "requires": [],
+      "status": "ok"
+    }
+  ]
+}

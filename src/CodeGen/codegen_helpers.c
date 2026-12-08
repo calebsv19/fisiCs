@@ -688,6 +688,8 @@ const ParsedType* cg_resolve_expression_type(CodegenContext* ctx, ASTNode* node)
         case AST_TERNARY_EXPRESSION: {
             const ParsedType* tType = cg_resolve_expression_type(ctx, node->ternaryExpr.trueExpr);
             const ParsedType* fType = cg_resolve_expression_type(ctx, node->ternaryExpr.falseExpr);
+            if (node->ternaryExpr.integerResultBits)
+                return cg_resolve_arithmetic_binary_type(ctx, tType, fType);
             if (!tType && !fType) return NULL;
             if (!tType) return fType;
             if (!fType) return tType;

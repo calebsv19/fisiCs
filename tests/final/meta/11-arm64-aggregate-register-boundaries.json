@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "suite": "final",
+  "bucket": "functions-calls",
+  "tests": [
+    {
+      "id": "11__aggregate_register_boundary_fisics_caller_o0",
+      "bucket": "functions-calls",
+      "input": "cases/11__aggregate_register_boundary_main.c",
+      "inputs": [
+        "cases/11__aggregate_register_boundary_main.c"
+      ],
+      "mixed_clang_inputs": [
+        "cases/11__aggregate_register_boundary_lib.c"
+      ],
+      "mixed_clang_compiler": "clang",
+      "mixed_clang_args": [
+        "-O0"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O0"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "0"
+      },
+      "standard": "c99",
+      "tags": [
+        "aggregate-return",
+        "mixed-clang",
+        "register-exhaustion",
+        "function-pointer"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "11__aggregate_register_boundary_clang_caller_o0",
+      "bucket": "functions-calls",
+      "input": "cases/11__aggregate_register_boundary_lib.c",
+      "inputs": [
+        "cases/11__aggregate_register_boundary_lib.c"
+      ],
+      "mixed_clang_inputs": [
+        "cases/11__aggregate_register_boundary_main.c"
+      ],
+      "mixed_clang_compiler": "clang",
+      "mixed_clang_args": [
+        "-O0"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O0"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "0"
+      },
+      "standard": "c99",
+      "tags": [
+        "aggregate-return",
+        "mixed-clang",
+        "register-exhaustion",
+        "function-pointer"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "11__aggregate_register_boundary_fisics_caller_o2",
+      "bucket": "functions-calls",
+      "input": "cases/11__aggregate_register_boundary_main.c",
+      "inputs": [
+        "cases/11__aggregate_register_boundary_main.c"
+      ],
+      "mixed_clang_inputs": [
+        "cases/11__aggregate_register_boundary_lib.c"
+      ],
+      "mixed_clang_compiler": "clang",
+      "mixed_clang_args": [
+        "-O2"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O2"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "2"
+      },
+      "standard": "c99",
+      "tags": [
+        "aggregate-return",
+        "mixed-clang",
+        "register-exhaustion",
+        "function-pointer"
+      ],
+      "requires": [],
+      "status": "ok"
+    },
+    {
+      "id": "11__aggregate_register_boundary_clang_caller_o2",
+      "bucket": "functions-calls",
+      "input": "cases/11__aggregate_register_boundary_lib.c",
+      "inputs": [
+        "cases/11__aggregate_register_boundary_lib.c"
+      ],
+      "mixed_clang_inputs": [
+        "cases/11__aggregate_register_boundary_main.c"
+      ],
+      "mixed_clang_compiler": "clang",
+      "mixed_clang_args": [
+        "-O2"
+      ],
+      "expects": [],
+      "run": true,
+      "expect_exit": 0,
+      "differential": true,
+      "differential_compiler": "clang",
+      "clang_args": [
+        "-O2"
+      ],
+      "env": {
+        "FISICS_LLVM_OPT_LEVEL": "2"
+      },
+      "standard": "c99",
+      "tags": [
+        "aggregate-return",
+        "mixed-clang",
+        "register-exhaustion",
+        "function-pointer"
+      ],
+      "requires": [],
+      "status": "ok"
+    }
+  ]
+}
